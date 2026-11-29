@@ -13,7 +13,7 @@ namespace laptev {
 
   enum Mode { mode_fixed = 1, mode_dynamic = 2 };
 
-  bool parse_mode(const char* arg, Mode& out)
+  bool parseMode(const char* arg, Mode& out)
   {
     if (arg == nullptr || arg[0] == '\0' || arg[1] != '\0') {
       return false;
@@ -92,7 +92,7 @@ int main(int argc, char** argv)
   }
 
   laptev::Mode mode = laptev::mode_fixed;
-  if (!laptev::parse_mode(argv[1], mode)) {
+  if (!laptev::parseMode(argv[1], mode)) {
     std::cerr << "First parameter must be 1 or 2\n";
     return laptev::exit_bad_args;
   }
