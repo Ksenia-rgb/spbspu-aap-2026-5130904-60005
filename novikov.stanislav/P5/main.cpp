@@ -32,11 +32,11 @@ void novikov::scaleShapes(Shape* const* shapes, std::size_t count, const point_t
 
 void novikov::printShapes(const Shape* const* shapes, std::size_t count)
 {
-  double totalArea = 0.0;
-  double minX = 0.0;
-  double maxX = 0.0;
-  double minY = 0.0;
-  double maxY = 0.0;
+  double total_area = 0.0;
+  double min_x = 0.0;
+  double max_x = 0.0;
+  double min_y = 0.0;
+  double max_y = 0.0;
 
   for (std::size_t i = 0; i < count; ++i)
   {
@@ -47,43 +47,44 @@ void novikov::printShapes(const Shape* const* shapes, std::size_t count)
     std::cout << "Area: " << area << '\n';
     std::cout << "Frame: " << frame.width << " x " << frame.height << '\n';
 
-    totalArea += area;
+    total_area += area;
 
-    const double left = frame.pos.x - frame.width / 2.0;
-    const double right = frame.pos.x + frame.width / 2.0;
-    const double bottom = frame.pos.y - frame.height / 2.0;
-    const double top = frame.pos.y + frame.height / 2.0;
+    const double half = 0.5;
+    const double left = frame.pos.x - frame.width * half;
+    const double right = frame.pos.x + frame.width * half;
+    const double bottom = frame.pos.y - frame.height * half;
+    const double top = frame.pos.y + frame.height * half;
 
     if (i == 0)
     {
-      minX = left;
-      maxX = right;
-      minY = bottom;
-      maxY = top;
+      min_x = left;
+      max_x = right;
+      min_y = bottom;
+      max_y = top;
     }
     else
     {
-      if (left < minX)
+      if (left < min_x)
       {
-        minX = left;
+        min_x = left;
       }
-      if (right > maxX)
+      if (right > max_x)
       {
-        maxX = right;
+        max_x = right;
       }
-      if (bottom < minY)
+      if (bottom < min_y)
       {
-        minY = bottom;
+        min_y = bottom;
       }
-      if (top > maxY)
+      if (top > max_y)
       {
-        maxY = top;
+        max_y = top;
       }
     }
   }
 
-  std::cout << "Total area: " << totalArea << '\n';
-  std::cout << "Overall frame: " << maxX - minX << " x " << maxY - minY << '\n';
+  std::cout << "Total area: " << total_area << '\n';
+  std::cout << "Overall frame: " << max_x - min_x << " x " << max_y - min_y << '\n';
 }
 
 void novikov::deleteShapes(Shape* const* shapes, std::size_t count)
@@ -97,24 +98,29 @@ void novikov::deleteShapes(Shape* const* shapes, std::size_t count)
 int main()
 {
   const std::size_t count = 3;
-  novikov::Shape** shapes = new novikov::Shape* [count]
-  {
-  };
+  novikov::Shape** const shapes = new novikov::Shape*[count]{};
 
   try
   {
-    shapes[0] = new novikov::Rectangle(10.0, 5.0, {2.0, 3.0});
-    shapes[1] = new novikov::Triangle({0.0, 0.0}, {4.0, 0.0}, {2.0, 5.0});
+    const double rectangle_width = 10.0;
+    const double rectangle_height = 5.0;
+    const novikov::point_t rectangle_center = {2.0, 3.0};
+    shapes[0] = new novikov::Rectangle(rectangle_width, rectangle_height, rectangle_center);
 
-    const std::size_t vertexCount = 5;
-    const novikov::point_t vertices[vertexCount] = {
-        {0.0, 0.0},
-        {4.0, 0.0},
-        {5.0, 3.0},
-        {2.0, 5.0},
-        {-1.0, 3.0},
+    const novikov::point_t triangle_a = {0.0, 0.0};
+    const novikov::point_t triangle_b = {4.0, 0.0};
+    const novikov::point_t triangle_c = {2.0, 5.0};
+    shapes[1] = new novikov::Triangle(triangle_a, triangle_b, triangle_c);
+
+    const std::size_t vertex_count = 5;
+    const novikov::point_t vertices[vertex_count] = {
+      {0.0, 0.0},
+      {4.0, 0.0},
+      {5.0, 3.0},
+      {2.0, 5.0},
+      {-1.0, 3.0},
     };
-    shapes[2] = new novikov::Polygon(vertices, vertexCount);
+    shapes[2] = new novikov::Polygon(vertices, vertex_count);
   }
   catch (const std::exception& error)
   {
