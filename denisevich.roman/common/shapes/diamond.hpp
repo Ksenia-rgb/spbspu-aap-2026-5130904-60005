@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace denisevich {
-  class Diamond: public Shape {
+namespace denisevich
+{
+  class Diamond: public Shape
+  {
   public:
     Diamond(double dgx, double dgy, point_t c);
     double getArea() const override;
