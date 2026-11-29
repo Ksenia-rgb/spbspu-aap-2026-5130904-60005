@@ -3,7 +3,7 @@
 #include <stdexcept>
 
 denisevich::Rectangle::Rectangle(rectangle_t input):
-  data(input)
+  data_(input)
 {
   if (input.width <= 0.0 || input.height <= 0.0) {
     throw std::invalid_argument("rectangle must be real");
@@ -12,23 +12,23 @@ denisevich::Rectangle::Rectangle(rectangle_t input):
 
 double denisevich::Rectangle::getArea() const
 {
-  return data.height * data.width;
+  return data_.height * data_.width;
 }
 
 denisevich::rectangle_t denisevich::Rectangle::getFrameRect() const
 {
-  return data;
+  return data_;
 }
 
 void denisevich::Rectangle::move(double dx, double dy)
 {
-  data.pos.x += dx;
-  data.pos.y += dy;
+  data_.pos.x += dx;
+  data_.pos.y += dy;
 }
 
 void denisevich::Rectangle::move(point_t p)
 {
-  data.pos = p;
+  data_.pos = p;
 }
 
 void denisevich::Rectangle::scale(double k)
@@ -36,6 +36,6 @@ void denisevich::Rectangle::scale(double k)
   if (k <= 0.0) {
     throw std::invalid_argument("Rectangle.scale() : invalid size factor");
   }
-  data.height *= k;
-  data.width *= k;
+  data_.height *= k;
+  data_.width *= k;
 }
