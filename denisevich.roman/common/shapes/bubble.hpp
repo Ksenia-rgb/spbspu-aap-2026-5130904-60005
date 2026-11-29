@@ -1,0 +1,23 @@
+#ifndef BUBBLE_HPP
+#define BUBBLE_HPP
+
+#include "shape.hpp"
+
+namespace denisevich {
+  class Bubble: public Shape {
+  public:
+    Bubble(point_t c, point_t s, double r);
+    double getArea() const override;
+    rectangle_t getFrameRect() const override;
+    void move(point_t p) override;
+    void move(double dx, double dy) override;
+    void scale(double k) override;
+
+  private:
+    double rad;
+    point_t center;
+    point_t strange;
+  };
+}
+
+#endif
