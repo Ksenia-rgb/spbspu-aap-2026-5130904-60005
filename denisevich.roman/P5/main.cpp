@@ -7,7 +7,7 @@
 #include "../common/shapes/bubble.hpp"
 #include "../common/shapes/diamond.hpp"
 #include "../common/shapes/rectangle.hpp"
-#include "../common/shapes/base-shape.hpp"
+#include "../common/shapes/shape.hpp"
 
 namespace denisevich {
   static void scalefigures(Shape** array, std::size_t size, point_t position, double factor)
