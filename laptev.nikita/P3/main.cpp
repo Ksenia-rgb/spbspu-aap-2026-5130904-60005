@@ -6,6 +6,7 @@
 namespace laptev {
 
   const int max_fixed_elements = 10000;
+  const int expected_args = 4;
 
   const int exit_ok = 0;
   const int exit_bad_args = 1;
@@ -86,7 +87,7 @@ namespace laptev {
 
 int main(int argc, char** argv)
 {
-  if (argc != 4) {
+  if (argc != laptev::expected_args) {
     std::cerr << "Usage: ./lab num input output\n";
     return laptev::exit_bad_args;
   }
@@ -108,20 +109,27 @@ int main(int argc, char** argv)
     return laptev::exit_io_error;
   }
 
-  std::size_t rows = 0;
-  std::size_t cols = 0;
-
-  static int fixed_buf[laptev::max_fixed_elements];
-  int* data = nullptr;
-
-  if (!(input >> rows >> cols)) {
+  long long input_rows = 0;
+  long long input_cols = 0;
+  if (!(input >> input_rows >> input_cols)) {
     std::cerr << "Cannot read matrix sizes\n";
     return laptev::exit_io_error;
   }
 
+  if (input_rows < 0 || input_cols < 0) {
+    std::cerr << "Invalid matrix sizes\n";
+    return laptev::exit_io_error;
+  }
+
+  std::size_t rows = static_cast< std::size_t >(input_rows);
+  std::size_t cols = static_cast< std::size_t >(input_cols);
+
+  int* data = nullptr;
   const unsigned long long total = static_cast< unsigned long long >(rows) * cols;
 
   if (mode == laptev::mode_fixed) {
+    static int fixed_buf[laptev::max_fixed_elements];
+
     if (total > static_cast< unsigned long long >(laptev::max_fixed_elements)) {
       std::cerr << "Matrix too large for fixed mode\n";
       return laptev::exit_io_error;
