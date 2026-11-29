@@ -17,56 +17,59 @@ novikov::Triangle::Triangle(const point_t& a, const point_t& b, const point_t& c
 double novikov::Triangle::getArea() const
 {
   const double determinant = (b_.x - a_.x) * (c_.y - a_.y) - (c_.x - a_.x) * (b_.y - a_.y);
-  return std::abs(determinant) / 2.0;
+  const double half = 0.5;
+  return std::abs(determinant) * half;
 }
 
 novikov::point_t novikov::Triangle::getCenter() const
 {
-  return {(a_.x + b_.x + c_.x) / 3.0, (a_.y + b_.y + c_.y) / 3.0};
+  const double vertex_count = 3.0;
+  return { (a_.x + b_.x + c_.x) / vertex_count, (a_.y + b_.y + c_.y) / vertex_count };
 }
 
 novikov::rectangle_t novikov::Triangle::getFrameRect() const
 {
-  double minX = a_.x;
-  double maxX = a_.x;
-  double minY = a_.y;
-  double maxY = a_.y;
+  double min_x = a_.x;
+  double max_x = a_.x;
+  double min_y = a_.y;
+  double max_y = a_.y;
 
-  if (b_.x < minX)
+  if (b_.x < min_x)
   {
-    minX = b_.x;
+    min_x = b_.x;
   }
-  if (c_.x < minX)
+  if (c_.x < min_x)
   {
-    minX = c_.x;
+    min_x = c_.x;
   }
-  if (b_.x > maxX)
+  if (b_.x > max_x)
   {
-    maxX = b_.x;
+    max_x = b_.x;
   }
-  if (c_.x > maxX)
+  if (c_.x > max_x)
   {
-    maxX = c_.x;
+    max_x = c_.x;
   }
-  if (b_.y < minY)
+  if (b_.y < min_y)
   {
-    minY = b_.y;
+    min_y = b_.y;
   }
-  if (c_.y < minY)
+  if (c_.y < min_y)
   {
-    minY = c_.y;
+    min_y = c_.y;
   }
-  if (b_.y > maxY)
+  if (b_.y > max_y)
   {
-    maxY = b_.y;
+    max_y = b_.y;
   }
-  if (c_.y > maxY)
+  if (c_.y > max_y)
   {
-    maxY = c_.y;
+    max_y = c_.y;
   }
 
-  const point_t center = {(maxX + minX) / 2.0, (maxY + minY) / 2.0};
-  return {maxX - minX, maxY - minY, center};
+  const double half = 0.5;
+  const point_t center = { (max_x + min_x) * half, (max_y + min_y) * half };
+  return { max_x - min_x, max_y - min_y, center };
 }
 
 void novikov::Triangle::move(const point_t& point)

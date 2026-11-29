@@ -17,8 +17,8 @@ novikov::Polygon::Polygon(const point_t* vertices, std::size_t count):
   vertices_(nullptr),
   count_(count)
 {
-  const std::size_t minVertexCount = 3;
-  if ((vertices == nullptr) || (count_ < minVertexCount))
+  const std::size_t min_vertex_count = 3;
+  if ((vertices == nullptr) || (count_ < min_vertex_count))
   {
     throw std::invalid_argument("Invalid polygon parameters");
   }
@@ -49,14 +49,14 @@ novikov::Polygon& novikov::Polygon::operator=(const Polygon& other)
     return *this;
   }
 
-  point_t* newVertices = new point_t[other.count_];
+  point_t* const new_vertices = new point_t[other.count_];
   for (std::size_t i = 0; i < other.count_; ++i)
   {
-    newVertices[i] = other.vertices_[i];
+    new_vertices[i] = other.vertices_[i];
   }
 
   delete[] vertices_;
-  vertices_ = newVertices;
+  vertices_ = new_vertices;
   count_ = other.count_;
   return *this;
 }
@@ -75,59 +75,63 @@ double novikov::Polygon::getTwiceArea() const
 
 double novikov::Polygon::getArea() const
 {
-  return std::abs(getTwiceArea()) / 2.0;
+  const double half = 0.5;
+  return std::abs(getTwiceArea()) * half;
 }
 
 novikov::point_t novikov::Polygon::getCenter() const
 {
-  const double twiceArea = getTwiceArea();
-  if (twiceArea == 0.0)
+  const double twice_area = getTwiceArea();
+  if (twice_area == 0.0)
   {
     throw std::invalid_argument("Polygon area cannot be zero");
   }
 
-  double centerX = 0.0;
-  double centerY = 0.0;
+  double center_x = 0.0;
+  double center_y = 0.0;
 
   for (std::size_t i = 0; i < count_; ++i)
   {
     const std::size_t next = (i + 1) % count_;
     const double determinant = vertices_[i].x * vertices_[next].y - vertices_[next].x * vertices_[i].y;
-    centerX += (vertices_[i].x + vertices_[next].x) * determinant;
-    centerY += (vertices_[i].y + vertices_[next].y) * determinant;
+    center_x += (vertices_[i].x + vertices_[next].x) * determinant;
+    center_y += (vertices_[i].y + vertices_[next].y) * determinant;
   }
-  return {centerX / (3.0 * twiceArea), centerY / (3.0 * twiceArea)};
+  const double centroid_factor = 3.0;
+  const double divisor = centroid_factor * twice_area;
+  return { center_x / divisor, center_y / divisor };
 }
 
 novikov::rectangle_t novikov::Polygon::getFrameRect() const
 {
-  double minX = vertices_[0].x;
-  double maxX = vertices_[0].x;
-  double minY = vertices_[0].y;
-  double maxY = vertices_[0].y;
+  double min_x = vertices_[0].x;
+  double max_x = vertices_[0].x;
+  double min_y = vertices_[0].y;
+  double max_y = vertices_[0].y;
 
   for (std::size_t i = 1; i < count_; ++i)
   {
-    if (vertices_[i].x < minX)
+    if (vertices_[i].x < min_x)
     {
-      minX = vertices_[i].x;
+      min_x = vertices_[i].x;
     }
-    if (vertices_[i].x > maxX)
+    if (vertices_[i].x > max_x)
     {
-      maxX = vertices_[i].x;
+      max_x = vertices_[i].x;
     }
-    if (vertices_[i].y < minY)
+    if (vertices_[i].y < min_y)
     {
-      minY = vertices_[i].y;
+      min_y = vertices_[i].y;
     }
-    if (vertices_[i].y > maxY)
+    if (vertices_[i].y > max_y)
     {
-      maxY = vertices_[i].y;
+      max_y = vertices_[i].y;
     }
   }
 
-  const point_t center = {(minX + maxX) / 2.0, (minY + maxY) / 2.0};
-  return {maxX - minX, maxY - minY, center};
+  const double half = 0.5;
+  const point_t center = { (min_x + max_x) * half, (min_y + max_y) * half };
+  return { max_x - min_x, max_y - min_y, center };
 }
 
 void novikov::Polygon::move(const point_t& point)

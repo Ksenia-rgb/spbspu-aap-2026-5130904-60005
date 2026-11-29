@@ -20,7 +20,7 @@ double novikov::Rectangle::getArea() const
 
 novikov::rectangle_t novikov::Rectangle::getFrameRect() const
 {
-  return {width_, height_, center_};
+  return { width_, height_, center_ };
 }
 
 void novikov::Rectangle::move(const point_t& point)
