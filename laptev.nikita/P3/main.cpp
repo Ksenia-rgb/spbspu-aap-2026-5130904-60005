@@ -121,8 +121,8 @@ int main(int argc, char** argv)
     return laptev::exit_io_error;
   }
 
-  std::size_t rows = static_cast< std::size_t >(input_rows);
-  std::size_t cols = static_cast< std::size_t >(input_cols);
+  const std::size_t rows = static_cast< std::size_t >(input_rows);
+  const std::size_t cols = static_cast< std::size_t >(input_cols);
 
   int* data = nullptr;
   const unsigned long long total = static_cast< unsigned long long >(rows) * cols;
