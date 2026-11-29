@@ -14,7 +14,7 @@ namespace denisevich {
     void scale(double k) override;
 
   private:
-    rectangle_t data;
+    rectangle_t data_;
   };
 }
 
