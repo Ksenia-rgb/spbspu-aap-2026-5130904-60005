@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace denisevich {
-  class Rectangle: public Shape {
+namespace denisevich
+{
+  class Rectangle: public Shape
+  {
   public:
     explicit Rectangle(rectangle_t a);
     double getArea() const override;
