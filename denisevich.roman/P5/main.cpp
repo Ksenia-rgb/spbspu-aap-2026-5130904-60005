@@ -9,8 +9,9 @@
 #include "../common/shapes/rectangle.hpp"
 #include "../common/shapes/shape.hpp"
 
-namespace denisevich {
-  static void scalefigures(Shape* const * const array, std::size_t size, point_t position, double factor)
+namespace denisevich
+{
+  static void scalefigures(Shape* const* const array, std::size_t size, point_t position, double factor)
   {
     if (array == nullptr || factor <= 0.0)
     {
@@ -118,7 +119,7 @@ int main()
     Bubble bub{point_t{number1, number4}, point_t{number3, number2}, number1};
     Diamond d{number4, number2, point_t{number3, number3}};
     Shape* array[count] = {&rect, &bub, &d};
-    Shape* const * const pointer = array;
+    Shape* const* const pointer = array;
     display(array, count);
     std::cout << summareas(pointer, count) << '\n';
     printframe(getbigframe(pointer, count));
