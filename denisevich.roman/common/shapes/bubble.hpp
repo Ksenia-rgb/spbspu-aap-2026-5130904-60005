@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace denisevich {
-  class Bubble: public Shape {
+namespace denisevich
+{
+  class Bubble: public Shape
+  {
   public:
     Bubble(point_t c, point_t s, double r);
     double getArea() const override;
