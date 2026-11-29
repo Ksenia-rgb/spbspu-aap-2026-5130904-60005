@@ -82,82 +82,83 @@ namespace laptev {
     }
     return count;
   }
+}
 
-  int main(int argc, char** argv)
-  {
-    if (argc != 4) {
-      std::cerr << "Usage: ./lab num input output\n";
-      return laptev::exit_bad_args;
-    }
+int main(int argc, char** argv)
+{
+  if (argc != 4) {
+    std::cerr << "Usage: ./lab num input output\n";
+    return laptev::exit_bad_args;
+  }
 
-    laptev::Mode mode = laptev::mode_fixed;
-    if (!laptev::parse_mode(argv[1], mode)) {
-      std::cerr << "First parameter must be 1 or 2\n";
-      return laptev::exit_bad_args;
-    }
+  laptev::Mode mode = laptev::mode_fixed;
+  if (!laptev::parse_mode(argv[1], mode)) {
+    std::cerr << "First parameter must be 1 or 2\n";
+    return laptev::exit_bad_args;
+  }
 
-    std::ifstream input(argv[2]);
-    if (!input) {
-      std::cerr << "Cannot open input file\n";
+  std::ifstream input(argv[2]);
+  if (!input) {
+    std::cerr << "Cannot open input file\n";
+    return laptev::exit_io_error;
+  }
+  std::ofstream output(argv[3]);
+  if (!output) {
+    std::cerr << "Cannot open output file\n";
+    return laptev::exit_io_error;
+  }
+
+  std::size_t rows = 0;
+  std::size_t cols = 0;
+
+  static int fixed_buf[laptev::max_fixed_elements];
+  int* data = nullptr;
+
+  if (!(input >> rows >> cols)) {
+    std::cerr << "Cannot read matrix sizes\n";
+    return laptev::exit_io_error;
+  }
+
+  const unsigned long long total = static_cast< unsigned long long >(rows) * cols;
+
+  if (mode == laptev::mode_fixed) {
+    if (total > static_cast< unsigned long long >(laptev::max_fixed_elements)) {
+      std::cerr << "Matrix too large for fixed mode\n";
       return laptev::exit_io_error;
     }
-    std::ofstream output(argv[3]);
-    if (!output) {
-      std::cerr << "Cannot open output file\n";
-      return laptev::exit_io_error;
+    for (unsigned long long k = 0; k < total; ++k) {
+      if (!(input >> fixed_buf[k])) {
+        std::cerr << "Cannot read matrix element\n";
+        return laptev::exit_io_error;
+      }
     }
-
-    std::size_t rows = 0;
-    std::size_t cols = 0;
-
-    static int fixed_buf[laptev::max_fixed_elements];
-    int* data = nullptr;
-
-    if (!(input >> rows >> cols)) {
-      std::cerr << "Cannot read matrix sizes\n";
-      return laptev::exit_io_error;
-    }
-
-    const unsigned long long total = static_cast< unsigned long long >(rows) * cols;
-
-    if (mode == laptev::mode_fixed) {
-      if (total > static_cast< unsigned long long >(laptev::max_fixed_elements)) {
-        std::cerr << "Matrix too large for fixed mode\n";
+    data = fixed_buf;
+  } else {
+    if (total > 0) {
+      data = new (std::nothrow) int[total];
+      if (data == nullptr) {
+        std::cerr << "Cannot allocate memory\n";
         return laptev::exit_io_error;
       }
       for (unsigned long long k = 0; k < total; ++k) {
-        if (!(input >> fixed_buf[k])) {
+        if (!(input >> data[k])) {
+          delete[] data;
           std::cerr << "Cannot read matrix element\n";
           return laptev::exit_io_error;
         }
       }
-      data = fixed_buf;
-    } else {
-      if (total > 0) {
-        data = new (std::nothrow) int[total];
-        if (data == nullptr) {
-          std::cerr << "Cannot allocate memory\n";
-          return laptev::exit_io_error;
-        }
-        for (unsigned long long k = 0; k < total; ++k) {
-          if (!(input >> data[k])) {
-            delete[] data;
-            std::cerr << "Cannot read matrix element\n";
-            return laptev::exit_io_error;
-          }
-        }
-      }
     }
-
-    const int r12 = laptev::numRowLsr(data, rows, cols);
-    const int r18 = laptev::cntNzrDig(data, rows, cols);
-
-    output << r12 << '\n';
-    output << r18 << '\n';
-
-    if (mode == laptev::mode_dynamic && data != nullptr) {
-      delete[] data;
-    }
-
-    return output.good() ? laptev::exit_ok : laptev::exit_io_error;
   }
+
+  const int r12 = laptev::numRowLsr(data, rows, cols);
+  const int r18 = laptev::cntNzrDig(data, rows, cols);
+
+  output << r12 << '\n';
+  output << r18 << '\n';
+
+  if (mode == laptev::mode_dynamic && data != nullptr) {
+    delete[] data;
+  }
+
+  return output.good() ? laptev::exit_ok : laptev::exit_io_error;
+}
