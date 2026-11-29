@@ -14,9 +14,9 @@ namespace denisevich {
     void scale(double k) override;
 
   private:
-    double rad;
-    point_t center;
-    point_t strange;
+    double rad_;
+    point_t center_;
+    point_t strange_;
   };
 }
 
