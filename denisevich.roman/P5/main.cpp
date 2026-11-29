@@ -12,10 +12,12 @@
 namespace denisevich {
   static void scalefigures(Shape* const * const array, std::size_t size, point_t position, double factor)
   {
-    if (array == nullptr || factor <= 0.0) {
+    if (array == nullptr || factor <= 0.0)
+    {
       throw std::invalid_argument("Incorrect input");
     }
-    for (std::size_t i = 0; i < size; ++i) {
+    for (std::size_t i = 0; i < size; ++i)
+    {
       const point_t before = array[i]->getFrameRect().pos;
       array[i]->move(position);
       const point_t after = array[i]->getFrameRect().pos;
@@ -27,7 +29,8 @@ namespace denisevich {
   static double summareas(const Shape* const* array, std::size_t size)
   {
     double sum = 0.0;
-    for (std::size_t i = 0; i < size; ++i) {
+    for (std::size_t i = 0; i < size; ++i)
+    {
       sum += array[i]->getArea();
     }
     return sum;
@@ -36,12 +39,14 @@ namespace denisevich {
   static void display(const Shape* const* array, std::size_t size)
   {
     std::cout << "Areas: " << '\n';
-    for (std::size_t i = 0; i < size; ++i) {
+    for (std::size_t i = 0; i < size; ++i)
+    {
       std::cout << array[i]->getArea() << ' ';
     }
     std::cout << '\n';
     std::cout << "Frames: " << '\n';
-    for (std::size_t i = 0; i < size; ++i) {
+    for (std::size_t i = 0; i < size; ++i)
+    {
       const rectangle_t frame = array[i]->getFrameRect();
       const double x = frame.pos.x;
       const double y = frame.pos.y;
@@ -54,7 +59,8 @@ namespace denisevich {
 
   static rectangle_t getbigframe(const Shape* const* array, std::size_t k)
   {
-    if (array == nullptr || k == 0) {
+    if (array == nullptr || k == 0)
+    {
       throw std::invalid_argument("getbigframe: wrong input");
     }
     const double half = 0.5;
@@ -62,7 +68,8 @@ namespace denisevich {
     double minx = std::numeric_limits< double >::max();
     double maxy = std::numeric_limits< double >::lowest();
     double miny = std::numeric_limits< double >::max();
-    for (std::size_t i = 0; i < k; ++i) {
+    for (std::size_t i = 0; i < k; ++i)
+    {
       const rectangle_t frame = array[i]->getFrameRect();
       const double halfWidth = frame.width * half;
       const double halfHeight = frame.height * half;
@@ -88,14 +95,17 @@ int main()
   double x = 0.0;
   double y = 0.0;
   std::cout << "Please, specify the scale point" << '\n';
-  try {
-    if (!(std::cin >> x >> y)) {
+  try
+  {
+    if (!(std::cin >> x >> y))
+    {
       throw std::invalid_argument("Input error");
     }
     std::cout << '\n';
     std::cout << "Scale: ";
     double scale = 0.0;
-    if (!(std::cin >> scale) || scale <= 0.0) {
+    if (!(std::cin >> scale) || scale <= 0.0)
+    {
       throw std::invalid_argument("Input error");
     }
     std::cout << '\n';
@@ -117,7 +127,9 @@ int main()
     display(array, count);
     std::cout << summareas(pointer, count) << '\n';
     printframe(getbigframe(pointer, count));
-  } catch (const std::exception& e) {
+  }
+  catch (const std::exception& e)
+  {
     std::cerr << e.what() << '\n';
     return 1;
   }
