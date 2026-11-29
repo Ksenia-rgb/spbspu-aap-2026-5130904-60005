@@ -3,11 +3,11 @@
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
-#include "shapes/base-types.hpp"
-#include "shapes/complexquad.hpp"
-#include "shapes/rectangle.hpp"
-#include "shapes/shape.hpp"
-#include "shapes/triangle.hpp"
+#include "../common/shapes/base-types.hpp"
+#include "../common/shapes/complexquad.hpp"
+#include "../common/shapes/rectangle.hpp"
+#include "../common/shapes/shape.hpp"
+#include "../common/shapes/triangle.hpp"
 
 namespace psareva
 {
@@ -119,19 +119,6 @@ void psareva::printShapesInfo(std::ostream& out, const Shape* const* shapes, std
 
 int psareva::run(std::istream& in, std::ostream& out, std::ostream& err)
 {
-  point_t anchor = {0.0, 0.0};
-  double k = 0.0;
-  if (!(in >> anchor.x >> anchor.y >> k))
-  {
-    err << "Invalid input\n";
-    return error_code;
-  }
-  if (!std::isfinite(anchor.x) || !std::isfinite(anchor.y) || !std::isfinite(k) || k <= 0.0)
-  {
-    err << "Invalid scaling parameters\n";
-    return error_code;
-  }
-
   try
   {
     Rectangle rect(rect_pos, rect_width, rect_height);
@@ -142,6 +129,19 @@ int psareva::run(std::istream& in, std::ostream& out, std::ostream& err)
 
     out << "Before scaling:\n";
     printShapesInfo(out, shapes, shapes_count);
+
+    point_t anchor = {0.0, 0.0};
+    double k = 0.0;
+    if (!(in >> anchor.x >> anchor.y >> k))
+    {
+      err << "Invalid input\n";
+      return error_code;
+    }
+    if (!std::isfinite(anchor.x) || !std::isfinite(anchor.y) || !std::isfinite(k) || k <= 0.0)
+    {
+      err << "Invalid scaling parameters\n";
+      return error_code;
+    }
 
     scaleShapes(shapes, shapes_count, anchor, k);
 
