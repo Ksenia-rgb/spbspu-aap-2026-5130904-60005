@@ -14,6 +14,6 @@ public:
   void move(double dx, double dy) noexcept override;
   void scale(double mult) override;
 };
-} // namespace andrijchuk
+}
 
 #endif

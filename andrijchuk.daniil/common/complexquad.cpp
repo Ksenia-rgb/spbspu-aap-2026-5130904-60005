@@ -4,35 +4,35 @@
 
 namespace andrijchuk {
 Complexquad::Complexquad(point_t a, point_t b, point_t c, point_t d)
-    : vert_{a, b, c, d}, pos{0.0, 0.0} {
-  double ux = b.x - a.x;
-  double uy = b.y - a.y;
-  double wx = d.x - c.x;
-  double wy = d.y - c.y;
-  double vect_prod = ux * wy - uy * wx;
+    : vert_{a, b, c, d}, pos_{0.0, 0.0} {
+  const double ux = b.x - a.x;
+  const double uy = b.y - a.y;
+  const double wx = d.x - c.x;
+  const double wy = d.y - c.y;
+  const double vect_prod = ux * wy - uy * wx;
   if (vect_prod == 0.0) {
     throw std::invalid_argument("Incorrect complexquad");
   }
-  double t = ((c.x - a.x) * wy - (c.y - a.y) * wx) / vect_prod;
-  double s = ((c.x - a.x) * uy - (c.y - a.y) * ux) / vect_prod;
+  const double t = ((c.x - a.x) * wy - (c.y - a.y) * wx) / vect_prod;
+  const double s = ((c.x - a.x) * uy - (c.y - a.y) * ux) / vect_prod;
   if (t <= 0.0 || t >= 1.0 || s <= 0.0 || s >= 1.0) {
     throw std::invalid_argument("Incorrect complexquad");
   }
-  pos = {a.x + t * ux, a.y + t * uy};
+  pos_ = {a.x + t * ux, a.y + t * uy};
 }
 
 double Complexquad::getArea() const noexcept {
-  double ux = vert_[1].x - pos.x;
-  double uy = vert_[1].y - pos.y;
-  double wx = vert_[2].x - pos.x;
-  double wy = vert_[2].y - pos.y;
-  double first = std::abs(ux * wy - uy * wx) / 2;
+  const double ux1 = vert_[1].x - pos_.x;
+  const double uy1 = vert_[1].y - pos_.y;
+  const double wx1 = vert_[2].x - pos_.x;
+  const double wy1 = vert_[2].y - pos_.y;
+  const double first = std::abs(ux1 * wy1 - uy1 * wx1) / 2;
 
-  ux = vert_[3].x - pos.x;
-  uy = vert_[3].y - pos.y;
-  wx = vert_[0].x - pos.x;
-  wy = vert_[0].y - pos.y;
-  double second = std::abs(ux * wy - uy * wx) / 2;
+  const double ux2 = vert_[3].x - pos_.x;
+  const double uy2 = vert_[3].y - pos_.y;
+  const double wx2 = vert_[0].x - pos_.x;
+  const double wy2 = vert_[0].y - pos_.y;
+  const double second = std::abs(ux2 * wy2 - uy2 * wx2) / 2;
 
   return first + second;
 }
@@ -52,7 +52,7 @@ rectangle_t Complexquad::getFrameRect() const noexcept {
 }
 
 void Complexquad::move(point_t pnt) noexcept {
-  move(pnt.x - pos.x, pnt.y - pos.y);
+  move(pnt.x - pos_.x, pnt.y - pos_.y);
 }
 
 void Complexquad::move(double dx, double dy) noexcept {
@@ -60,8 +60,8 @@ void Complexquad::move(double dx, double dy) noexcept {
     vert_[i].x += dx;
     vert_[i].y += dy;
   }
-  pos.x += dx;
-  pos.y += dy;
+  pos_.x += dx;
+  pos_.y += dy;
 }
 
 void Complexquad::scale(double mult) {
@@ -69,8 +69,8 @@ void Complexquad::scale(double mult) {
     throw std::invalid_argument("Incorrect multiplier");
   }
   for (std::size_t i = 0; i < numb_vert_cq; i++) {
-    vert_[i].x = pos.x + mult * (vert_[i].x - pos.x);
-    vert_[i].y = pos.y + mult * (vert_[i].y - pos.y);
+    vert_[i].x = pos_.x + mult * (vert_[i].x - pos_.x);
+    vert_[i].y = pos_.y + mult * (vert_[i].y - pos_.y);
   }
 }
-} // namespace andrijchuk
+}

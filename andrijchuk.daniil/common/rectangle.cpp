@@ -9,17 +9,23 @@ Rectangle::Rectangle(double width, double height, point_t pos)
   }
 }
 
-double Rectangle::getArea() const noexcept { return width * height; }
+double Rectangle::getArea() const noexcept {
+  return width * height;
+}
 
 rectangle_t Rectangle::getFrameRect() const noexcept {
   return rectangle_t{width, height, pos};
 }
 
-void Rectangle::move(point_t pnt) noexcept { pos = pnt; }
+void Rectangle::move(point_t pnt) noexcept {
+  pos = pnt;
+}
+
 void Rectangle::move(double dx, double dy) noexcept {
   pos.x += dx;
   pos.y += dy;
 }
+
 void Rectangle::scale(double mult) {
   if (mult <= min_mult) {
     throw std::invalid_argument("Incorrect multiplier");
@@ -27,4 +33,4 @@ void Rectangle::scale(double mult) {
   width *= mult;
   height *= mult;
 }
-} // namespace andrijchuk
+}

@@ -13,6 +13,6 @@ public:
   virtual void move(double, double) noexcept = 0;
   virtual void scale(double) = 0;
 };
-} // namespace andrijchuk
+}
 
 #endif

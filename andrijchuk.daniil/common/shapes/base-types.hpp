@@ -15,6 +15,6 @@ struct rectangle_t {
   double width, height;
   point_t pos;
 };
-} // namespace andrijchuk
+}
 
 #endif

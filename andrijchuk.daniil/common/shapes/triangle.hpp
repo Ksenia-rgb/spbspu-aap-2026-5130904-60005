@@ -1,16 +1,16 @@
 #ifndef TRIANGLE_HPP
 #define TRIANGLE_HPP
 
+#include <cstddef>
 #include "base-types.hpp"
 #include "shape.hpp"
-#include <cstddef>
 
 namespace andrijchuk {
 class Triangle : public Shape {
 private:
   static constexpr std::size_t numb_vert_tr = 3;
   point_t vert_[numb_vert_tr];
-  point_t pos;
+  point_t pos_;
 
 public:
   Triangle(point_t, point_t, point_t);
@@ -20,6 +20,6 @@ public:
   void move(double dx, double dy) noexcept override;
   void scale(double mult) override;
 };
-} // namespace andrijchuk
+}
 
 #endif
