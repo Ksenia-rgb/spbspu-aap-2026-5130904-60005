@@ -98,7 +98,7 @@ void novikov::deleteShapes(Shape* const* shapes, std::size_t count)
 int main()
 {
   const std::size_t count = 3;
-  novikov::Shape** const shapes = new novikov::Shape*[count]{};
+  novikov::Shape* shapes[count] = {};
 
   try
   {
@@ -113,20 +113,13 @@ int main()
     shapes[1] = new novikov::Triangle(triangle_a, triangle_b, triangle_c);
 
     const std::size_t vertex_count = 5;
-    const novikov::point_t vertices[vertex_count] = {
-      {0.0, 0.0},
-      {4.0, 0.0},
-      {5.0, 3.0},
-      {2.0, 5.0},
-      {-1.0, 3.0},
-    };
+    const novikov::point_t vertices[vertex_count] = {{0.0, 0.0}, {4.0, 0.0}, {5.0, 3.0}, {2.0, 5.0}, {-1.0, 3.0}};
     shapes[2] = new novikov::Polygon(vertices, vertex_count);
   }
   catch (const std::exception& error)
   {
     std::cerr << error.what() << '\n';
     novikov::deleteShapes(shapes, count);
-    delete[] shapes;
     return 1;
   }
 
@@ -141,7 +134,6 @@ int main()
   {
     std::cerr << "Invalid scaling parameters\n";
     novikov::deleteShapes(shapes, count);
-    delete[] shapes;
     return 1;
   }
 
@@ -155,11 +147,9 @@ int main()
   {
     std::cerr << error.what() << '\n';
     novikov::deleteShapes(shapes, count);
-    delete[] shapes;
     return 1;
   }
 
   novikov::deleteShapes(shapes, count);
-  delete[] shapes;
   return 0;
 }
