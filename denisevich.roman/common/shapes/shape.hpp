@@ -3,8 +3,10 @@
 
 #include "base-types.hpp"
 
-namespace denisevich {
-  class Shape {
+namespace denisevich
+{
+  class Shape
+  {
   public:
     virtual ~Shape() = default;
     virtual double getArea() const = 0;
