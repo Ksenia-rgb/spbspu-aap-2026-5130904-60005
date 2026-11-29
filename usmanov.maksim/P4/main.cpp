@@ -1,72 +1,125 @@
 #include <iostream>
-#include <cctype>
 #include <cstddef>
+#include <cctype>
+#include <limits>
+#include <stdexcept>
+#include <new>
 
-namespace usmanov {
-
-char* uppLow(char* dest, const char* src) noexcept
+namespace usmanov
 {
-  std::size_t i = 0;
-  while (src[i] != '\0') {
-    dest[i] = static_cast<char>(std::tolower(static_cast<unsigned char>(src[i])));
-    i++;
+  char *readLine(std::istream &input, std::size_t &length)
+  {
+    std::size_t capacity = 16;
+    char *buffer = new char[capacity];
+    length = 0;
+
+    char c = 0;
+    while (input.get(c) && c != '\n')
+    {
+      if (length + 1 >= capacity)
+      {
+        if (capacity > std::numeric_limits< std::size_t >::max() / 2)
+        {
+          delete[] buffer;
+          throw std::overflow_error("Capacity overflow");
+        }
+        const std::size_t new_capacity = capacity * 2;
+        char *new_buffer = nullptr;
+        try
+        {
+          new_buffer = new char[new_capacity];
+        }
+        catch (...)
+        {
+          delete[] buffer;
+          throw;
+        }
+        for (std::size_t i = 0; i < length; ++i)
+        {
+          new_buffer[i] = buffer[i];
+        }
+        delete[] buffer;
+        buffer = new_buffer;
+        capacity = new_capacity;
+      }
+      buffer[length++] = c;
+    }
+
+    if (length == 0 && !input && !input.eof())
+    {
+      delete[] buffer;
+      throw std::runtime_error("Input error");
+    }
+
+    buffer[length] = '\0';
+    return buffer;
   }
-  dest[i] = '\0';
-  return dest;
-}
 
-int repDgt(const char* src) noexcept
-{
-  int counts[10] = {0};
-  std::size_t i = 0;
-  while (src[i] != '\0') {
-    if (std::isdigit(static_cast<unsigned char>(src[i])) != 0) {
-      const int digit = src[i] - '0';
-      counts[digit]++;
-      if (counts[digit] > 1) {
-        return 1;
+  void convertUppToLow(char *str)
+  {
+    for (std::size_t i = 0; str[i] != '\0'; ++i)
+    {
+      const unsigned char ch = static_cast< unsigned char >(str[i]);
+      if (std::isupper(ch))
+      {
+        str[i] = static_cast< char >(std::tolower(ch));
       }
     }
-    i++;
   }
-  return 0;
-}
 
-} // namespace usmanov
+  void removeDigits(char *str)
+  {
+    std::size_t write_idx = 0;
+    for (std::size_t read_idx = 0; str[read_idx] != '\0'; ++read_idx)
+    {
+      const unsigned char ch = static_cast< unsigned char >(str[read_idx]);
+      if (!std::isdigit(ch))
+      {
+        str[write_idx++] = str[read_idx];
+      }
+    }
+    str[write_idx] = '\0';
+  }
+}
 
 int main()
 {
-  std::size_t capacity = 16;
-  std::size_t length = 0;
-  char* buffer = new char[capacity];
+  const int error_memory = 1;
+  const int error_input_or_overflow = 2;
 
-  char c = 0;
-  while (std::cin.get(c) && c != '\n') {
-    if (length + 1 >= capacity) {
-      const std::size_t new_capacity = capacity * 2;
-      char* new_buffer = new char[new_capacity];
-      for (std::size_t i = 0; i < length; i++) {
-        new_buffer[i] = buffer[i];
-      }
-      delete[] buffer;
-      buffer = new_buffer;
-      capacity = new_capacity;
+  char *line = nullptr;
+  try
+  {
+    std::size_t length = 0;
+    line = usmanov::readLine(std::cin, length);
+
+    if (length == 0 && std::cin.eof())
+    {
+      delete[] line;
+      std::cerr << "Empty input\n";
+      return error_input_or_overflow;
     }
-    buffer[length] = c;
-    length++;
+
+    usmanov::convertUppToLow(line);
+    std::cout << line << '\n';
+
+    usmanov::removeDigits(line);
+    std::cout << line << '\n';
+
+    delete[] line;
   }
-  buffer[length] = '\0';
-
-  char* dest_str = new char[length + 1];
-
-  usmanov::uppLow(dest_str, buffer);
-  std::cout << dest_str << "\n";
-
-  const int has_rep_digits = usmanov::repDgt(buffer);
-  std::cout << has_rep_digits << "\n";
-
-  delete[] dest_str;
-  delete[] buffer;
+  catch (const std::bad_alloc &e)
+  {
+    delete[] line;
+    std::cerr << e.what() << '\n';
+    return error_memory;
+  }
+  catch (const std::exception &e)
+  {
+    delete[] line;
+    std::cerr << e.what() << '\n';
+    return error_input_or_overflow;
+  }
 
   return 0;
 }
