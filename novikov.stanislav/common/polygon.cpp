@@ -96,7 +96,7 @@ novikov::point_t novikov::Polygon::getCenter() const
     centerX += (vertices_[i].x + vertices_[next].x) * determinant;
     centerY += (vertices_[i].y + vertices_[next].y) * determinant;
   }
-  return { centerX / (3.0 * twiceArea), centerY / (3.0 * twiceArea) };
+  return {centerX / (3.0 * twiceArea), centerY / (3.0 * twiceArea)};
 }
 
 novikov::rectangle_t novikov::Polygon::getFrameRect() const
@@ -126,8 +126,8 @@ novikov::rectangle_t novikov::Polygon::getFrameRect() const
     }
   }
 
-  const point_t center = { (minX + maxX) / 2.0, (minY + maxY) / 2.0 };
-  return { maxX - minX, maxY - minY, center };
+  const point_t center = {(minX + maxX) / 2.0, (minY + maxY) / 2.0};
+  return {maxX - minX, maxY - minY, center};
 }
 
 void novikov::Polygon::move(const point_t& point)

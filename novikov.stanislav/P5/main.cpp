@@ -97,20 +97,22 @@ void novikov::deleteShapes(Shape* const* shapes, std::size_t count)
 int main()
 {
   const std::size_t count = 3;
-  novikov::Shape** shapes = new novikov::Shape*[count]{};
+  novikov::Shape** shapes = new novikov::Shape* [count]
+  {
+  };
 
   try
   {
-    shapes[0] = new novikov::Rectangle(10.0, 5.0, { 2.0, 3.0 });
-    shapes[1] = new novikov::Triangle({ 0.0, 0.0 }, { 4.0, 0.0 }, { 2.0, 5.0 });
+    shapes[0] = new novikov::Rectangle(10.0, 5.0, {2.0, 3.0});
+    shapes[1] = new novikov::Triangle({0.0, 0.0}, {4.0, 0.0}, {2.0, 5.0});
 
     const std::size_t vertexCount = 5;
     const novikov::point_t vertices[vertexCount] = {
-      { 0.0, 0.0 },
-      { 4.0, 0.0 },
-      { 5.0, 3.0 },
-      { 2.0, 5.0 },
-      { -1.0, 3.0 },
+        {0.0, 0.0},
+        {4.0, 0.0},
+        {5.0, 3.0},
+        {2.0, 5.0},
+        {-1.0, 3.0},
     };
     shapes[2] = new novikov::Polygon(vertices, vertexCount);
   }
@@ -125,7 +127,7 @@ int main()
   std::cout << "Before scaling:\n";
   novikov::printShapes(shapes, count);
 
-  novikov::point_t pivot = { 0.0, 0.0 };
+  novikov::point_t pivot = {0.0, 0.0};
   double coefficient = 0.0;
 
   std::cout << "\nEnter scaling point x and y, then coefficient:\n";

@@ -22,7 +22,7 @@ double novikov::Triangle::getArea() const
 
 novikov::point_t novikov::Triangle::getCenter() const
 {
-  return { (a_.x + b_.x + c_.x) / 3.0, (a_.y + b_.y + c_.y) / 3.0 };
+  return {(a_.x + b_.x + c_.x) / 3.0, (a_.y + b_.y + c_.y) / 3.0};
 }
 
 novikov::rectangle_t novikov::Triangle::getFrameRect() const
@@ -65,8 +65,8 @@ novikov::rectangle_t novikov::Triangle::getFrameRect() const
     maxY = c_.y;
   }
 
-  const point_t center = { (maxX + minX) / 2.0, (maxY + minY) / 2.0 };
-  return { maxX - minX, maxY - minY, center };
+  const point_t center = {(maxX + minX) / 2.0, (maxY + minY) / 2.0};
+  return {maxX - minX, maxY - minY, center};
 }
 
 void novikov::Triangle::move(const point_t& point)
