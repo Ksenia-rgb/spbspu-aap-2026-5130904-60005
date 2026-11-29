@@ -11,6 +11,7 @@ namespace usmanov
   const int arg_errors_exitcode1 = 1;
   const int arr_errors_exitcode2 = 2;
   const int other_errors_exitcode3 = 3;
+  const int expected_args_count = 4;
   const int num_index = 1;
   const int input_index = 2;
   const int output_index = 3;
@@ -20,7 +21,7 @@ namespace usmanov
 
   void checks(int ac, char **av)
   {
-    if (ac != 4)
+    if (ac != expected_args_count)
     {
       throw std::runtime_error("Invalid arguments count");
     }
@@ -133,7 +134,6 @@ namespace usmanov
 int main(int argc, char **argv)
 {
   namespace ad = usmanov;
-  int stack_array[ad::stack_args_count] = {};
   int *heap_array = nullptr;
   try
   {
@@ -178,6 +178,7 @@ int main(int argc, char **argv)
         std::cerr << "Matrix is too big for stack" << '\n';
         return ad::arr_errors_exitcode2;
       }
+      int stack_array[ad::stack_args_count] = {};
       ad::matrixInput(stack_array, rows, cols, input);
       ad::results(stack_array, rows, cols, output);
     }
@@ -209,3 +210,4 @@ int main(int argc, char **argv)
   }
   return 0;
 }
+
