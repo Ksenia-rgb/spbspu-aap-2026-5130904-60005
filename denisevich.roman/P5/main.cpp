@@ -1,0 +1,121 @@
+#include <algorithm>
+#include <iostream>
+#include <limits>
+#include <stdexcept>
+
+#include "../common/shapes/base-types.hpp"
+#include "../common/shapes/bubble.hpp"
+#include "../common/shapes/diamond.hpp"
+#include "../common/shapes/rectangle.hpp"
+#include "../common/shapes/base-shape.hpp"
+
+namespace denisevich {
+  static void scalefigures(Shape** array, std::size_t size, point_t position, double factor)
+  {
+    if (array == nullptr || factor <= 0.0) {
+      throw std::invalid_argument("Incorrect input");
+    }
+    for (std::size_t i = 0; i < size; ++i) {
+      const point_t before = array[i]->getFrameRect().pos;
+      array[i]->move(position);
+      const point_t after = array[i]->getFrameRect().pos;
+      array[i]->scale(factor);
+      array[i]->move(factor * (before.x - after.x), factor * (before.y - after.y));
+    }
+  }
+
+  static double summareas(const Shape* const* array, std::size_t size)
+  {
+    double sum = 0.0;
+    for (std::size_t i = 0; i < size; ++i) {
+      sum += array[i]->getArea();
+    }
+    return sum;
+  }
+
+  static void display(const Shape* const* array, std::size_t size)
+  {
+    std::cout << "Areas: " << '\n';
+    for (std::size_t i = 0; i < size; ++i) {
+      std::cout << array[i]->getArea() << ' ';
+    }
+    std::cout << '\n';
+    std::cout << "Frames: " << '\n';
+    for (std::size_t i = 0; i < size; ++i) {
+      const rectangle_t frame = array[i]->getFrameRect();
+      const double x = frame.pos.x;
+      const double y = frame.pos.y;
+      const double w = frame.width;
+      const double h = frame.height;
+      std::cout << "x: " << x << " y: " << y << " w: " << w << " h: " << h << '\n';
+    }
+    std::cout << '\n';
+  }
+
+  static rectangle_t getbigframe(const Shape* const* array, std::size_t k)
+  {
+    if (array == nullptr || k == 0) {
+      throw std::invalid_argument("getbigframe: wrong input");
+    }
+    const double half = 0.5;
+    double maxx = std::numeric_limits< double >::lowest();
+    double minx = std::numeric_limits< double >::max();
+    double maxy = std::numeric_limits< double >::lowest();
+    double miny = std::numeric_limits< double >::max();
+    for (std::size_t i = 0; i < k; ++i) {
+      const rectangle_t frame = array[i]->getFrameRect();
+      const double halfWidth = frame.width * half;
+      const double halfHeight = frame.height * half;
+      maxx = std::max(maxx, frame.pos.x + halfWidth);
+      minx = std::min(minx, frame.pos.x - halfWidth);
+      maxy = std::max(maxy, frame.pos.y + halfHeight);
+      miny = std::min(miny, frame.pos.y - halfHeight);
+    }
+    const point_t center{minx + (maxx - minx) * half, miny + (maxy - miny) * half};
+    return rectangle_t{center, maxx - minx, maxy - miny};
+  }
+
+  static void printframe(const rectangle_t& frame)
+  {
+    std::cout << "pos.x: " << frame.pos.x << " pos.y: " << frame.pos.y << '\n';
+    std::cout << "width: " << frame.width << " height: " << frame.height << '\n';
+  }
+}
+
+int main()
+{
+  using namespace denisevich;
+  double x = 0.0;
+  double y = 0.0;
+  std::cout << "Please, specify the scale point" << '\n';
+  try {
+    if (!(std::cin >> x >> y)) {
+      throw std::invalid_argument("Input error");
+    }
+    std::cout << '\n';
+    std::cout << "Scale: ";
+    double scale = 0.0;
+    if (!(std::cin >> scale) || scale <= 0.0) {
+      throw std::invalid_argument("Input error");
+    }
+    std::cout << '\n';
+    const std::size_t count = 3;
+    Rectangle rect{rectangle_t{point_t{4.5, 5.2}, 7.0, 4.0}};
+    Bubble bub{point_t{4.0, 3.0}, point_t{5.0, 6.0}, 12.0};
+    Diamond d{6.0, 8.0, point_t{31.0, 17.0}};
+    Shape* array[count] = {&rect, &bub, &d};
+    Shape** pointer = array;
+    display(array, count);
+    std::cout << summareas(pointer, count) << '\n';
+    printframe(getbigframe(pointer, count));
+    std::cout << '\n';
+    scalefigures(pointer, count, point_t{x, y}, scale);
+    display(array, count);
+    std::cout << summareas(pointer, count) << '\n';
+    printframe(getbigframe(pointer, count));
+  } catch (const std::exception& e) {
+    std::cerr << e.what() << '\n';
+    return 1;
+  }
+  return 0;
+}
