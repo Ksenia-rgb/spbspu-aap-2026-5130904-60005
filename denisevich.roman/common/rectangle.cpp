@@ -5,7 +5,8 @@
 denisevich::Rectangle::Rectangle(rectangle_t input):
   data_(input)
 {
-  if (input.width <= 0.0 || input.height <= 0.0) {
+  if (input.width <= 0.0 || input.height <= 0.0)
+  {
     throw std::invalid_argument("rectangle must be real");
   }
 }
@@ -33,7 +34,8 @@ void denisevich::Rectangle::move(point_t p)
 
 void denisevich::Rectangle::scale(double k)
 {
-  if (k <= 0.0) {
+  if (k <= 0.0)
+  {
     throw std::invalid_argument("Rectangle.scale() : invalid size factor");
   }
   data_.height *= k;
