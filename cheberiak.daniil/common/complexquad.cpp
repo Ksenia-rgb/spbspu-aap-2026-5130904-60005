@@ -1,6 +1,6 @@
-#include "base-types.hpp"
-#include "complexquad.hpp"
-#include "stdexcept"
+#include <shapes/base-types.hpp>
+#include <shapes/complexquad.hpp>
+#include <stdexcept>
 #include <cmath>
 #include <algorithm>
 

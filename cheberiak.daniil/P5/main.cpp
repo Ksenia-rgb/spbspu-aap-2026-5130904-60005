@@ -1,11 +1,12 @@
 #include <iostream>
 #include <cmath>
+#include <stdexcept>
 
-#include "base-types.hpp"
-#include "shape.hpp"
-#include "rectangle.hpp"
-#include "xquare.hpp"
-#include "complexquad.hpp"
+#include <shapes/base-types.hpp>
+#include <shapes/shape.hpp>
+#include <shapes/rectangle.hpp>
+#include <shapes/xquare.hpp>
+#include <shapes/complexquad.hpp>
 
 namespace cheberiak
 {

@@ -1,6 +1,6 @@
-#include "base-types.hpp"
-#include "xquare.hpp"
-#include "stdexcept"
+#include <shapes/base-types.hpp>
+#include <shapes/xquare.hpp>
+#include <stdexcept>
 #include <cmath>
 
 namespace cheberiak
