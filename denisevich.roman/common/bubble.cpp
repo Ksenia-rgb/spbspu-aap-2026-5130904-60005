@@ -9,7 +9,8 @@ denisevich::Bubble::Bubble(point_t c, point_t s, double r):
   strange_(s)
 {
   const double distance = std::hypot(s.x - c.x, s.y - c.y);
-  if (r <= 0.0 || distance <= 0.0 || distance >= r) {
+  if (r <= 0.0 || distance <= 0.0 || distance >= r)
+  {
     throw std::invalid_argument("Bubble : unacceptable point or radius");
   }
 }
@@ -42,7 +43,8 @@ void denisevich::Bubble::move(double dx, double dy)
 
 void denisevich::Bubble::scale(double k)
 {
-  if (k <= 0.0) {
+  if (k <= 0.0)
+  {
     throw std::invalid_argument("Bubble.scale() : invalid size factor");
   }
   center_.x = strange_.x + k * (center_.x - strange_.x);
