@@ -10,7 +10,7 @@
 #include "../common/shapes/shape.hpp"
 
 namespace denisevich {
-  static void scalefigures(Shape** array, std::size_t size, point_t position, double factor)
+  static void scalefigures(Shape* const * const array, std::size_t size, point_t position, double factor)
   {
     if (array == nullptr || factor <= 0.0) {
       throw std::invalid_argument("Incorrect input");
