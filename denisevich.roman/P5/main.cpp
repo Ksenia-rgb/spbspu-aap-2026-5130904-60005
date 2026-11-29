@@ -100,11 +100,15 @@ int main()
     }
     std::cout << '\n';
     const std::size_t count = 3;
-    Rectangle rect{rectangle_t{point_t{4.5, 5.2}, 7.0, 4.0}};
-    Bubble bub{point_t{4.0, 3.0}, point_t{5.0, 6.0}, 12.0};
-    Diamond d{6.0, 8.0, point_t{31.0, 17.0}};
+    const double number1 = 3.0;
+    const double number2 = 7.0;
+    const double number3 = 4.0;
+    const double number4 = 5.0;
+    Rectangle rect{rectangle_t{point_t{number1, number2}, number3, number4}};
+    Bubble bub{point_t{number1, number4}, point_t{number3, number2}, number1};
+    Diamond d{number4, number2, point_t{number3, number3}};
     Shape* array[count] = {&rect, &bub, &d};
-    Shape** pointer = array;
+    Shape* const * pointer = array;
     display(array, count);
     std::cout << summareas(pointer, count) << '\n';
     printframe(getbigframe(pointer, count));
