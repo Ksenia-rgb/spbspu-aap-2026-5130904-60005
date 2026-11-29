@@ -1,6 +1,8 @@
-#include <shapes/base-types.hpp>
+#include <iostream>
+#include "shapes/base-types.hpp"
 #include <stdexcept>
-#include <shapes/rectangle.hpp>
+#include "shapes/rectangle.hpp"
+#include "shapes/base-types.hpp"
 
 namespace cheberiak
 {
