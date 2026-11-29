@@ -3,11 +3,11 @@
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
-#include "../common/base-types.hpp"
-#include "../common/complexquad.hpp"
-#include "../common/rectangle.hpp"
-#include "../common/shape.hpp"
-#include "../common/triangle.hpp"
+#include "shapes/base-types.hpp"
+#include "shapes/complexquad.hpp"
+#include "shapes/rectangle.hpp"
+#include "shapes/shape.hpp"
+#include "shapes/triangle.hpp"
 
 namespace psareva
 {
