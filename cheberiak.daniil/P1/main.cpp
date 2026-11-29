@@ -56,24 +56,24 @@ int main()
   const int exit_code_incorrect_input = 1;
   const int exit_code_short_seq = 2;
   const std::size_t min_sequence_length_ = 3;
-  cheberiak::SumDup SumDup;
-  cheberiak::MonInc MonInc;
+  cheberiak::SumDup sum_dup;
+  cheberiak::MonInc mon_inc;
   while (std::cin >> n) {
     if (n == 0) {
       break;
     }
-    MonInc.longestNonDecreasing(n);
-    SumDup.countPreviousSum(n);
+    mon_inc.longestNonDecreasing(n);
+    sum_dup.countPreviousSum(n);
   }
   if (std::cin.fail()) {
     std::cerr << "Error: invalid input\n";
     return exit_code_incorrect_input;
   }
-  std::cout << MonInc.ans_for_6_ << std::endl;
-  if (SumDup.count_ < min_sequence_length_) {
+  std::cout << mon_inc.ans_for_6_ << std::endl;
+  if (sum_dup.count_ < min_sequence_length_) {
     std::cerr << "Sequence is too short";
     return exit_code_short_seq;
   }
-  std::cout << SumDup.ans_for_15_ << std::endl;
+  std::cout << sum_dup.ans_for_15_ << std::endl;
   return exit_code_good;
 }
