@@ -6,7 +6,7 @@
 
 namespace andrijchuk {
     class Rectangle: rectangle_t, public Shape {
-    public: 
+    public:
         Rectangle(double width, double height, point_t pos);
         double getArea() const noexcept override;
         rectangle_t getFrameRect() const noexcept override;

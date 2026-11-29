@@ -4,7 +4,7 @@
 #include <cstddef>
 #include "./base-types.hpp"
 #include "./shape.hpp"
-    
+
 namespace andrijchuk {
     class Complexquad: public Shape {
     private:

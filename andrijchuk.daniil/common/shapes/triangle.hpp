@@ -8,7 +8,7 @@
 namespace andrijchuk {
     class Triangle: public Shape {
     private:
-        static constexpr std::size_t numb_vert_tr = 3; 
+        static constexpr std::size_t numb_vert_tr = 3;
         point_t vert_[numb_vert_tr];
         point_t pos;
     public:
