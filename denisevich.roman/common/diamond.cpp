@@ -7,7 +7,8 @@ denisevich::Diamond::Diamond(double dgx, double dgy, point_t c):
   diagy_(dgy),
   center_(c)
 {
-  if (dgx <= 0.0 || dgy <= 0.0) {
+  if (dgx <= 0.0 || dgy <= 0.0)
+  {
     throw std::invalid_argument("Diamond : diagonals must be positive");
   }
 }
@@ -37,7 +38,8 @@ void denisevich::Diamond::move(double dx, double dy)
 
 void denisevich::Diamond::scale(double k)
 {
-  if (k <= 0.0) {
+  if (k <= 0.0)
+  {
     throw std::invalid_argument("Diamond.scale() : invalid size factor");
   }
   diagx_ *= k;
