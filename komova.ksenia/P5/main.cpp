@@ -7,7 +7,8 @@
 #include "../common/shapes/xquare.hpp"
 #include "../common/shapes/ring.hpp"
 
-namespace komova {
+namespace komova
+{
   const double two = 2.0;
   const int input_error_code = 1;
   const size_t shapes_count = 4;
@@ -25,7 +26,8 @@ namespace komova {
     double right = first.pos.x + first.width / two;
     double bottom = first.pos.y - first.height / two;
     double top = first.pos.y + first.height / two;
-    for (size_t i = 1; i < len; i++) {
+    for (size_t i = 1; i < len; i++)
+    {
       const rectangle_t frame = shapes[i]->getFrameRect();
       left = std::min(left, frame.pos.x - frame.width / two);
       right = std::max(right, frame.pos.x + frame.width / two);
@@ -38,7 +40,8 @@ namespace komova {
   void print(const Shape *const *const shapes, size_t len)
   {
     double total_area = 0.0;
-    for (size_t i = 0; i < len; i++) {
+    for (size_t i = 0; i < len; i++)
+    {
       const double area = shapes[i]->getArea();
       total_area += area;
       std::cout << "shape " << i + 1 << ": area = " << area << "; frame: ";
@@ -53,10 +56,12 @@ namespace komova {
 
   void scaleAbout(Shape *const *const shapes, size_t len, point_t pt, double k)
   {
-    if (k <= 0.0) {
+    if (k <= 0.0)
+    {
       throw std::invalid_argument("Scale factor must be positive");
     }
-    for (size_t i = 0; i < len; i++) {
+    for (size_t i = 0; i < len; i++)
+    {
       Shape *const shape = shapes[i];
       const point_t old = shape->getFrameRect().pos;
       shape->move(pt);
@@ -68,25 +73,45 @@ namespace komova {
 
 int main()
 {
-  try {
-    komova::Rectangle rect1(komova::point_t{0.0, 0.0}, 4.0, 2.0);
-    komova::Rectangle rect2(komova::point_t{-3.0, 1.0}, 1.5, 1.5);
-    komova::Xquare xq(komova::point_t{5.0, 5.0}, 3.0);
-    komova::Ring ring(komova::point_t{1.0, 7.0}, 2.5, 2.0);
+  const double rect1_xy = 0.0;
+  const double rect1_width = 4.0;
+  const double rect1_height = 2.0;
+
+  const double rect2_x = -3.0;
+  const double rect2_y = 1.0;
+  const double rect2_side = 1.5;
+
+  const double xquare_xy = 5.0;
+  const double xquare_side = 3.0;
+
+  const double ring_x = 1.0;
+  const double ring_y = 7.0;
+  const double ring_outer_radius = 2.5;
+  const double ring_inner_radius = 2.0;
+
+  try
+  {
+    komova::Rectangle rect1(komova::point_t{rect1_xy, rect1_xy}, rect1_width, rect1_height);
+    komova::Rectangle rect2(komova::point_t{rect2_x, rect2_y}, rect2_side, rect2_side);
+    komova::Xquare xq(komova::point_t{xquare_xy, xquare_xy}, xquare_side);
+    komova::Ring ring(komova::point_t{ring_x, ring_y}, ring_outer_radius, ring_inner_radius);
     komova::Shape *const shapes[komova::shapes_count] = {&rect1, &rect2, &xq, &ring};
     std::cout << "Before scaling:\n";
     komova::print(shapes, komova::shapes_count);
     komova::point_t pt{};
     double k = 0.0;
     std::cout << "Enter point x y and scale factor k: ";
-    if (!(std::cin >> pt.x >> pt.y >> k)) {
+    if (!(std::cin >> pt.x >> pt.y >> k))
+    {
       std::cerr << "Error: invalid input\n";
       return komova::input_error_code;
     }
     komova::scaleAbout(shapes, komova::shapes_count, pt, k);
     std::cout << "After scaling:\n";
     komova::print(shapes, komova::shapes_count);
-  } catch (const std::invalid_argument &e) {
+  }
+  catch (const std::invalid_argument &e)
+  {
     std::cerr << "Error: " << e.what() << "\n";
     return komova::input_error_code;
   }
