@@ -99,7 +99,7 @@ novikov::point_t novikov::Polygon::getCenter() const
   }
   const double centroid_factor = 3.0;
   const double divisor = centroid_factor * twice_area;
-  return { center_x / divisor, center_y / divisor };
+  return {center_x / divisor, center_y / divisor};
 }
 
 novikov::rectangle_t novikov::Polygon::getFrameRect() const
@@ -130,8 +130,8 @@ novikov::rectangle_t novikov::Polygon::getFrameRect() const
   }
 
   const double half = 0.5;
-  const point_t center = { (min_x + max_x) * half, (min_y + max_y) * half };
-  return { max_x - min_x, max_y - min_y, center };
+  const point_t center = {(min_x + max_x) * half, (min_y + max_y) * half};
+  return {max_x - min_x, max_y - min_y, center};
 }
 
 void novikov::Polygon::move(const point_t& point)

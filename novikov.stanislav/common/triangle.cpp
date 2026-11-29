@@ -24,7 +24,7 @@ double novikov::Triangle::getArea() const
 novikov::point_t novikov::Triangle::getCenter() const
 {
   const double vertex_count = 3.0;
-  return { (a_.x + b_.x + c_.x) / vertex_count, (a_.y + b_.y + c_.y) / vertex_count };
+  return {(a_.x + b_.x + c_.x) / vertex_count, (a_.y + b_.y + c_.y) / vertex_count};
 }
 
 novikov::rectangle_t novikov::Triangle::getFrameRect() const
@@ -68,8 +68,8 @@ novikov::rectangle_t novikov::Triangle::getFrameRect() const
   }
 
   const double half = 0.5;
-  const point_t center = { (max_x + min_x) * half, (max_y + min_y) * half };
-  return { max_x - min_x, max_y - min_y, center };
+  const point_t center = {(max_x + min_x) * half, (max_y + min_y) * half};
+  return {max_x - min_x, max_y - min_y, center};
 }
 
 void novikov::Triangle::move(const point_t& point)
