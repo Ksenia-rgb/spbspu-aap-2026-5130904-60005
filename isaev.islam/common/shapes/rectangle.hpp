@@ -10,7 +10,7 @@ namespace isaev
   {
   public:
     Rectangle(const point_t & center, double width, double height);
-    Rectangle(const point_t & leftBottom, const point_t & rightTop);
+    Rectangle(const point_t & left_bottom, const point_t & right_top);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t & p) override;

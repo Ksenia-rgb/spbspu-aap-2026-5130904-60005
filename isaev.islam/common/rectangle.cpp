@@ -6,15 +6,29 @@
 
 namespace
 {
+  bool isFinite(const isaev::point_t & p)
+  {
+    return std::isfinite(p.x) && std::isfinite(p.y);
+  }
+
   void validate(const isaev::rectangle_t & r)
   {
     const double area = r.width * r.height;
-    const bool finite = std::isfinite(r.pos.x) && std::isfinite(r.pos.y) &&
-      std::isfinite(r.width) && std::isfinite(r.height) && std::isfinite(area);
-    if (!finite || !(r.width > 0.0) || !(r.height > 0.0) || !(area > 0.0))
+    bool ok = isFinite(r.pos);
+    ok = ok && std::isfinite(r.width) && std::isfinite(r.height);
+    ok = ok && std::isfinite(area) && (r.width > 0.0) && (r.height > 0.0) && (area > 0.0);
+    if (!ok)
     {
       throw std::invalid_argument("Rectangle: invalid or overflowing parameters");
     }
+  }
+
+  isaev::rectangle_t makeRectangle(const isaev::point_t & left_bottom, const isaev::point_t & right_top)
+  {
+    const double width = right_top.x - left_bottom.x;
+    const double height = right_top.y - left_bottom.y;
+    const isaev::point_t center{left_bottom.x + width / 2, left_bottom.y + height / 2};
+    return isaev::rectangle_t{width, height, center};
   }
 }
 
@@ -24,9 +38,8 @@ isaev::Rectangle::Rectangle(const point_t & center, double width, double height)
   validate(rect_);
 }
 
-isaev::Rectangle::Rectangle(const point_t & leftBottom, const point_t & rightTop):
-  rect_{rightTop.x - leftBottom.x, rightTop.y - leftBottom.y,
-    {(leftBottom.x + rightTop.x) / 2.0, (leftBottom.y + rightTop.y) / 2.0}}
+isaev::Rectangle::Rectangle(const point_t & left_bottom, const point_t & right_top):
+  rect_(makeRectangle(left_bottom, right_top))
 {
   validate(rect_);
 }

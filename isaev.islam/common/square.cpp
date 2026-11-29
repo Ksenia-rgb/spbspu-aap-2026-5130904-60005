@@ -9,9 +9,9 @@ namespace
   void validate(const isaev::point_t & center, double side)
   {
     const double area = side * side;
-    const bool finite = std::isfinite(center.x) && std::isfinite(center.y) &&
-      std::isfinite(side) && std::isfinite(area);
-    if (!finite || !(side > 0.0) || !(area > 0.0))
+    bool ok = std::isfinite(center.x) && std::isfinite(center.y);
+    ok = ok && std::isfinite(side) && std::isfinite(area) && (side > 0.0) && (area > 0.0);
+    if (!ok)
     {
       throw std::invalid_argument("Square: invalid or overflowing parameters");
     }

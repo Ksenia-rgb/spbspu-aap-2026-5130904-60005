@@ -124,10 +124,10 @@ isaev::rectangle_t isaev::formTotalFrameRect(const Shape* const* shapes, std::si
   for (std::size_t i = 0; i < k; i++)
   {
     const rectangle_t frame = shapes[i]->getFrameRect();
-    const double left = frame.pos.x - frame.width / 2.0;
-    const double right = frame.pos.x + frame.width / 2.0;
-    const double bottom = frame.pos.y - frame.height / 2.0;
-    const double top = frame.pos.y + frame.height / 2.0;
+    const double left = frame.pos.x - frame.width / 2;
+    const double right = frame.pos.x + frame.width / 2;
+    const double bottom = frame.pos.y - frame.height / 2;
+    const double top = frame.pos.y + frame.height / 2;
     min_x = (i == 0) ? left : std::min(min_x, left);
     max_x = (i == 0) ? right : std::max(max_x, right);
     min_y = (i == 0) ? bottom : std::min(min_y, bottom);
@@ -135,7 +135,7 @@ isaev::rectangle_t isaev::formTotalFrameRect(const Shape* const* shapes, std::si
   }
   const double w = max_x - min_x;
   const double h = max_y - min_y;
-  return rectangle_t{w, h, {min_x + w / 2.0, min_y + h / 2.0}};
+  return rectangle_t{w, h, {min_x + w / 2, min_y + h / 2}};
 }
 
 void isaev::displayShapesSpecs(std::ostream& out, const char* title, const Shape* const* shapes, std::size_t k)

@@ -10,6 +10,7 @@ namespace
   using isaev::point_t;
 
   constexpr double epsilon = 1e-12;
+  constexpr double centroid_coef = 6.0;
 
   double getSignedArea(const std::vector< point_t > & v)
   {
@@ -22,7 +23,7 @@ namespace
       const point_t & b = v[(i + 1) % n];
       sum += (a.x - o.x) * (b.y - o.y) - (b.x - o.x) * (a.y - o.y);
     }
-    return sum / 2.0;
+    return sum / 2;
   }
 
   point_t getCenter(const std::vector< point_t > & v)
@@ -44,12 +45,13 @@ namespace
       cx += (ax + bx) * cross;
       cy += (ay + by) * cross;
     }
-    return {o.x + cx / (6.0 * area), o.y + cy / (6.0 * area)};
+    const double k = centroid_coef * area;
+    return {o.x + cx / k, o.y + cy / k};
   }
 
   void validate(const std::vector< point_t > & v)
   {
-    for (const point_t & p: v)
+    for (const point_t & p : v)
     {
       if (!std::isfinite(p.x) || !std::isfinite(p.y))
       {
@@ -91,18 +93,18 @@ double isaev::Polygon::getArea() const
 
 isaev::rectangle_t isaev::Polygon::getFrameRect() const
 {
-  double minX = vertices_[0].x;
-  double maxX = vertices_[0].x;
-  double minY = vertices_[0].y;
-  double maxY = vertices_[0].y;
-  for (const point_t & v: vertices_)
+  double min_x = vertices_[0].x;
+  double max_x = vertices_[0].x;
+  double min_y = vertices_[0].y;
+  double max_y = vertices_[0].y;
+  for (const point_t & v : vertices_)
   {
-    minX = std::min(minX, v.x);
-    maxX = std::max(maxX, v.x);
-    minY = std::min(minY, v.y);
-    maxY = std::max(maxY, v.y);
+    min_x = std::min(min_x, v.x);
+    max_x = std::max(max_x, v.x);
+    min_y = std::min(min_y, v.y);
+    max_y = std::max(max_y, v.y);
   }
-  return {maxX - minX, maxY - minY, {(minX + maxX) / 2.0, (minY + maxY) / 2.0}};
+  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2, (min_y + max_y) / 2}};
 }
 
 void isaev::Polygon::move(const point_t & p)
@@ -114,7 +116,7 @@ void isaev::Polygon::move(const point_t & p)
 void isaev::Polygon::move(double dx, double dy)
 {
   std::vector< point_t > tmp(vertices_);
-  for (point_t & v: tmp)
+  for (point_t & v : tmp)
   {
     v.x += dx;
     v.y += dy;
@@ -131,7 +133,7 @@ void isaev::Polygon::scale(double k)
   }
   const point_t c = getCenter(vertices_);
   std::vector< point_t > tmp(vertices_);
-  for (point_t & v: tmp)
+  for (point_t & v : tmp)
   {
     v.x = c.x + (v.x - c.x) * k;
     v.y = c.y + (v.y - c.y) * k;
