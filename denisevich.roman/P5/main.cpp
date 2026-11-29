@@ -108,7 +108,7 @@ int main()
     Bubble bub{point_t{number1, number4}, point_t{number3, number2}, number1};
     Diamond d{number4, number2, point_t{number3, number3}};
     Shape* array[count] = {&rect, &bub, &d};
-    Shape** pointer = array;
+    Shape* const * const pointer = array;
     display(array, count);
     std::cout << summareas(pointer, count) << '\n';
     printframe(getbigframe(pointer, count));
