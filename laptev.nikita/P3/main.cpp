@@ -69,21 +69,17 @@ namespace laptev {
   std::size_t cntNzrDig(const int* a, std::size_t rows, std::size_t cols)
   {
     std::size_t count = 0;
-    const std::size_t d_min = -static_cast<std::size_t>(rows) + 1;
-    const std::size_t d_max = static_cast< std::size_t >(cols) - 1;
-    for (std::size_t d = d_min; d <= d_max; ++d) {
-      if (d == 0) {
-        continue;
-      }
+
+    for (std::size_t d = 1; d < cols; ++d) {
       bool has_zero = false;
       bool has_elem = false;
       for (std::size_t i = 0; i < rows; ++i) {
-        const std::size_t j = static_cast< std::size_t >(i) + d;
-        if (j < 0 || j >= static_cast< std::size_t >(cols)) {
-          continue;
+        std::size_t j = i + d;
+        if (j >= cols) {
+          break;
         }
         has_elem = true;
-        if (a[i * cols + static_cast< std::size_t >(j)] == 0) {
+        if (a[i * cols + j] == 0) {
           has_zero = true;
           break;
         }
@@ -92,6 +88,26 @@ namespace laptev {
         ++count;
       }
     }
+
+    for (std::size_t d = 1; d < rows; ++d) {
+      bool has_zero = false;
+      bool has_elem = false;
+      for (std::size_t j = 0; j < cols; ++j) {
+        std::size_t i = j + d;
+        if (i >= rows) {
+          break;
+        }
+        has_elem = true;
+        if (a[i * cols + j] == 0) {
+          has_zero = true;
+          break;
+        }
+      }
+      if (has_elem && !has_zero) {
+        ++count;
+      }
+    }
+
     return count;
   }
 }
