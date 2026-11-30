@@ -62,9 +62,9 @@ void scaleAllRelativeTo(Shape* const* shapes, int count, const point_t& p, doubl
   for (int i = 0; i < count; ++i) {
     rectangle_t fr = shapes[i]->getFrameRect();
     point_t c = fr.pos;
-    shapes[i]->scale(factor);  
+    shapes[i]->scale(factor);
     point_t newC{p.x + (c.x - p.x) * factor, p.y + (c.y - p.y) * factor};
-    shapes[i]->move(newC);  
+    shapes[i]->move(newC);
   }
 }
 int main()
