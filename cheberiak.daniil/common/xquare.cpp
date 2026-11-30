@@ -5,7 +5,7 @@
 
 namespace cheberiak
 {
-  xquare::xquare(const double side, const point_t pos):
+  Xquare::Xquare(const double side, const point_t pos):
     side_(side),
     pos_(pos)
   {
@@ -14,26 +14,27 @@ namespace cheberiak
       throw std::invalid_argument("invalid_argument");
     }
   }
-  double xquare::getArea() const
+  double Xquare::getArea() const
   {
-    double diagonal = side_ * sqrt(2);
-    return 0.5 * diagonal * diagonal;
+    constexpr double HALF = 0.5;
+    const double diagonal = side_ * sqrt(2);
+    return HALF * diagonal * diagonal;
   };
-  rectangle_t xquare::getFrameRect() const
+  rectangle_t Xquare::getFrameRect() const
   {
-    double rectangle_side = side_ * sqrt(2);
+    const double rectangle_side = side_ * sqrt(2);
     return rectangle_t{rectangle_side, rectangle_side, pos_};
   }
-  void xquare::move(const point_t point)
+  void Xquare::move(const point_t point)
   {
     pos_ = point;
   }
-  void xquare::move(const double dx, const double dy)
+  void Xquare::move(const double dx, const double dy)
   {
     pos_.x += dx;
     pos_.y += dy;
   }
-  void xquare::scale(const double k)
+  void Xquare::scale(const double k)
   {
     if (k <= 0)
     {

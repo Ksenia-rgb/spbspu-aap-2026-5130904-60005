@@ -1,12 +1,10 @@
-#include <iostream>
 #include "shapes/base-types.hpp"
 #include <stdexcept>
 #include "shapes/rectangle.hpp"
-#include "shapes/base-types.hpp"
 
 namespace cheberiak
 {
-  rectangle::rectangle(const double width, const double height, const point_t pos):
+  Rectangle::Rectangle(const double width, const double height, const point_t pos):
     width_(width),
     height_(height),
     pos_(pos)
@@ -16,24 +14,24 @@ namespace cheberiak
       throw std::invalid_argument("invalid_argument");
     }
   }
-  double rectangle::getArea() const
+  double Rectangle::getArea() const
   {
     return width_ * height_;
   };
-  rectangle_t rectangle::getFrameRect() const
+  rectangle_t Rectangle::getFrameRect() const
   {
     return rectangle_t{width_, height_, pos_};
   }
-  void rectangle::move(const point_t point)
+  void Rectangle::move(const point_t point)
   {
     pos_ = point;
   }
-  void rectangle::move(const double dx, const double dy)
+  void Rectangle::move(const double dx, const double dy)
   {
     pos_.x += dx;
     pos_.y += dy;
   }
-  void rectangle::scale(const double k)
+  void Rectangle::scale(const double k)
   {
     if (k <= 0)
     {

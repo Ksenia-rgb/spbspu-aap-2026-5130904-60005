@@ -1,5 +1,5 @@
-#ifndef CHEBERIAK_BASE_TYPES_HPP
-#define CHEBERIAK_BASE_TYPES_HPP
+#ifndef BASE_TYPES_HPP
+#define BASE_TYPES_HPP
 namespace cheberiak
 {
   struct point_t
