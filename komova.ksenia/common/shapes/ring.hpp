@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace komova {
-  class Ring: public Shape {
+namespace komova
+{
+  class Ring: public Shape
+  {
   public:
     Ring(point_t center, double outer_radius, double inner_radius);
     double getArea() const override;

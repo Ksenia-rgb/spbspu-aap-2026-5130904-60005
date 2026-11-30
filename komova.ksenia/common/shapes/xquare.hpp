@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace komova {
-  class Xquare: public Shape {
+namespace komova
+{
+  class Xquare: public Shape
+  {
   public:
     Xquare(point_t center, double side);
     double getArea() const override;
