@@ -77,7 +77,6 @@ int main()
 
   try {
     printAll(shapes, count);
-
     std::cout << "\nТочка масштабирования (x y): ";
     double px, py;
     if (!(std::cin >> px >> py)) {

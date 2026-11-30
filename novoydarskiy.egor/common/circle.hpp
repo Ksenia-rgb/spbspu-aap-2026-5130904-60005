@@ -15,7 +15,7 @@ namespace novoydarskiy{
   private:
     point_t center_;
     double radius_;
-  };  
+  };
 }
 
-#endif 
+#endif

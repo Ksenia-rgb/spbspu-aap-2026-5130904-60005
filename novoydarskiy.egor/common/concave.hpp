@@ -22,7 +22,6 @@ namespace novoydarskiy{
     static double triangleArea(const point_t& a, const point_t& b, const point_t& c);
     bool isValid() const;
   };
-  
 }
 
 #endif
