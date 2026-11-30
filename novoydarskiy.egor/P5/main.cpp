@@ -54,7 +54,7 @@ void printAll(Shape* const* shapes, int count)
   }
   std::cout << "  Общий ограничивающий прямоугольник: ширина=" << maxX - minX;
   std::cout << ", высота=" << maxY - minY;
-  std::cout << ", центр=(" << (minX + maxX) / 2.0 << ", " << (minY + maxY) / 2.0 << ")\n;
+  std::cout << ", центр=(" << (minX + maxX) / 2.0 << ", " << (minY + maxY) / 2.0 << ")\n";
 }
 
 void scaleAllRelativeTo(Shape* const* shapes, int count, const point_t& p, double factor)
