@@ -5,7 +5,7 @@
 
 namespace yasko
 {
-  class Diamond : public Shape
+  class Diamond: public Shape
   {
   public:
     Diamond(const point_t &center, double vertical_diag, double horizontal_diag);
