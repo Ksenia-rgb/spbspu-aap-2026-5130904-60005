@@ -70,6 +70,10 @@ namespace udalcova {
       buf[len] = c;
       ++len;
     }
+    if (buf != nullptr && len == 0) {
+      std::free(buf);
+      return nullptr;
+    }
     if (buf != nullptr) {
       buf[len] = '\0';
     }
@@ -79,10 +83,11 @@ namespace udalcova {
   int process(std::istream &in, std::ostream &out, std::ostream &err)
   {
     char *const src = read(in);
-    char *res = nullptr;
-    if (src != nullptr) {
-      res = static_cast< char * >(std::malloc(length(src) + 1));
+    if (src == nullptr) {
+      err << "Входные данные не предоставлены\n";
+      return errorCode;
     }
+    char *const res = static_cast< char * >(std::malloc(length(src) + 1));
     if (res == nullptr) {
       err << "не удалось выделить памят\n";
       std::free(src);
