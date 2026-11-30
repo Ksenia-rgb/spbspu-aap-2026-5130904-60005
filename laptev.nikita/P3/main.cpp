@@ -30,7 +30,18 @@ namespace laptev {
     return false;
   }
 
-  int numRowLsr(const int* a, std::size_t rows, std::size_t cols)
+  bool readMatrix(std::ifstream& input, int* a, std::size_t total)
+  {
+    for (std::size_t k = 0; k < total; ++k) {
+      if (!(input >> a[k])) {
+        std::cerr << "Cannot read matrix element\n";
+        return false;
+      }
+    }
+    return true;
+  }
+
+  std::size_t numRowLsr(const int* a, std::size_t rows, std::size_t cols)
   {
     std::size_t best_row = 0;
     std::size_t best_len = 0;
@@ -52,12 +63,12 @@ namespace laptev {
         best_row = i + 1;
       }
     }
-    return static_cast< int >(best_row);
+    return best_row;
   }
 
-  int cntNzrDig(const int* a, std::size_t rows, std::size_t cols)
+  std::size_t cntNzrDig(const int* a, std::size_t rows, std::size_t cols)
   {
-    int count = 0;
+    std::size_t count = 0;
     const long long d_min = -static_cast< long long >(rows) + 1;
     const long long d_max = static_cast< long long >(cols) - 1;
     for (long long d = d_min; d <= d_max; ++d) {
@@ -125,20 +136,19 @@ int main(int argc, char** argv)
   const std::size_t cols = static_cast< std::size_t >(input_cols);
 
   int* data = nullptr;
-  const unsigned long long total = static_cast< unsigned long long >(rows) * cols;
+
+  const std::size_t total = rows * cols;
 
   if (mode == laptev::mode_fixed) {
-    static int fixed_buf[laptev::max_fixed_elements];
+    int fixed_buf[laptev::max_fixed_elements];
 
-    if (total > static_cast< unsigned long long >(laptev::max_fixed_elements)) {
+    if (total > static_cast< std::size_t >(laptev::max_fixed_elements)) {
       std::cerr << "Matrix too large for fixed mode\n";
       return laptev::exit_io_error;
     }
-    for (unsigned long long k = 0; k < total; ++k) {
-      if (!(input >> fixed_buf[k])) {
-        std::cerr << "Cannot read matrix element\n";
-        return laptev::exit_io_error;
-      }
+
+    if (!laptev::readMatrix(input, fixed_buf, total)) {
+      return laptev::exit_io_error;
     }
     data = fixed_buf;
   } else {
@@ -148,18 +158,16 @@ int main(int argc, char** argv)
         std::cerr << "Cannot allocate memory\n";
         return laptev::exit_io_error;
       }
-      for (unsigned long long k = 0; k < total; ++k) {
-        if (!(input >> data[k])) {
-          delete[] data;
-          std::cerr << "Cannot read matrix element\n";
-          return laptev::exit_io_error;
-        }
+
+      if (!laptev::readMatrix(input, data, total)) {
+        delete[] data;
+        return laptev::exit_io_error;
       }
     }
   }
 
-  const int r12 = laptev::numRowLsr(data, rows, cols);
-  const int r18 = laptev::cntNzrDig(data, rows, cols);
+  const std::size_t r12 = laptev::numRowLsr(data, rows, cols);
+  const std::size_t r18 = laptev::cntNzrDig(data, rows, cols);
 
   output << r12 << '\n';
   output << r18 << '\n';
