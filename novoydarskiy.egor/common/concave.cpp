@@ -2,7 +2,8 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace novoydarskiy {
+namespace novoydarskiy
+{
 
   double Concave::cross(const point_t &o, const point_t &a, const point_t &b)
   {
@@ -16,26 +17,34 @@ namespace novoydarskiy {
 
   bool Concave::isValid() const
   {
-    for (int i = 0; i < 4; ++i) {
-      for (int j = i + 1; j < 4; ++j) {
-        if (p_[i].x == p_[j].x && p_[i].y == p_[j].y) {
+    for (int i = 0; i < 4; ++i)
+    {
+      for (int j = i + 1; j < 4; ++j)
+      {
+        if (p_[i].x == p_[j].x && p_[i].y == p_[j].y)
+        {
           return false;
         }
       }
     }
     double s[4];
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < 4; ++i)
+    {
       s[i] = cross(p_[i], p_[(i + 1) % 4], p_[(i + 2) % 4]);
     }
     bool hasPos = false, hasNeg = false;
-    for (int i = 0; i < 4; ++i) {
-      if (s[i] > 0) {
+    for (int i = 0; i < 4; ++i)
+    {
+      if (s[i] > 0)
+      {
         hasPos = true;
       }
-      if (s[i] < 0) {
+      if (s[i] < 0)
+      {
         hasNeg = true;
       }
-      if (s[i] == 0) {
+      if (s[i] == 0)
+      {
         throw std::invalid_argument("Четырехугольник вырожденный");
       }
     }
@@ -48,7 +57,8 @@ namespace novoydarskiy {
     p_[1] = b;
     p_[2] = c;
     p_[3] = d;
-    if (!isValid()) {
+    if (!isValid())
+    {
       throw std::invalid_argument("Такого невыпуклого четырехугольника не существует");
     }
     center_ = c;
@@ -63,17 +73,22 @@ namespace novoydarskiy {
   {
     double minX = p_[0].x, maxX = p_[0].x;
     double minY = p_[0].y, maxY = p_[0].y;
-    for (int i = 1; i < 4; ++i) {
-      if (p_[i].x < minX) {
+    for (int i = 1; i < 4; ++i)
+    {
+      if (p_[i].x < minX)
+      {
         minX = p_[i].x;
       }
-      if (p_[i].x > maxX) {
+      if (p_[i].x > maxX)
+      {
         maxX = p_[i].x;
       }
-      if (p_[i].y < minY) {
+      if (p_[i].y < minY)
+      {
         minY = p_[i].y;
       }
-      if (p_[i].y > maxY) {
+      if (p_[i].y > maxY)
+      {
         maxY = p_[i].y;
       }
     }
@@ -83,7 +98,8 @@ namespace novoydarskiy {
 
   void Concave::move(double dx, double dy)
   {
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < 4; ++i)
+    {
       p_[i].x += dx;
       p_[i].y += dy;
     }
@@ -100,10 +116,12 @@ namespace novoydarskiy {
 
   void Concave::scale(double factor)
   {
-    if (factor <= 0.0) {
+    if (factor <= 0.0)
+    {
       throw std::invalid_argument("Коэффицент масштабирования должен быть > 0");
     }
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < 4; ++i)
+    {
       p_[i].x = center_.x + (p_[i].x - center_.x) * factor;
       p_[i].y = center_.y + (p_[i].y - center_.y) * factor;
     }

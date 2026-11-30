@@ -1,13 +1,15 @@
 #include "rectangle.hpp"
 #include <stdexcept>
 
-namespace novoydarskiy {
+namespace novoydarskiy
+{
   Rectangle::Rectangle(double x, double y, double width, double height):
     width_(width),
     height_(height),
     center_{x, y}
   {
-    if (width_ <= 0.0 || height_ <= 0.0) {
+    if (width_ <= 0.0 || height_ <= 0.0)
+    {
       throw std::invalid_argument("Такого прямоугольника не существует");
     }
   }
@@ -30,7 +32,8 @@ namespace novoydarskiy {
   }
   void Rectangle::scale(double factor)
   {
-    if (factor <= 0.0) {
+    if (factor <= 0.0)
+    {
       throw std::invalid_argument("Коэффицент масштабирования должен быть больше нуля");
     }
     width_ *= factor;

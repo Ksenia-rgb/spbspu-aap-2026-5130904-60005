@@ -2,13 +2,15 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace novoydarskiy {
+namespace novoydarskiy
+{
 
   Circle::Circle(double x, double y, double radius):
     center_{x, y},
     radius_(radius)
   {
-    if (radius_ <= 0.0) {
+    if (radius_ <= 0.0)
+    {
       throw std::invalid_argument("Радиус круг должен быть > 0");
     }
   }
@@ -37,7 +39,8 @@ namespace novoydarskiy {
 
   void Circle::scale(double factor)
   {
-    if (factor <= 0.0) {
+    if (factor <= 0.0)
+    {
       throw std::invalid_argument("Коэффицент масштабирования должен быть > 0");
     }
     radius_ *= factor;
