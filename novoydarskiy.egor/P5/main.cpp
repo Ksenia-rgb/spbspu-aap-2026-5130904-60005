@@ -13,8 +13,9 @@ void printShapeInfo(const Shape* shape, const char* name)
   rectangle_t fr = shape->getFrameRect();
   std::cout << "  " << name << ":\n";
   std::cout << "    Площадь = " << shape->getArea() << "\n";
-  std::cout << "    Ограничивающий прямоугольник: ширина=" << fr.width << ", высота=" << fr.height << ", центр=("
-            << fr.pos.x << ", " << fr.pos.y << ")\n";
+  std::cout << "    Ограничивающий прямоугольник: ширина=" << fr.width;
+  std::cout << ", высота=" << fr.height << ", центр=(";
+  std::cout << fr.pos.x << ", " << fr.pos.y << ")\n";
 }
 
 void printAll(Shape* const* shapes, int count)
@@ -51,8 +52,9 @@ void printAll(Shape* const* shapes, int count)
       maxY = ry;
     }
   }
-  std::cout << "  Общий ограничивающий прямоугольник: ширина=" << maxX - minX << ", высота=" << maxY - minY
-            << ", центр=(" << (minX + maxX) / 2.0 << ", " << (minY + maxY) / 2.0 << ")\n";
+  std::cout << "  Общий ограничивающий прямоугольник: ширина=" << maxX - minX;
+  std::cout << ", высота=" << maxY - minY;
+  std::cout << ", центр=(" << (minX + maxX) / 2.0 << ", " << (minY + maxY) / 2.0 << ")\n;
 }
 
 void scaleAllRelativeTo(Shape* const* shapes, int count, const point_t& p, double factor)
