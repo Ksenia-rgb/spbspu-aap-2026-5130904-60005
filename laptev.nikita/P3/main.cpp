@@ -74,7 +74,7 @@ namespace laptev {
       bool has_zero = false;
       bool has_elem = false;
       for (std::size_t i = 0; i < rows; ++i) {
-        std::size_t j = i + d;
+        const std::size_t j = i + d;
         if (j >= cols) {
           break;
         }
@@ -93,7 +93,7 @@ namespace laptev {
       bool has_zero = false;
       bool has_elem = false;
       for (std::size_t j = 0; j < cols; ++j) {
-        std::size_t i = j + d;
+        const std::size_t i = j + d;
         if (i >= rows) {
           break;
         }
