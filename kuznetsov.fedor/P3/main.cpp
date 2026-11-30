@@ -137,7 +137,7 @@ namespace kuznetsov
 
   void processFsMatrix(std::istream& input, std::ostream& output, size_t k_rows, size_t k_colomn)
   {
-    int* matrix = new int[k_rows * k_colomn];
+    int* const matrix = new int[k_rows * k_colomn];
     try
     {
       processMatrix(input, output, matrix, k_rows, k_colomn);
