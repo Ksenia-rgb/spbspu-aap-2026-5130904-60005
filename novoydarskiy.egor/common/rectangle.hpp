@@ -18,6 +18,6 @@ private:
   double height_;
   point_t center_;
 };
-}
+} // namespace novoydarskiy
 
 #endif

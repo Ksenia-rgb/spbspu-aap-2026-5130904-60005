@@ -24,6 +24,6 @@ private:
                              const point_t &c);
   bool isValid() const;
 };
-}
+} // namespace novoydarskiy
 
 #endif
