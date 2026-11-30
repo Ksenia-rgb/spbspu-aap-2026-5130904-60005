@@ -12,7 +12,6 @@ namespace usmanov
     std::size_t capacity = 16;
     char *buffer = new char[capacity];
     length = 0;
-
     char c = 0;
     while (input.get(c) && c != '\n')
     {
