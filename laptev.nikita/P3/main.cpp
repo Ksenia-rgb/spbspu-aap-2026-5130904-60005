@@ -69,17 +69,17 @@ namespace laptev {
   std::size_t cntNzrDig(const int* a, std::size_t rows, std::size_t cols)
   {
     std::size_t count = 0;
-    const long long d_min = -static_cast< long long >(rows) + 1;
-    const long long d_max = static_cast< long long >(cols) - 1;
-    for (long long d = d_min; d <= d_max; ++d) {
+    const std::size_t d_min = -static_cast<std::size_t>(rows) + 1;
+    const std::size_t d_max = static_cast< std::size_t >(cols) - 1;
+    for (std::size_t d = d_min; d <= d_max; ++d) {
       if (d == 0) {
         continue;
       }
       bool has_zero = false;
       bool has_elem = false;
       for (std::size_t i = 0; i < rows; ++i) {
-        const long long j = static_cast< long long >(i) + d;
-        if (j < 0 || j >= static_cast< long long >(cols)) {
+        const std::size_t j = static_cast< std::size_t >(i) + d;
+        if (j < 0 || j >= static_cast< std::size_t >(cols)) {
           continue;
         }
         has_elem = true;
