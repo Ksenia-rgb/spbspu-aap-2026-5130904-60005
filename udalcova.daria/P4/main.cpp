@@ -63,7 +63,7 @@ namespace udalcova {
         char *const tmp = static_cast< char * >(std::realloc(buf, cap));
         if (tmp == nullptr) {
           std::free(buf);
-          return nullptr
+          return nullptr;
         }
         buf = tmp;
       }
