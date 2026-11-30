@@ -1,6 +1,6 @@
 #include "circle.hpp"
-#include <cmath>
 #include <stdexcept>
+#include <cmath>
 
 namespace novoydarskiy
 {
@@ -26,7 +26,7 @@ namespace novoydarskiy
     return {2.0 * radius_, 2.0 * radius_, center_};
   }
 
-  void Circle::move(const point_t &pos)
+  void Circle::move(const point_t& pos)
   {
     center_ = pos;
   }
@@ -46,3 +46,4 @@ namespace novoydarskiy
     radius_ *= factor;
   }
 
+}

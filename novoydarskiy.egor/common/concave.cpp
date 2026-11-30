@@ -1,16 +1,16 @@
 #include "concave.hpp"
-#include <cmath>
 #include <stdexcept>
+#include <cmath>
 
 namespace novoydarskiy
 {
 
-  double Concave::cross(const point_t &o, const point_t &a, const point_t &b)
+  double Concave::cross(const point_t& o, const point_t& a, const point_t& b)
   {
     return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
   }
 
-  double Concave::triangleArea(const point_t &a, const point_t &b, const point_t &c)
+  double Concave::triangleArea(const point_t& a, const point_t& b, const point_t& c)
   {
     return 0.5 * std::abs(cross(a, b, c));
   }
@@ -51,7 +51,7 @@ namespace novoydarskiy
     return hasPos && hasNeg;
   }
 
-  Concave::Concave(const point_t &a, const point_t &b, const point_t &c, const point_t &d)
+  Concave::Concave(const point_t& a, const point_t& b, const point_t& c, const point_t& d)
   {
     p_[0] = a;
     p_[1] = b;
@@ -107,7 +107,7 @@ namespace novoydarskiy
     center_.y += dy;
   }
 
-  void Concave::move(const point_t &pos)
+  void Concave::move(const point_t& pos)
   {
     double dx = pos.x - center_.x;
     double dy = pos.y - center_.y;
@@ -127,3 +127,4 @@ namespace novoydarskiy
     }
   }
 
+}

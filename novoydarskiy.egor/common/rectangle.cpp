@@ -21,7 +21,7 @@ namespace novoydarskiy
   {
     return {width_, height_, center_};
   }
-  void Rectangle::move(const point_t &pos)
+  void Rectangle::move(const point_t& pos)
   {
     center_ = pos;
   }
@@ -39,3 +39,4 @@ namespace novoydarskiy
     width_ *= factor;
     height_ *= factor;
   }
+}

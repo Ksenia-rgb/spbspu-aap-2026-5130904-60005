@@ -1,27 +1,30 @@
-#include <cmath>
 #include <iostream>
 #include <stdexcept>
+#include <cmath>
 
+#include "../common/rectangle.hpp"
 #include "../common/circle.hpp"
 #include "../common/concave.hpp"
-#include "../common/rectangle.hpp"
 
 using namespace novoydarskiy;
 
-constexpr double RECTANGLE_X = 1.0;
-constexpr double RECTANGLE_Y = 1.0;
-constexpr double RECTANGLE_WIDTH = 3.0;
-constexpr double RECTANGLE_HEIGHT = 2.0;
-
-constexpr double CIRCLE_X = -3.0;
-constexpr double CIRCLE_Y = 2.0;
-constexpr double CIRCLE_RADIUS = 0.5;
-
-constexpr int SHAPE_COUNT = 3;
-
-void printShapeInfo(const Shape *shape, const char *name)
+namespace
 {
-  const rectangle_t fr = shape->getFrameRect();
+  constexpr double RECTANGLE_X = 1.0;
+  constexpr double RECTANGLE_Y = 1.0;
+  constexpr double RECTANGLE_WIDTH = 3.0;
+  constexpr double RECTANGLE_HEIGHT = 2.0;
+
+  constexpr double CIRCLE_X = -3.0;
+  constexpr double CIRCLE_Y = 2.0;
+  constexpr double CIRCLE_RADIUS = 0.5;
+
+  constexpr int SHAPE_COUNT = 3;
+}
+
+void printShapeInfo(const Shape* shape, const char* name)
+{
+  rectangle_t fr = shape->getFrameRect();
   std::cout << "  " << name << ":\n";
   std::cout << "    Площадь = " << shape->getArea() << "\n";
   std::cout << "    Ограничивающий прямоугольник: ширина=" << fr.width;
@@ -29,9 +32,9 @@ void printShapeInfo(const Shape *shape, const char *name)
   std::cout << fr.pos.x << ", " << fr.pos.y << ")\n";
 }
 
-void printAll(Shape *const *shapes, int count)
+void printAll(Shape* const* shapes, int count)
 {
-  const char *const names[] = {"Rectangle", "Circle", "Concave"};
+  const char* names[] = {"Rectangle", "Circle", "Concave"};
   double total = 0.0;
   for (int i = 0; i < count; ++i)
   {
@@ -40,18 +43,18 @@ void printAll(Shape *const *shapes, int count)
   }
   std::cout << "  Суммарная площадь = " << total << "\n";
 
-  const rectangle_t first = shapes[0]->getFrameRect();
+  rectangle_t first = shapes[0]->getFrameRect();
   double minX = first.pos.x - first.width / 2.0;
   double maxX = first.pos.x + first.width / 2.0;
   double minY = first.pos.y - first.height / 2.0;
   double maxY = first.pos.y + first.height / 2.0;
   for (int i = 1; i < count; ++i)
   {
-    const rectangle_t r = shapes[i]->getFrameRect();
-    const double lx = r.pos.x - r.width / 2.0;
-    const double rx = r.pos.x + r.width / 2.0;
-    const double ly = r.pos.y - r.height / 2.0;
-    const double ry = r.pos.y + r.height / 2.0;
+    rectangle_t r = shapes[i]->getFrameRect();
+    double lx = r.pos.x - r.width / 2.0;
+    double rx = r.pos.x + r.width / 2.0;
+    double ly = r.pos.y - r.height / 2.0;
+    double ry = r.pos.y + r.height / 2.0;
     if (lx < minX)
     {
       minX = lx;
@@ -74,21 +77,21 @@ void printAll(Shape *const *shapes, int count)
   std::cout << ", центр=(" << (minX + maxX) / 2.0 << ", " << (minY + maxY) / 2.0 << ")\n";
 }
 
-void scaleAllRelativeTo(Shape *const *shapes, int count, const point_t &p, double factor)
+void scaleAllRelativeTo(Shape* const* shapes, int count, const point_t& p, double factor)
 {
   for (int i = 0; i < count; ++i)
   {
-    const rectangle_t fr = shapes[i]->getFrameRect();
-    const point_t c = fr.pos;
+    rectangle_t fr = shapes[i]->getFrameRect();
+    point_t c = fr.pos;
     shapes[i]->scale(factor);
-    const point_t newC{p.x + (c.x - p.x) * factor, p.y + (c.y - p.y) * factor};
+    point_t newC{p.x + (c.x - p.x) * factor, p.y + (c.y - p.y) * factor};
     shapes[i]->move(newC);
   }
 }
 
 int main()
 {
-  Shape *shapes[SHAPE_COUNT];
+  Shape* shapes[SHAPE_COUNT];
   int count = 0;
   shapes[count++] = new Rectangle(RECTANGLE_X, RECTANGLE_Y, RECTANGLE_WIDTH, RECTANGLE_HEIGHT);
   shapes[count++] = new Circle(CIRCLE_X, CIRCLE_Y, CIRCLE_RADIUS);
@@ -120,7 +123,7 @@ int main()
     std::cout << "\n";
     printAll(shapes, count);
   }
-  catch (const std::exception &e)
+  catch (const std::exception& e)
   {
     std::cerr << "Ошибка: " << e.what() << "\n";
     for (int i = 0; i < count; ++i)
