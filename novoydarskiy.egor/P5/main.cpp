@@ -24,7 +24,7 @@ namespace
 
 void printShapeInfo(const Shape* shape, const char* name)
 {
-  rectangle_t fr = shape->getFrameRect();
+  const rectangle_t fr = shape->getFrameRect();
   std::cout << "  " << name << ":\n";
   std::cout << "    Площадь = " << shape->getArea() << "\n";
   std::cout << "    Ограничивающий прямоугольник: ширина=" << fr.width;
@@ -34,7 +34,7 @@ void printShapeInfo(const Shape* shape, const char* name)
 
 void printAll(Shape* const* shapes, int count)
 {
-  const char* names[] = {"Rectangle", "Circle", "Concave"};
+  const char* const names[] = {"Rectangle", "Circle", "Concave"};
   double total = 0.0;
   for (int i = 0; i < count; ++i)
   {
@@ -43,18 +43,18 @@ void printAll(Shape* const* shapes, int count)
   }
   std::cout << "  Суммарная площадь = " << total << "\n";
 
-  rectangle_t first = shapes[0]->getFrameRect();
+  const rectangle_t first = shapes[0]->getFrameRect();
   double minX = first.pos.x - first.width / 2.0;
   double maxX = first.pos.x + first.width / 2.0;
   double minY = first.pos.y - first.height / 2.0;
   double maxY = first.pos.y + first.height / 2.0;
   for (int i = 1; i < count; ++i)
   {
-    rectangle_t r = shapes[i]->getFrameRect();
-    double lx = r.pos.x - r.width / 2.0;
-    double rx = r.pos.x + r.width / 2.0;
-    double ly = r.pos.y - r.height / 2.0;
-    double ry = r.pos.y + r.height / 2.0;
+    const rectangle_t r = shapes[i]->getFrameRect();
+    const double lx = r.pos.x - r.width / 2.0;
+    const double rx = r.pos.x + r.width / 2.0;
+    const double ly = r.pos.y - r.height / 2.0;
+    const double ry = r.pos.y + r.height / 2.0;
     if (lx < minX)
     {
       minX = lx;
@@ -81,10 +81,10 @@ void scaleAllRelativeTo(Shape* const* shapes, int count, const point_t& p, doubl
 {
   for (int i = 0; i < count; ++i)
   {
-    rectangle_t fr = shapes[i]->getFrameRect();
-    point_t c = fr.pos;
+    const rectangle_t fr = shapes[i]->getFrameRect();
+    const point_t c = fr.pos;
     shapes[i]->scale(factor);
-    point_t newC{p.x + (c.x - p.x) * factor, p.y + (c.y - p.y) * factor};
+    const point_t newC{p.x + (c.x - p.x) * factor, p.y + (c.y - p.y) * factor};
     shapes[i]->move(newC);
   }
 }
