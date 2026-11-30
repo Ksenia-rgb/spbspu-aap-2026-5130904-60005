@@ -3,13 +3,15 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace komova {
+namespace komova
+{
   const double two = 2.0;
   Xquare::Xquare(point_t center, double side):
     center_(center),
     side_(side)
   {
-    if (side <= 0.0) {
+    if (side <= 0.0)
+    {
       throw std::invalid_argument("Xquare side must be positive");
     }
   }
@@ -38,7 +40,8 @@ namespace komova {
 
   void Xquare::scale(double k)
   {
-    if (k <= 0.0) {
+    if (k <= 0.0)
+    {
       throw std::invalid_argument("Scale factor must be positive");
     }
     side_ *= k;

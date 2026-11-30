@@ -4,8 +4,10 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace komova {
-  class Rectangle: public Shape {
+namespace komova
+{
+  class Rectangle: public Shape
+  {
   public:
     Rectangle(point_t pos, double width, double height);
     double getArea() const override;
