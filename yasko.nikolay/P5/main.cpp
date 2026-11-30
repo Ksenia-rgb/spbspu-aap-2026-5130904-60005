@@ -21,7 +21,7 @@ namespace yasko
   {
     return out << "[ " << rec.pos << ", " << rec.width << ", " << rec.height << " ]";
   }
-  void print_inf(Shape **shapes, size_t n)
+  void printInf(Shape **shapes, size_t n)
   {
     double sum_area = 0;
     double min_x = std::numeric_limits< double >::max();
@@ -33,10 +33,10 @@ namespace yasko
       const double area = shapes[i]->getArea();
       sum_area += area;
       const rectangle_t rec = shapes[i]->getFrameRect();
-      double left = rec.pos.x - rec.width / 2;
-      double right = rec.pos.x + rec.width / 2;
-      double down = rec.pos.y - rec.height / 2;
-      double top = rec.pos.y + rec.height / 2;
+      const double left = rec.pos.x - rec.width / 2;
+      const double right = rec.pos.x + rec.width / 2;
+      const double down = rec.pos.y - rec.height / 2;
+      const double top = rec.pos.y + rec.height / 2;
       min_x = left < min_x ? left : min_x;
       max_x = right > max_x ? right : max_x;
       min_y = down < min_y ? down : min_y;
@@ -45,7 +45,7 @@ namespace yasko
       std::cout << "Area: " << area << "\n" << rec << "\n";
     }
     std::cout << "Total area = " << sum_area << "\n";
-    const rectangle whole({min_x, min_y}, {max_x, max_y});
+    const Rectangle whole({min_x, min_y}, {max_x, max_y});
     const rectangle_t whole_rec = whole.getFrameRect();
     std::cout << "Whole_rectangle : " << whole_rec << "\n";
   }
@@ -66,16 +66,30 @@ namespace yasko
 int main()
 {
   using namespace yasko;
+  const double rect_x = 2.0;
+  const double rect_y = 1.0;
+  const double rect_width = 5.0;
+  const double rect_height = 6.0;
+  const double diam_x = 2.0;
+  const double diam_y = 2.0;
+  const double diam_vert_diag = 3.0;
+  const double diam_horizont_diag = 4.0;
+  const double rub_big_x = 3.0;
+  const double rub_big_y = 3.0;
+  const double rub_big_r = 7.0;
+  const double rub_small_x = 4.0;
+  const double rub_small_y = 4.0;
+  const double rub_small_r = 2.0;
   try
   {
-    rectangle rec({1.0, 1.0}, 5, 6);
-    diamond diam({2.0, 2.0}, 3, 4);
-    rubber rub({3.0, 3.0}, 7, {4.0, 4.0}, 2);
+    Rectangle rec({rect_x, rect_y}, rect_width, rect_height);
+    Diamond diam({diam_x, diam_y}, diam_vert_diag, diam_horizont_diag);
+    Rubber rub({rub_big_x, rub_big_y}, rub_big_r, {rub_small_x, rub_small_y}, rub_small_r);
     Shape *figures[] = {&rec, &diam, &rub};
     constexpr size_t count = sizeof(figures) / sizeof(figures[0]);
 
     std::cout << "Before:\n";
-    print_inf(figures, count);
+    printInf(figures, count);
     point_t p = {0.0, 0.0};
     double k = 0.0;
     std::cin >> p.x >> p.y >> k;
@@ -86,7 +100,7 @@ int main()
     }
     scale(figures, count, p, k);
     std::cout << "After:\n";
-    print_inf(figures, count);
+    printInf(figures, count);
   }
   catch (const std::exception &e)
   {

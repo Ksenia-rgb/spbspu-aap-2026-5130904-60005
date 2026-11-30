@@ -1,13 +1,13 @@
-#ifndef YASKO_RUBBER_HPP
-#define YASKO_RUBBER_HPP
+#ifndef RUBBER_HPP
+#define RUBBER_HPP
 
 #include "../shapes/shape.hpp"
 namespace yasko
 {
-  class rubber: public Shape
+  class Rubber : public Shape
   {
   public:
-    rubber(const point_t &bigCenter, double bigRadius, const point_t &smallCener, double smallRadius);
+    Rubber(const point_t &big_center, double big_radius, const point_t &small_center, double small_radius);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &p) override;
@@ -15,10 +15,10 @@ namespace yasko
     void scale(double k) override;
 
   private:
-    point_t bigCenter_;
-    double bigRadius_;
-    point_t smallCenter_;
-    double smallRadius_;
+    point_t big_center_;
+    double big_radius_;
+    point_t small_center_;
+    double small_radius_;
   };
 }
 

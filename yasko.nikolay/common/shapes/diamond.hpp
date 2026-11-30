@@ -1,14 +1,14 @@
-#ifndef YASKO_DIAMOND_HPP
-#define YASKO_DIAMOND_HPP
+#ifndef DIAMOND_HPP
+#define DIAMOND_HPP
 
 #include "../shapes/shape.hpp"
 
 namespace yasko
 {
-  class diamond: public Shape
+  class Diamond : public Shape
   {
   public:
-    diamond(const point_t &center, double verticalDiag, double horizontalDiag);
+    Diamond(const point_t &center, double vertical_diag, double horizontal_diag);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &p) override;
@@ -17,8 +17,8 @@ namespace yasko
 
   private:
     point_t center_;
-    double verticalDiag_;
-    double horizontalDiag_;
+    double vertical_diag_;
+    double horizontal_diag_;
   };
 }
 

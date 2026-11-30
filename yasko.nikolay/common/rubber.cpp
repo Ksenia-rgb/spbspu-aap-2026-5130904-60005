@@ -1,60 +1,61 @@
-#include <shapes/rubber.hpp>
+#include "shapes/rubber.hpp"
 #include <stdexcept>
 #include <cmath>
 
 namespace yasko
 {
-  double Pi = std::acos(-1);
+  const double pi = std::acos(-1);
 }
-yasko::rubber::rubber(const point_t &bigCenter, double bigRadius, const point_t &smallCenter, double smallRadius):
-  bigCenter_(bigCenter),
-  bigRadius_(bigRadius),
-  smallCenter_(smallCenter),
-  smallRadius_(smallRadius)
+yasko::Rubber::Rubber(const point_t &big_center, double big_radius, const point_t &small_center, double small_radius):
+  big_center_(big_center),
+  big_radius_(big_radius),
+  small_center_(small_center),
+  small_radius_(small_radius)
 {
-  if (smallRadius_ <= 0.0 || bigRadius_ <= 0.0)
+  if (small_radius_ <= 0.0 || big_radius_ <= 0.0)
   {
     throw std::invalid_argument("rubber : radius must be > 0");
   }
-  double dist = std::sqrt(std::pow(smallCenter_.x - bigCenter_.x, 2) + std::pow(smallCenter_.y - bigCenter_.y, 2));
+  const double dist
+      = std::sqrt(std::pow(small_center_.x - big_center_.x, 2) + std::pow(small_center_.y - big_center_.y, 2));
   if (dist == 0.0)
   {
     throw std::invalid_argument("rubber : circles must not be coaxial");
   }
-  if (dist + smallRadius_ > bigRadius_)
+  if (dist + small_radius_ > big_radius_)
   {
     throw std::invalid_argument("rubber : small circle must be inside");
   }
 }
-double yasko::rubber::getArea() const
+double yasko::Rubber::getArea() const
 {
-  return Pi * (bigRadius_ * bigRadius_ - smallRadius_ * smallRadius_);
+  return pi * (big_radius_ * big_radius_ - small_radius_ * small_radius_);
 }
-yasko::rectangle_t yasko::rubber::getFrameRect() const
+yasko::rectangle_t yasko::Rubber::getFrameRect() const
 {
-  return {2.0 * bigRadius_, 2.0 * bigRadius_, bigCenter_};
+  return {2 * big_radius_, 2 * big_radius_, big_center_};
 }
-void yasko::rubber::move(const point_t &p)
+void yasko::Rubber::move(const point_t &p)
 {
-  double dx = p.x - smallCenter_.x;
-  double dy = p.y - smallCenter_.y;
+  const double dx = p.x - small_center_.x;
+  const double dy = p.y - small_center_.y;
   move(dx, dy);
 }
-void yasko::rubber::move(double dx, double dy)
+void yasko::Rubber::move(double dx, double dy)
 {
-  smallCenter_.x += dx;
-  smallCenter_.y += dy;
-  bigCenter_.x += dx;
-  bigCenter_.y += dy;
+  small_center_.x += dx;
+  small_center_.y += dy;
+  big_center_.x += dx;
+  big_center_.y += dy;
 }
-void yasko::rubber::scale(double k)
+void yasko::Rubber::scale(double k)
 {
   if (k <= 0)
   {
     throw std::invalid_argument("scale : 'k' must be > 0 ");
   }
-  bigCenter_.x = smallCenter_.x + k * (bigCenter_.x - smallCenter_.x);
-  bigCenter_.y = smallCenter_.y + k * (bigCenter_.y - smallCenter_.y);
-  smallRadius_ *= k;
-  bigRadius_ *= k;
+  big_center_.x = small_center_.x + k * (big_center_.x - small_center_.x);
+  big_center_.y = small_center_.y + k * (big_center_.y - small_center_.y);
+  small_radius_ *= k;
+  big_radius_ *= k;
 }

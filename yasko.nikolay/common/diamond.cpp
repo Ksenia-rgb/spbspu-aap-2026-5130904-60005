@@ -1,39 +1,39 @@
-#include <shapes/diamond.hpp>
+#include "shapes/diamond.hpp"
 #include <stdexcept>
 
-yasko::diamond::diamond(const point_t &center, double verticalDiag, double horizontalDiag):
+yasko::Diamond::Diamond(const point_t &center, double vertical_diag, double horizontal_diag):
   center_(center),
-  verticalDiag_(verticalDiag),
-  horizontalDiag_(horizontalDiag)
+  vertical_diag_(vertical_diag),
+  horizontal_diag_(horizontal_diag)
 {
-  if (horizontalDiag_ <= 0.0 || verticalDiag_ <= 0.0)
+  if (horizontal_diag_ <= 0.0 || vertical_diag_ <= 0.0)
   {
     throw std::invalid_argument("diamond: diagonals must be > 0");
   }
 }
-double yasko::diamond::getArea() const
+double yasko::Diamond::getArea() const
 {
-  return 0.5 * verticalDiag_ * horizontalDiag_;
+  return vertical_diag_ * horizontal_diag_ / 2;
 }
-yasko::rectangle_t yasko::diamond::getFrameRect() const
+yasko::rectangle_t yasko::Diamond::getFrameRect() const
 {
-  return {horizontalDiag_, verticalDiag_, center_};
+  return {horizontal_diag_, vertical_diag_, center_};
 }
-void yasko::diamond::move(const point_t &p)
+void yasko::Diamond::move(const point_t &p)
 {
   center_ = p;
 }
-void yasko::diamond::move(double dx, double dy)
+void yasko::Diamond::move(double dx, double dy)
 {
   center_.x += dx;
   center_.y += dy;
 }
-void yasko::diamond::scale(double k)
+void yasko::Diamond::scale(double k)
 {
   if (k <= 0.0)
   {
     throw std::invalid_argument("Scale : 'k' must be > 0");
   }
-  horizontalDiag_ *= k;
-  verticalDiag_ *= k;
+  horizontal_diag_ *= k;
+  vertical_diag_ *= k;
 }

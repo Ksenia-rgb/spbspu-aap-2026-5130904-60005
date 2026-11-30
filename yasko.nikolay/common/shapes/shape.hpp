@@ -1,5 +1,5 @@
-#ifndef YASKO_SHAPE_HPP
-#define YASKO_SHAPE_HPP
+#ifndef SHAPE_HPP
+#define SHAPE_HPP
 
 #include "../shapes/base-types.hpp"
 
