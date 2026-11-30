@@ -1,14 +1,34 @@
 #include <iostream>
-#include <cstring>
 #include <cctype>
 #include <cstdlib>
 
 namespace udalcova {
+  const int errorCode = 1;
+
+  size_t length(const char *str) noexcept
+  {
+    size_t i = 0;
+    while (str[i] != '\0') {
+      ++i;
+    }
+    return i;
+  }
+
+  bool contains(const char *str, char c) noexcept
+  {
+    for (size_t i = 0; str[i] != '\0'; ++i) {
+      if (str[i] == c) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   void exclude(const char *first, const char *second, char *dst) noexcept
   {
     size_t k = 0;
     for (size_t i = 0; first[i] != '\0'; ++i) {
-      if (std::strchr(second, first[i]) == nullptr) {
+      if (!contains(second, first[i])) {
         dst[k] = first[i];
         ++k;
       }
@@ -27,18 +47,23 @@ namespace udalcova {
 
   char *read(std::istream &in)
   {
-    constexpr size_t cfpfcity = 16;
-    size_t cap = cfpfcity;
+    constexpr size_t capacity = 16;
+    constexpr size_t maxSize = static_cast< size_t >(-1);
+    size_t cap = capacity;
     size_t len = 0;
     char *buf = static_cast< char * >(std::malloc(cap));
     char c = 0;
     for (; buf != nullptr && in.get(c) && c != '\n';) {
       if (len + 1 == cap) {
+        if (cap > maxSize / 2) {
+          std::free(buf);
+          return nullptr;
+        }
         cap *= 2;
         char *const tmp = static_cast< char * >(std::realloc(buf, cap));
         if (tmp == nullptr) {
           std::free(buf);
-          return nullptr;
+          return nullptr
         }
         buf = tmp;
       }
@@ -53,19 +78,15 @@ namespace udalcova {
 
   int process(std::istream &in, std::ostream &out, std::ostream &err)
   {
-    if (in.peek() == std::istream::traits_type::eof()) {
-      err << "Входные данные не предоставлены\n";
-      return 1;
-    }
-    const char *const src = read(in);
+    char *const src = read(in);
     char *res = nullptr;
     if (src != nullptr) {
-      res = static_cast< char * >(std::malloc(std::strlen(src) + 1));
+      res = static_cast< char * >(std::malloc(length(src) + 1));
     }
     if (res == nullptr) {
       err << "не удалось выделить памят\n";
-      std::free(const_cast< char * >(src));
-      return 1;
+      std::free(src);
+      return errorCode;
     }
     exclude(src, "abc", res);
     out << res << "\n";
@@ -73,7 +94,7 @@ namespace udalcova {
     out << res << "\n";
 
     std::free(res);
-    std::free(const_cast< char * >(src));
+    std::free(src);
     return 0;
   }
 }
