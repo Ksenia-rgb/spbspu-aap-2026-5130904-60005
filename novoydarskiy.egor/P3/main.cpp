@@ -109,6 +109,20 @@ namespace novoydarskiy {
     return out.good();
   }
 
+  bool readArrayAndCheckEnd(std::istream& in, long long* buffer, std::size_t count)
+  {
+    for (std::size_t i = 0; i < count; ++i) {
+      if (!(in >> buffer[i])) {
+        return false;
+      }
+    }
+    char extra = '\0';
+    if (!(in >> extra).eof()) {
+      return false;
+    }
+    return true;
+  }
+
   bool readMassiv(std::istream& in, std::ostream& out, int& mode)
   {
     size_t rows = 0, cols = 0;
@@ -122,23 +136,17 @@ namespace novoydarskiy {
     }
 
     if (mode == first_mode) {
-      if (rows * cols > CAPACITY) {
+      size_t total = rows * cols;
+      if (total > CAPACITY) {
         return false;
       }
 
       long long buffer[CAPACITY];
-      for (size_t i = 0; i < rows * cols; ++i) {
-        if (!(in >> buffer[i])) {
-          return false;
-        }
-      }
-      char extra = '\0';
-      if (!(in >> extra).eof()) {
-        return false;
-      }
-      return writeResults(out, buffer, rows, cols);
-    }
 
+      if (readArrayAndCheckEnd(in, buffer, total)) {
+        return writeResults(out, buffer, rows, cols);
+      }
+    }
     if (mode == second_mode) {
       const size_t total = rows * cols;
       long long* buffer = nullptr;
@@ -149,17 +157,11 @@ namespace novoydarskiy {
         }
       }
 
-      for (size_t i = 0; i < total; ++i) {
-        if (!(in >> buffer[i])) {
-          delete[] buffer;
-          return false;
-        }
-      }
-      char extra = '\0';
-      if (!(in >> extra).eof()) {
+      if (!readArrayAndCheckEnd(in, buffer, total)) {
         delete[] buffer;
         return false;
       }
+
       const bool res_of_func = writeResults(out, buffer, rows, cols);
       delete[] buffer;
       return res_of_func;
