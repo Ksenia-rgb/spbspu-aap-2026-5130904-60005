@@ -136,20 +136,15 @@ int main(int argc, char** argv)
     return laptev::exit_io_error;
   }
 
-  long long input_rows = 0;
-  long long input_cols = 0;
+  std::size_t input_rows = 0;
+  std::size_t input_cols = 0;
   if (!(input >> input_rows >> input_cols)) {
     std::cerr << "Cannot read matrix sizes\n";
     return laptev::exit_io_error;
   }
 
-  if (input_rows < 0 || input_cols < 0) {
-    std::cerr << "Invalid matrix sizes\n";
-    return laptev::exit_io_error;
-  }
-
-  const std::size_t rows = static_cast< std::size_t >(input_rows);
-  const std::size_t cols = static_cast< std::size_t >(input_cols);
+  const std::size_t rows = input_rows;
+  const std::size_t cols = input_cols;
 
   int* data = nullptr;
 
