@@ -136,7 +136,7 @@ namespace novoydarskiy {
     }
 
     if (mode == first_mode) {
-      size_t total = rows * cols;
+      const size_t total = rows * cols;
       if (total > CAPACITY) {
         return false;
       }
