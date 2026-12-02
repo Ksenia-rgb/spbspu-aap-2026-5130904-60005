@@ -3,7 +3,7 @@
 
 #include "shape.hpp"
 
-namespace novoydarskiy 
+namespace novoydarskiy
 {
   class Rectangle : public Shape
   {
