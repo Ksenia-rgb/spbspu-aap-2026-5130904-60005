@@ -23,7 +23,7 @@ namespace novoydarskiy
 
   rectangle_t Circle::getFrameRect() const
   {
-  return {DIVISOR_TWO * radius_, DIVISOR_TWO * radius_, center_};
+    return {DIVISOR_TWO * radius_, DIVISOR_TWO * radius_, center_};
   }
 
   void Circle::move(const point_t& pos)
