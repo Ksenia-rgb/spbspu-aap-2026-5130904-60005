@@ -4,6 +4,7 @@
 
 namespace novoydarskiy
 {
+  constexpr double ODNA_VTORAYA = 0.5;
 
   double Concave::cross(const point_t& o, const point_t& a, const point_t& b)
   {
@@ -12,7 +13,7 @@ namespace novoydarskiy
 
   double Concave::triangleArea(const point_t& a, const point_t& b, const point_t& c)
   {
-    return 0.5 * std::abs(cross(a, b, c));
+    return ODNA_VTORAYA * std::abs(cross(a, b, c));
   }
 
   bool Concave::isValid() const
@@ -32,23 +33,23 @@ namespace novoydarskiy
     {
       s[i] = cross(p_[i], p_[(i + 1) % 4], p_[(i + 2) % 4]);
     }
-    bool hasPos = false, hasNeg = false;
+    bool has_pos = false, has_neg = false;
     for (int i = 0; i < 4; ++i)
     {
       if (s[i] > 0)
       {
-        hasPos = true;
+        has_pos = true;
       }
       if (s[i] < 0)
       {
-        hasNeg = true;
+        has_neg = true;
       }
       if (s[i] == 0)
       {
         throw std::invalid_argument("Четырехугольник вырожденный");
       }
     }
-    return hasPos && hasNeg;
+    return has_pos && has_neg;
   }
 
   Concave::Concave(const point_t& a, const point_t& b, const point_t& c, const point_t& d)
@@ -71,29 +72,29 @@ namespace novoydarskiy
 
   rectangle_t Concave::getFrameRect() const
   {
-    double minX = p_[0].x, maxX = p_[0].x;
-    double minY = p_[0].y, maxY = p_[0].y;
+    double min_x = p_[0].x, max_x = p_[0].x;
+    double min_y = p_[0].y, max_y = p_[0].y;
     for (int i = 1; i < 4; ++i)
     {
-      if (p_[i].x < minX)
+      if (p_[i].x < min_x)
       {
-        minX = p_[i].x;
+        min_x = p_[i].x;
       }
-      if (p_[i].x > maxX)
+      if (p_[i].x > max_x)
       {
-        maxX = p_[i].x;
+        max_x = p_[i].x;
       }
-      if (p_[i].y < minY)
+      if (p_[i].y < min_y)
       {
-        minY = p_[i].y;
+        min_y = p_[i].y;
       }
-      if (p_[i].y > maxY)
+      if (p_[i].y > max_y)
       {
-        maxY = p_[i].y;
+        max_y = p_[i].y;
       }
     }
-    point_t pos{(minX + maxX) / 2.0, (minY + maxY) / 2.0};
-    return {maxX - minX, maxY - minY, pos};
+    const point_t pos{(min_x + max_x) / 2.0, (min_y + max_y) / 2.0};
+    return {max_x - min_x, max_y - min_y, pos};
   }
 
   void Concave::move(double dx, double dy)
@@ -109,8 +110,8 @@ namespace novoydarskiy
 
   void Concave::move(const point_t& pos)
   {
-    double dx = pos.x - center_.x;
-    double dy = pos.y - center_.y;
+    const double dx = pos.x - center_.x;
+    const double dy = pos.y - center_.y;
     move(dx, dy);
   }
 

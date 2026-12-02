@@ -28,7 +28,6 @@ namespace novoydarskiy
   constexpr double CONCAVE_Y4 = 3.0;
 
   constexpr int SHAPE_COUNT = 3;
-  constexpr double DIVISOR_TWO = 2.0;
 
   void printShapeInfo(const Shape* shape, const char* name)
   {
@@ -58,11 +57,11 @@ namespace novoydarskiy
     double max_y = first.pos.y + first.height / DIVISOR_TWO;
     for (int i = 1; i < count; ++i)
     {
-      rectangle_t r = shapes[i]->getFrameRect();
-      double lx = r.pos.x - r.width / DIVISOR_TWO;
-      double rx = r.pos.x + r.width / DIVISOR_TWO;
-      double ly = r.pos.y - r.height / DIVISOR_TWO;
-      double ry = r.pos.y + r.height / DIVISOR_TWO;
+      const rectangle_t r = shapes[i]->getFrameRect();
+      const double lx = r.pos.x - r.width / DIVISOR_TWO;
+      const double rx = r.pos.x + r.width / DIVISOR_TWO;
+      const double ly = r.pos.y - r.height / DIVISOR_TWO;
+      const double ry = r.pos.y + r.height / DIVISOR_TWO;
       if (lx < min_x)
       {
         min_x = lx;
@@ -89,11 +88,11 @@ namespace novoydarskiy
   {
     for (int i = 0; i < count; ++i)
     {
-      rectangle_t fr = shapes[i]->getFrameRect();
-      point_t c = fr.pos;
+      const rectangle_t fr = shapes[i]->getFrameRect();
+      const point_t c = fr.pos;
       shapes[i]->scale(factor);
-      point_t newC{p.x + (c.x - p.x) * factor, p.y + (c.y - p.y) * factor};
-      shapes[i]->move(newC);
+      const point_t new_c{p.x + (c.x - p.x) * factor, p.y + (c.y - p.y) * factor};
+      shapes[i]->move(new_c);
     }
   }
 }
@@ -106,20 +105,20 @@ int main()
   int count = 0;
   shapes[count++] = new Rectangle(RECTANGLE_X, RECTANGLE_Y, RECTANGLE_WIDTH, RECTANGLE_HEIGHT);
   shapes[count++] = new Circle(CIRCLE_X, CIRCLE_Y, CIRCLE_RADIUS);
-  shapes[count++] = new Concave(point_t{1.0, 1.0}, point_t{2.0, 4.0}, point_t{8.0, 4.0}, point_t{3.0, 3.0});
+  shapes[count++] = new Concave(point_t{CONCAVE_X1, CONCAVE_Y1}, point_t{CONCAVE_X2, CONCAVE_Y2}, point_t{CONCAVE_X3, CONCAVE_Y3}, point_t{CONCAVE_X4, CONCAVE_Y4});
 
   try
   {
     printAll(shapes, count);
     std::cout << "\nТочка масштабирования (x y): ";
-    double px, py;
+    double px = 0.0, py = 0.0;
     if (!(std::cin >> px >> py))
     {
       throw std::runtime_error("Не удалось считать точку");
     }
 
     std::cout << "Коэффицент масштабирования: ";
-    double factor;
+    double factor = 0.0;
     if (!(std::cin >> factor))
     {
       throw std::runtime_error("Не удалось считать коэффицент");
