@@ -4,7 +4,6 @@
 
 namespace novoydarskiy
 {
-
   Circle::Circle(double x, double y, double radius):
     center_{x, y},
     radius_(radius)
@@ -45,5 +44,4 @@ namespace novoydarskiy
     }
     radius_ *= factor;
   }
-
 }

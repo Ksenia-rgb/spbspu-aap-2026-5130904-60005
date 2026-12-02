@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace novoydarskiy{
-  class Circle : public Shape {
+namespace novoydarskiy
+{
+  class Circle : public Shape
+  {
   public:
     Circle(double x, double y, double radius);
     double getArea() const override;

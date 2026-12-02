@@ -6,9 +6,7 @@
 #include "../common/circle.hpp"
 #include "../common/concave.hpp"
 
-using namespace novoydarskiy;
-
-namespace
+namespace novoydarskiy
 {
   constexpr double RECTANGLE_X = 1.0;
   constexpr double RECTANGLE_Y = 1.0;
@@ -20,74 +18,76 @@ namespace
   constexpr double CIRCLE_RADIUS = 0.5;
 
   constexpr int SHAPE_COUNT = 3;
-}
 
-void printShapeInfo(const Shape* shape, const char* name)
-{
-  rectangle_t fr = shape->getFrameRect();
-  std::cout << "  " << name << ":\n";
-  std::cout << "    Площадь = " << shape->getArea() << "\n";
-  std::cout << "    Ограничивающий прямоугольник: ширина=" << fr.width;
-  std::cout << ", высота=" << fr.height << ", центр=(";
-  std::cout << fr.pos.x << ", " << fr.pos.y << ")\n";
-}
-
-void printAll(Shape* const* shapes, int count)
-{
-  const char* names[] = {"Rectangle", "Circle", "Concave"};
-  double total = 0.0;
-  for (int i = 0; i < count; ++i)
+  void printShapeInfo(const Shape* shape, const char* name)
   {
-    printShapeInfo(shapes[i], names[i]);
-    total += shapes[i]->getArea();
+    rectangle_t fr = shape->getFrameRect();
+    std::cout << "  " << name << ":\n";
+    std::cout << "    Площадь = " << shape->getArea() << "\n";
+    std::cout << "    Ограничивающий прямоугольник: ширина=" << fr.width;
+    std::cout << ", высота=" << fr.height << ", центр=(";
+    std::cout << fr.pos.x << ", " << fr.pos.y << ")\n";
   }
-  std::cout << "  Суммарная площадь = " << total << "\n";
 
-  rectangle_t first = shapes[0]->getFrameRect();
-  double minX = first.pos.x - first.width / 2.0;
-  double maxX = first.pos.x + first.width / 2.0;
-  double minY = first.pos.y - first.height / 2.0;
-  double maxY = first.pos.y + first.height / 2.0;
-  for (int i = 1; i < count; ++i)
+  void printAll(Shape* const* shapes, int count)
   {
-    rectangle_t r = shapes[i]->getFrameRect();
-    double lx = r.pos.x - r.width / 2.0;
-    double rx = r.pos.x + r.width / 2.0;
-    double ly = r.pos.y - r.height / 2.0;
-    double ry = r.pos.y + r.height / 2.0;
-    if (lx < minX)
+    const char* names[] = {"Rectangle", "Circle", "Concave"};
+    double total = 0.0;
+    for (int i = 0; i < count; ++i)
     {
-      minX = lx;
+      printShapeInfo(shapes[i], names[i]);
+      total += shapes[i]->getArea();
     }
-    if (rx > maxX)
+    std::cout << "  Суммарная площадь = " << total << "\n";
+
+    rectangle_t first = shapes[0]->getFrameRect();
+    double minX = first.pos.x - first.width / 2.0;
+    double maxX = first.pos.x + first.width / 2.0;
+    double minY = first.pos.y - first.height / 2.0;
+    double maxY = first.pos.y + first.height / 2.0;
+    for (int i = 1; i < count; ++i)
     {
-      maxX = rx;
+      rectangle_t r = shapes[i]->getFrameRect();
+      double lx = r.pos.x - r.width / 2.0;
+      double rx = r.pos.x + r.width / 2.0;
+      double ly = r.pos.y - r.height / 2.0;
+      double ry = r.pos.y + r.height / 2.0;
+      if (lx < minX)
+      {
+        minX = lx;
+      }
+      if (rx > maxX)
+      {
+        maxX = rx;
+      }
+      if (ly < minY)
+      {
+        minY = ly;
+      }
+      if (ry > maxY)
+      {
+        maxY = ry;
+      }
     }
-    if (ly < minY)
+    std::cout << "  Общий ограничивающий прямоугольник: ширина=" << maxX - minX;
+    std::cout << ", высота=" << maxY - minY;
+    std::cout << ", центр=(" << (minX + maxX) / 2.0 << ", " << (minY + maxY) / 2.0 << ")\n";
+  }
+
+  void scaleAllRelativeTo(Shape* const* shapes, int count, const point_t& p, double factor)
+  {
+    for (int i = 0; i < count; ++i)
     {
-      minY = ly;
-    }
-    if (ry > maxY)
-    {
-      maxY = ry;
+      rectangle_t fr = shapes[i]->getFrameRect();
+      point_t c = fr.pos;
+      shapes[i]->scale(factor);
+      point_t newC{p.x + (c.x - p.x) * factor, p.y + (c.y - p.y) * factor};
+      shapes[i]->move(newC);
     }
   }
-  std::cout << "  Общий ограничивающий прямоугольник: ширина=" << maxX - minX;
-  std::cout << ", высота=" << maxY - minY;
-  std::cout << ", центр=(" << (minX + maxX) / 2.0 << ", " << (minY + maxY) / 2.0 << ")\n";
 }
 
-void scaleAllRelativeTo(Shape* const* shapes, int count, const point_t& p, double factor)
-{
-  for (int i = 0; i < count; ++i)
-  {
-    rectangle_t fr = shapes[i]->getFrameRect();
-    point_t c = fr.pos;
-    shapes[i]->scale(factor);
-    point_t newC{p.x + (c.x - p.x) * factor, p.y + (c.y - p.y) * factor};
-    shapes[i]->move(newC);
-  }
-}
+using namespace novoydarskiy;
 
 int main()
 {

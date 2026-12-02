@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace novoydarskiy {
-  class Rectangle : public Shape{
+namespace novoydarskiy 
+{
+  class Rectangle : public Shape
+  {
   public:
     Rectangle(double x, double y, double width, double height);
     double getArea() const override;
