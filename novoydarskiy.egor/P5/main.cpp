@@ -19,12 +19,12 @@ namespace novoydarskiy
   constexpr double CIRCLE_RADIUS = 0.5;
 
   constexpr double CONCAVE_X1 = 1.0;
-  constexpr double CONCAVE_Y1 = 1.0;
-  constexpr double CONCAVE_X2 = 2.0;
+  constexpr double CONCAVE_Y1 = 2.0;
+  constexpr double CONCAVE_X2 = 5.0;
   constexpr double CONCAVE_Y2 = 4.0;
-  constexpr double CONCAVE_X3 = 8.0;
-  constexpr double CONCAVE_Y3 = 4.0;
-  constexpr double CONCAVE_X4 = 3.0;
+  constexpr double CONCAVE_X3 = 5.0;
+  constexpr double CONCAVE_Y3 = 6.0;
+  constexpr double CONCAVE_X4 = 7.0;
   constexpr double CONCAVE_Y4 = 3.0;
 
   constexpr int SHAPE_COUNT = 3;

@@ -62,7 +62,7 @@ namespace novoydarskiy
     {
       throw std::invalid_argument("Такого невыпуклого четырехугольника не существует");
     }
-    center_ = c;
+    center_ = getFrameRect().pos;
   }
 
   double Concave::getArea() const
