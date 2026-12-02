@@ -1,3 +1,4 @@
+#include <ctime>
 #include <iostream>
 #include <stdexcept>
 #include <cmath>
@@ -17,11 +18,21 @@ namespace novoydarskiy
   constexpr double CIRCLE_Y = 2.0;
   constexpr double CIRCLE_RADIUS = 0.5;
 
+  constexpr double CONCAVE_X1 = 1.0;
+  constexpr double CONCAVE_Y1 = 1.0;
+  constexpr double CONCAVE_X2 = 2.0;
+  constexpr double CONCAVE_Y2 = 4.0;
+  constexpr double CONCAVE_X3 = 8.0;
+  constexpr double CONCAVE_Y3 = 4.0;
+  constexpr double CONCAVE_X4 = 3.0;
+  constexpr double CONCAVE_Y4 = 3.0;
+
   constexpr int SHAPE_COUNT = 3;
+  constexpr double DIVISOR_TWO = 2.0;
 
   void printShapeInfo(const Shape* shape, const char* name)
   {
-    rectangle_t fr = shape->getFrameRect();
+    const rectangle_t fr = shape->getFrameRect();
     std::cout << "  " << name << ":\n";
     std::cout << "    Площадь = " << shape->getArea() << "\n";
     std::cout << "    Ограничивающий прямоугольник: ширина=" << fr.width;
@@ -31,7 +42,7 @@ namespace novoydarskiy
 
   void printAll(Shape* const* shapes, int count)
   {
-    const char* names[] = {"Rectangle", "Circle", "Concave"};
+    const char* const names[] = {"Rectangle", "Circle", "Concave"};
     double total = 0.0;
     for (int i = 0; i < count; ++i)
     {
@@ -40,38 +51,38 @@ namespace novoydarskiy
     }
     std::cout << "  Суммарная площадь = " << total << "\n";
 
-    rectangle_t first = shapes[0]->getFrameRect();
-    double minX = first.pos.x - first.width / 2.0;
-    double maxX = first.pos.x + first.width / 2.0;
-    double minY = first.pos.y - first.height / 2.0;
-    double maxY = first.pos.y + first.height / 2.0;
+    const rectangle_t first = shapes[0]->getFrameRect();
+    double min_x = first.pos.x - first.width / DIVISOR_TWO;
+    double max_x = first.pos.x + first.width / DIVISOR_TWO;
+    double min_y = first.pos.y - first.height / DIVISOR_TWO;
+    double max_y = first.pos.y + first.height / DIVISOR_TWO;
     for (int i = 1; i < count; ++i)
     {
       rectangle_t r = shapes[i]->getFrameRect();
-      double lx = r.pos.x - r.width / 2.0;
-      double rx = r.pos.x + r.width / 2.0;
-      double ly = r.pos.y - r.height / 2.0;
-      double ry = r.pos.y + r.height / 2.0;
-      if (lx < minX)
+      double lx = r.pos.x - r.width / DIVISOR_TWO;
+      double rx = r.pos.x + r.width / DIVISOR_TWO;
+      double ly = r.pos.y - r.height / DIVISOR_TWO;
+      double ry = r.pos.y + r.height / DIVISOR_TWO;
+      if (lx < min_x)
       {
-        minX = lx;
+        min_x = lx;
       }
-      if (rx > maxX)
+      if (rx > max_x)
       {
-        maxX = rx;
+        max_x = rx;
       }
-      if (ly < minY)
+      if (ly < min_y)
       {
-        minY = ly;
+        min_y = ly;
       }
-      if (ry > maxY)
+      if (ry > max_y)
       {
-        maxY = ry;
+        max_y = ry;
       }
     }
-    std::cout << "  Общий ограничивающий прямоугольник: ширина=" << maxX - minX;
-    std::cout << ", высота=" << maxY - minY;
-    std::cout << ", центр=(" << (minX + maxX) / 2.0 << ", " << (minY + maxY) / 2.0 << ")\n";
+    std::cout << "  Общий ограничивающий прямоугольник: ширина=" << max_x - min_x;
+    std::cout << ", высота=" << max_y - min_y;
+    std::cout << ", центр=(" << (min_x + max_x) / DIVISOR_TWO << ", " << (min_y + max_y) / DIVISOR_TWO << ")\n";
   }
 
   void scaleAllRelativeTo(Shape* const* shapes, int count, const point_t& p, double factor)
