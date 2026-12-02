@@ -105,7 +105,11 @@ int main()
   int count = 0;
   shapes[count++] = new Rectangle(RECTANGLE_X, RECTANGLE_Y, RECTANGLE_WIDTH, RECTANGLE_HEIGHT);
   shapes[count++] = new Circle(CIRCLE_X, CIRCLE_Y, CIRCLE_RADIUS);
-  shapes[count++] = new Concave(point_t{CONCAVE_X1, CONCAVE_Y1}, point_t{CONCAVE_X2, CONCAVE_Y2}, point_t{CONCAVE_X3, CONCAVE_Y3}, point_t{CONCAVE_X4, CONCAVE_Y4});
+  const point_t p1{CONCAVE_X1, CONCAVE_Y1};
+  const point_t p2{CONCAVE_X2, CONCAVE_Y2};
+  const point_t p3{CONCAVE_X3, CONCAVE_Y3};
+  const point_t p4{CONCAVE_X4, CONCAVE_Y4};
+  shapes[count++] = new Concave(p1, p2, p3, p4);
 
   try
   {
