@@ -5,7 +5,6 @@
 #include <new>
 
 namespace novoydarskiy {
-
   const int all_is_good = 0;
   const int invalid_arguments = 1;
   const int invalid_input_file = 2;
@@ -21,22 +20,22 @@ namespace novoydarskiy {
       return false;
     }
     if (s[0] == '1') {
-      mode = 1;
+      mode = first_mode;
       return true;
     }
     if (s[0] == '2') {
-      mode = 2;
+      mode = second_mode;
       return true;
     }
     return false;
   }
 
-  size_t longestColsSeries(const long long* data, size_t rows, size_t cols)
+  long long longestColsSeries(const long long* data, size_t rows, size_t cols)
   {
     if (rows == 0 || cols == 0) {
       return 0;
     }
-    size_t best_col = 1;
+    long long best_col = 1;
     size_t best_len = 0;
     for (size_t c = 0; c < cols; ++c) {
       size_t current_len = 1;
@@ -53,18 +52,18 @@ namespace novoydarskiy {
       }
       if (max_len > best_len) {
         best_len = max_len;
-        best_col = c + 1;
+        best_col = static_cast< long long >(c) + 1;
       }
     }
     return best_col;
   }
 
-  size_t longestRowsSeries(const long long* data, size_t rows, size_t cols)
+  long long longestRowsSeries(const long long* data, size_t rows, size_t cols)
   {
     if (rows == 0 || cols == 0) {
       return 0;
     }
-    size_t best_row = 1;
+    long long best_row = 1;
     size_t best_len = 0;
     for (size_t r = 0; r < rows; ++r) {
       size_t current_len = 1;
@@ -81,7 +80,7 @@ namespace novoydarskiy {
       }
       if (max_len > best_len) {
         best_len = max_len;
-        best_row = r + 1;
+        best_row = static_cast< long long >(r) + 1;
       }
     }
     return best_row;
@@ -123,50 +122,56 @@ namespace novoydarskiy {
     return true;
   }
 
-  bool readMassiv(std::istream& in, std::ostream& out, int& mode)
+  bool fixedMassiv(std::istream& in, std::ostream& out)
   {
     size_t rows = 0, cols = 0;
-    const size_t CAPACITY = 10000;
+    if (!readSizes(in, rows, cols)) {
+      return false;
+    }
 
+    const size_t CAPACITY = 10000;
+    if (rows != 0 && cols > std::numeric_limits< size_t >::max() / rows) {
+      return false;
+    }
+
+    const size_t total = rows * cols;
+    if (total > CAPACITY) {
+      return false;
+    }
+
+    long long buffer[CAPACITY];
+    if (readArrayAndCheckEnd(in, buffer, total)) {
+      return writeResults(out, buffer, rows, cols);
+    }
+    return false;
+  }
+
+  bool dynamicMassiv(std::istream& in, std::ostream& out)
+  {
+    size_t rows = 0, cols = 0;
     if (!readSizes(in, rows, cols)) {
       return false;
     }
     if (rows != 0 && cols > std::numeric_limits< size_t >::max() / rows) {
       return false;
     }
-
-    if (mode == first_mode) {
-      const size_t total = rows * cols;
-      if (total > CAPACITY) {
+    const size_t total = rows * cols;
+    long long* buffer = nullptr;
+    if (total > 0) {
+      buffer = new (std::nothrow) long long[total];
+      if (buffer == nullptr) {
         return false;
-      }
-
-      long long buffer[CAPACITY];
-
-      if (readArrayAndCheckEnd(in, buffer, total)) {
-        return writeResults(out, buffer, rows, cols);
       }
     }
-    if (mode == second_mode) {
-      const size_t total = rows * cols;
-      long long* buffer = nullptr;
-      if (total > 0) {
-        buffer = new (std::nothrow) long long[total];
-        if (buffer == nullptr) {
-          return false;
-        }
-      }
 
-      if (!readArrayAndCheckEnd(in, buffer, total)) {
-        delete[] buffer;
-        return false;
-      }
-
-      const bool res_of_func = writeResults(out, buffer, rows, cols);
+    if (!readArrayAndCheckEnd(in, buffer, total)) {
       delete[] buffer;
-      return res_of_func;
+      return false;
     }
-    return false;
+
+    const bool res_of_func = writeResults(out, buffer, rows, cols);
+    delete[] buffer;
+    return res_of_func;
   }
 }
 
@@ -198,7 +203,12 @@ int main(int argc, char** argv)
     return novoydarskiy::invalid_input_file;
   }
 
-  const bool completed = novoydarskiy::readMassiv(input, output, mode);
+  bool completed = false;
+  if (mode == novoydarskiy::first_mode) {
+    completed = novoydarskiy::fixedMassiv(input, output);
+  } else {
+    completed = novoydarskiy::dynamicMassiv(input, output);
+  }
 
   if (!completed) {
     std::cerr << "Ошибка чтения входного файла\n";
