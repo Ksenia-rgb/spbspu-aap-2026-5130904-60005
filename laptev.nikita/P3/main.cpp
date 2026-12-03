@@ -193,3 +193,5 @@ int main(int argc, char** argv)
 
   return static_cast<int>(output.good() ? laptev::exit_ok : laptev::exit_io_error);
 }
+
+// Force update
