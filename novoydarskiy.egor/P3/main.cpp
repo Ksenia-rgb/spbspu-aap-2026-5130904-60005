@@ -35,7 +35,7 @@ namespace novoydarskiy {
     if (rows == 0 || cols == 0) {
       return 0;
     }
-    long long best_col = 1;
+    size_t best_col = 1;
     size_t best_len = 0;
     for (size_t c = 0; c < cols; ++c) {
       size_t current_len = 1;
@@ -52,7 +52,7 @@ namespace novoydarskiy {
       }
       if (max_len > best_len) {
         best_len = max_len;
-        best_col = static_cast< long long >(c) + 1;
+        best_col = c + 1;
       }
     }
     return best_col;
@@ -63,7 +63,7 @@ namespace novoydarskiy {
     if (rows == 0 || cols == 0) {
       return 0;
     }
-    long long best_row = 1;
+    size_t best_row = 1;
     size_t best_len = 0;
     for (size_t r = 0; r < rows; ++r) {
       size_t current_len = 1;
@@ -80,7 +80,7 @@ namespace novoydarskiy {
       }
       if (max_len > best_len) {
         best_len = max_len;
-        best_row = static_cast< long long >(r) + 1;
+        best_row = r + 1;
       }
     }
     return best_row;
@@ -97,6 +97,11 @@ namespace novoydarskiy {
     }
     rows = static_cast< size_t >(r);
     cols = static_cast< size_t >(c);
+
+    if (rows != 0 && cols > std::numeric_limits< size_t >::max() / rows) {
+      return false;
+    }
+
     return true;
   }
 
@@ -128,13 +133,9 @@ namespace novoydarskiy {
     if (!readSizes(in, rows, cols)) {
       return false;
     }
-
-    const size_t CAPACITY = 10000;
-    if (rows != 0 && cols > std::numeric_limits< size_t >::max() / rows) {
-      return false;
-    }
-
     const size_t total = rows * cols;
+    const size_t CAPACITY = 10000;
+
     if (total > CAPACITY) {
       return false;
     }
@@ -143,6 +144,7 @@ namespace novoydarskiy {
     if (readArrayAndCheckEnd(in, buffer, total)) {
       return writeResults(out, buffer, rows, cols);
     }
+
     return false;
   }
 
@@ -152,11 +154,9 @@ namespace novoydarskiy {
     if (!readSizes(in, rows, cols)) {
       return false;
     }
-    if (rows != 0 && cols > std::numeric_limits< size_t >::max() / rows) {
-      return false;
-    }
     const size_t total = rows * cols;
     long long* buffer = nullptr;
+
     if (total > 0) {
       buffer = new (std::nothrow) long long[total];
       if (buffer == nullptr) {
