@@ -30,7 +30,7 @@ namespace novoydarskiy {
     return false;
   }
 
-  long long longestColsSeries(const long long* data, size_t rows, size_t cols)
+  size_t longestColsSeries(const long long* data, size_t rows, size_t cols)
   {
     if (rows == 0 || cols == 0) {
       return 0;
@@ -58,7 +58,7 @@ namespace novoydarskiy {
     return best_col;
   }
 
-  long long longestRowsSeries(const long long* data, size_t rows, size_t cols)
+  size_t longestRowsSeries(const long long* data, size_t rows, size_t cols)
   {
     if (rows == 0 || cols == 0) {
       return 0;
