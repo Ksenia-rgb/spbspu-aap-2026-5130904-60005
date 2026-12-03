@@ -5,14 +5,12 @@
 
 namespace laptev {
 
-
   const std::size_t max_fixed_elements = 10000;
   const std::size_t expected_args = 4;
 
   const std::size_t exit_ok = 0;
   const std::size_t exit_bad_args = 1;
   const std::size_t exit_io_error = 2;
-
 
   enum Mode : std::size_t { mode_fixed = 1, mode_dynamic = 2 };
 
@@ -116,34 +114,33 @@ namespace laptev {
 
 int main(int argc, char** argv)
 {
-
-  if (static_cast<std::size_t>(argc) != laptev::expected_args) {
+  if (static_cast< std::size_t >(argc) != laptev::expected_args) {
     std::cerr << "Usage: ./lab num input output\n";
-    return static_cast<int>(laptev::exit_bad_args);
+    return static_cast< int >(laptev::exit_bad_args);
   }
 
   laptev::Mode mode = laptev::mode_fixed;
   if (!laptev::parseMode(argv[1], mode)) {
     std::cerr << "First parameter must be 1 or 2\n";
-    return static_cast<int>(laptev::exit_bad_args);
+    return static_cast< int >(laptev::exit_bad_args);
   }
 
   std::ifstream input(argv[2]);
   if (!input) {
     std::cerr << "Cannot open input file\n";
-    return static_cast<int>(laptev::exit_io_error);
+    return static_cast< int >(laptev::exit_io_error);
   }
   std::ofstream output(argv[3]);
   if (!output) {
     std::cerr << "Cannot open output file\n";
-    return static_cast<int>(laptev::exit_io_error);
+    return static_cast< int >(laptev::exit_io_error);
   }
 
   std::size_t input_rows = 0;
   std::size_t input_cols = 0;
   if (!(input >> input_rows >> input_cols)) {
     std::cerr << "Cannot read matrix sizes\n";
-    return static_cast<int>(laptev::exit_io_error);
+    return static_cast< int >(laptev::exit_io_error);
   }
 
   const std::size_t rows = input_rows;
@@ -156,14 +153,13 @@ int main(int argc, char** argv)
   if (mode == laptev::mode_fixed) {
     int fixed_buf[laptev::max_fixed_elements];
 
-
     if (total > laptev::max_fixed_elements) {
       std::cerr << "Matrix too large for fixed mode\n";
-      return static_cast<int>(laptev::exit_io_error);
+      return static_cast< int >(laptev::exit_io_error);
     }
 
     if (!laptev::readMatrix(input, fixed_buf, total)) {
-      return static_cast<int>(laptev::exit_io_error);
+      return static_cast< int >(laptev::exit_io_error);
     }
     data = fixed_buf;
   } else {
@@ -171,12 +167,12 @@ int main(int argc, char** argv)
       data = new (std::nothrow) int[total];
       if (data == nullptr) {
         std::cerr << "Cannot allocate memory\n";
-        return static_cast<int>(laptev::exit_io_error);
+        return static_cast< int >(laptev::exit_io_error);
       }
 
       if (!laptev::readMatrix(input, data, total)) {
         delete[] data;
-        return static_cast<int>(laptev::exit_io_error);
+        return static_cast< int >(laptev::exit_io_error);
       }
     }
   }
@@ -191,7 +187,6 @@ int main(int argc, char** argv)
     delete[] data;
   }
 
-  return static_cast<int>(output.good() ? laptev::exit_ok : laptev::exit_io_error);
+  return static_cast< int >(output.good() ? laptev::exit_ok : laptev::exit_io_error);
 }
 
-// Force update
