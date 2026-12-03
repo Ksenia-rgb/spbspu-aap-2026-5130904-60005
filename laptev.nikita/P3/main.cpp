@@ -119,7 +119,7 @@ int main(int argc, char** argv)
 
   if (static_cast<std::size_t>(argc) != laptev::expected_args) {
     std::cerr << "Usage: ./lab num input output\n";
-    return static_cast<int>(laptev::exit_bad_args); 
+    return static_cast<int>(laptev::exit_bad_args);
   }
 
   laptev::Mode mode = laptev::mode_fixed;
