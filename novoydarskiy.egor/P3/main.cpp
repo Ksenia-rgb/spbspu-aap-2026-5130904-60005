@@ -127,25 +127,28 @@ namespace novoydarskiy {
     return true;
   }
 
+  bool processMatrix(std::istream& in, std::ostream& out, long long* buffer, size_t rows, size_t cols)
+  {
+    if (!readArrayAndCheckEnd(in, buffer, rows * cols)) {
+      return false;
+    }
+    return writeResults(out, buffer, rows, cols);
+  }
+
   bool fixedMassiv(std::istream& in, std::ostream& out)
   {
     size_t rows = 0, cols = 0;
     if (!readSizes(in, rows, cols)) {
       return false;
     }
-    const size_t total = rows * cols;
     const size_t CAPACITY = 10000;
 
-    if (total > CAPACITY) {
+    if (rows * cols > CAPACITY) {
       return false;
     }
 
     long long buffer[CAPACITY];
-    if (readArrayAndCheckEnd(in, buffer, total)) {
-      return writeResults(out, buffer, rows, cols);
-    }
-
-    return false;
+    return processMatrix(in, out, buffer, rows, cols);
   }
 
   bool dynamicMassiv(std::istream& in, std::ostream& out)
@@ -154,24 +157,18 @@ namespace novoydarskiy {
     if (!readSizes(in, rows, cols)) {
       return false;
     }
-    const size_t total = rows * cols;
     long long* buffer = nullptr;
 
-    if (total > 0) {
-      buffer = new (std::nothrow) long long[total];
+    if (rows * cols > 0) {
+      buffer = new (std::nothrow) long long[rows * cols];
       if (buffer == nullptr) {
         return false;
       }
     }
 
-    if (!readArrayAndCheckEnd(in, buffer, total)) {
-      delete[] buffer;
-      return false;
-    }
-
-    const bool res_of_func = writeResults(out, buffer, rows, cols);
+    const bool ok = processMatrix(in, out, buffer, rows, cols);
     delete[] buffer;
-    return res_of_func;
+    return ok;
   }
 }
 
