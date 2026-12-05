@@ -87,4 +87,9 @@ namespace andrijchuk
       vert_[i].y = pos_.y + mult * (vert_[i].y - pos_.y);
     }
   }
+
+  Complexquad *Complexquad::clone() const
+  {
+    return new Complexquad(*this);
+  }
 }

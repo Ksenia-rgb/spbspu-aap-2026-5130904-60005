@@ -74,4 +74,9 @@ namespace andrijchuk
       vert_[i].y = pos_.y + mult * (vert_[i].y - pos_.y);
     }
   }
+
+  Triangle *Triangle::clone() const
+  {
+    return new Triangle(*this);
+  }
 }

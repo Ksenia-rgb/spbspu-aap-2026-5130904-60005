@@ -14,6 +14,7 @@ namespace andrijchuk
     virtual void move(point_t) noexcept = 0;
     virtual void move(double, double) noexcept = 0;
     virtual void scale(double) = 0;
+    virtual Shape *clone() const = 0;
   };
 }
 

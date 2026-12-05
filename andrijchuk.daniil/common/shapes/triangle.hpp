@@ -9,11 +9,6 @@ namespace andrijchuk
 {
   class Triangle: public Shape
   {
-  private:
-    static constexpr std::size_t numb_vert_tr = 3;
-    point_t vert_[numb_vert_tr];
-    point_t pos_;
-
   public:
     Triangle(point_t, point_t, point_t);
     double getArea() const noexcept override;
@@ -21,6 +16,12 @@ namespace andrijchuk
     void move(point_t pnt) noexcept override;
     void move(double dx, double dy) noexcept override;
     void scale(double mult) override;
+    Triangle *clone() const override;
+
+  private:
+    static constexpr std::size_t numb_vert_tr = 3;
+    point_t vert_[numb_vert_tr];
+    point_t pos_;
   };
 }
 

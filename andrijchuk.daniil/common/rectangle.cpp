@@ -4,7 +4,7 @@
 namespace andrijchuk
 {
   Rectangle::Rectangle(double width, double height, point_t pos):
-    rectangle_t{width, height, pos}
+    rect_{width, height, pos}
   {
     if (width <= min_length || height <= min_length)
     {
@@ -14,23 +14,23 @@ namespace andrijchuk
 
   double Rectangle::getArea() const noexcept
   {
-    return width * height;
+    return rect_.width * rect_.height;
   }
 
   rectangle_t Rectangle::getFrameRect() const noexcept
   {
-    return rectangle_t{width, height, pos};
+    return rect_;
   }
 
   void Rectangle::move(point_t pnt) noexcept
   {
-    pos = pnt;
+    rect_.pos = pnt;
   }
 
   void Rectangle::move(double dx, double dy) noexcept
   {
-    pos.x += dx;
-    pos.y += dy;
+    rect_.pos.x += dx;
+    rect_.pos.y += dy;
   }
 
   void Rectangle::scale(double mult)
@@ -39,7 +39,12 @@ namespace andrijchuk
     {
       throw std::invalid_argument("Incorrect multiplier");
     }
-    width *= mult;
-    height *= mult;
+    rect_.width *= mult;
+    rect_.height *= mult;
+  }
+
+  Rectangle *Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }

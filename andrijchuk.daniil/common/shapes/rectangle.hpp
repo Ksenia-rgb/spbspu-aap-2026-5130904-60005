@@ -6,7 +6,7 @@
 
 namespace andrijchuk
 {
-  class Rectangle: rectangle_t, public Shape
+  class Rectangle: public Shape
   {
   public:
     Rectangle(double width, double height, point_t pos);
@@ -15,6 +15,10 @@ namespace andrijchuk
     void move(point_t pnt) noexcept override;
     void move(double dx, double dy) noexcept override;
     void scale(double mult) override;
+    Rectangle *clone() const override;
+
+  private:
+    rectangle_t rect_;
   };
 }
 
