@@ -25,7 +25,7 @@ namespace andrijchuk
     {
       return;
     }
-    const Shape **copy = new Shape *[other.size_];
+    Shape ** const copy = new Shape *[other.size_];
     std::size_t done = 0;
     try
     {
@@ -188,7 +188,7 @@ namespace andrijchuk
     {
       throw std::out_of_range("CompositeShape::add: index out of range");
     }
-    const Shape *copy = shape.clone();
+    Shape * const copy = shape.clone();
     if (size_ == capacity_)
     {
       const std::size_t new_capacity = capacity_ == 0 ? initial_capacity : capacity_ * growth_factor;
@@ -335,7 +335,7 @@ namespace andrijchuk
     {
       return;
     }
-    const Shape **new_data = new Shape *[new_capacity];
+    Shape ** const new_data = new Shape *[new_capacity];
     for (std::size_t i = 0; i < size_; i++)
     {
       new_data[i] = data_[i];
@@ -351,7 +351,7 @@ namespace andrijchuk
     {
       return;
     }
-    const Shape **new_data = size_ == 0 ? nullptr : new Shape *[size_];
+    Shape ** const new_data = size_ == 0 ? nullptr : new Shape *[size_];
     for (std::size_t i = 0; i < size_; i++)
     {
       new_data[i] = data_[i];
