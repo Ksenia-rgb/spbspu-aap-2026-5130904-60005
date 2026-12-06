@@ -73,7 +73,7 @@ void isaev::checkScaleParams(const point_t& anchor, double scale_coef)
 {
   if (!(scale_coef > 0.0))
   {
-    throw std::invalid_argument("Scale factor must be positive");
+    throw std::invalid_argument("Scale factor must be positive only");
   }
   if (std::abs(anchor.x) > max_value_v || std::abs(anchor.y) > max_value_v || scale_coef > max_value_v)
   {
