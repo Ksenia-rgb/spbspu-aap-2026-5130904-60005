@@ -9,7 +9,10 @@ namespace usmanov
 {
   char *readLine(std::istream &input, std::size_t &length)
   {
-    std::size_t capacity = 16;
+    constexpr std::size_t initial_capacity = 16;
+    constexpr std::size_t growth_factor = 2;
+
+    std::size_t capacity = initial_capacity;
     char *buffer = new char[capacity];
     length = 0;
     char c = 0;
@@ -17,12 +20,12 @@ namespace usmanov
     {
       if (length + 1 >= capacity)
       {
-        if (capacity > std::numeric_limits< std::size_t >::max() / 2)
+        if (capacity > std::numeric_limits< std::size_t >::max() / growth_factor)
         {
           delete[] buffer;
           throw std::overflow_error("Capacity overflow");
         }
-        const std::size_t new_capacity = capacity * 2;
+        const std::size_t new_capacity = capacity * growth_factor;
         char *new_buffer = nullptr;
         try
         {
