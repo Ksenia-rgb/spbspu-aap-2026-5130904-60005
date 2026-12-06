@@ -14,14 +14,14 @@ const int ret_ok = 0;
 const int ret_data_error = 1;
 const double CENTER_DIVISOR = 2.0;
 
-void print_stats(const char *title, Shape **shapes, size_t count) {
+void printStats(const char *title, Shape **shapes, size_t count) {
   if (shapes == nullptr || count == 0) {
     throw std::invalid_argument("Empty shapes array");
   }
 
   std::cout << title << "\n";
 
-  rectangle_t first_frame = shapes[0]->getFrameRect();
+  const rectangle_t first_frame = shapes[0]->getFrameRect();
   double min_x = first_frame.pos.x - first_frame.width / CENTER_DIVISOR;
   double max_x = first_frame.pos.x + first_frame.width / CENTER_DIVISOR;
   double min_y = first_frame.pos.y - first_frame.height / CENTER_DIVISOR;
@@ -35,9 +35,9 @@ void print_stats(const char *title, Shape **shapes, size_t count) {
             << first_frame.pos.x << ", " << first_frame.pos.y << ")\n";
 
   for (size_t i = 1; i < count; ++i) {
-    Shape *s = shapes[i];
-    double area = s->getArea();
-    rectangle_t frame = s->getFrameRect();
+    const Shape *s = shapes[i];
+    const double area = s->getArea();
+    const rectangle_t frame = s->getFrameRect();
     total_area += area;
 
     std::cout << "  Shape " << i + 1 << ":\n"
@@ -46,10 +46,10 @@ void print_stats(const char *title, Shape **shapes, size_t count) {
               << ", Height=" << frame.height << ", Center=(" << frame.pos.x
               << ", " << frame.pos.y << ")\n";
 
-    double left = frame.pos.x - frame.width / CENTER_DIVISOR;
-    double right = frame.pos.x + frame.width / CENTER_DIVISOR;
-    double bottom = frame.pos.y - frame.height / CENTER_DIVISOR;
-    double top = frame.pos.y + frame.height / CENTER_DIVISOR;
+    const double left = frame.pos.x - frame.width / CENTER_DIVISOR;
+    const double right = frame.pos.x + frame.width / CENTER_DIVISOR;
+    const double bottom = frame.pos.y - frame.height / CENTER_DIVISOR;
+    const double top = frame.pos.y + frame.height / CENTER_DIVISOR;
 
     if (left < min_x)
       min_x = left;
@@ -61,10 +61,10 @@ void print_stats(const char *title, Shape **shapes, size_t count) {
       max_y = top;
   }
 
-  double total_w = max_x - min_x;
-  double total_h = max_y - min_y;
-  double total_cx = min_x + total_w / CENTER_DIVISOR;
-  double total_cy = min_y + total_h / CENTER_DIVISOR;
+  const double total_w = max_x - min_x;
+  const double total_h = max_y - min_y;
+  const double total_cx = min_x + total_w / CENTER_DIVISOR;
+  const double total_cy = min_y + total_h / CENTER_DIVISOR;
 
   std::cout << "  Total Area: " << total_area << "\n"
             << "  Total Frame: Width=" << total_w << ", Height=" << total_h
@@ -95,7 +95,9 @@ int main() {
 
     Shape *shapes[SHAPES_COUNT] = {&rect, &ring, &rubber};
 
-    double px, py, k;
+    double px = 0;
+    double py = 0;
+    double k = 0;
     std::cout << "Enter anchor point (x y) and scale factor: ";
     if (!(std::cin >> px >> py >> k)) {
       std::cerr << "Error: Invalid input\n";
@@ -107,15 +109,15 @@ int main() {
       return ret_data_error;
     }
 
-    point_t anchor = {px, py};
+    const point_t anchor = {px, py};
 
     print_stats("Before scaling", shapes, SHAPES_COUNT);
 
     for (size_t i = 0; i < SHAPES_COUNT; ++i) {
       Shape *s = shapes[i];
-      point_t old_pos = s->getFrameRect().pos;
+      const point_t old_pos = s->getFrameRect().pos;
       s->scale(k);
-      point_t new_pos = s->getFrameRect().pos;
+      const point_t new_pos = s->getFrameRect().pos;
 
       point_t target_pos;
       target_pos.x = anchor.x + (old_pos.x - anchor.x) * k;

@@ -14,9 +14,9 @@ Rubber::Rubber(point_t large_center, double large_radius, point_t small_center,
   if (large_radius <= 0 || small_radius <= 0 || large_radius <= small_radius) {
     throw std::invalid_argument("Invalid Rubber radius");
   }
-  double dx = large_center.x - small_center.x;
-  double dy = large_center.y - small_center.y;
-  double distance = std::sqrt(dx * dx + dy * dy);
+  const double dx = large_center.x - small_center.x;
+  const double dy = large_center.y - small_center.y;
+  const double distance = std::sqrt(dx * dx + dy * dy);
   if (distance + small_radius > large_radius || distance == 0) {
     throw std::invalid_argument(
         "Small circle must be inside large and not concentric");
@@ -38,8 +38,8 @@ void Rubber::move(double dx, double dy) {
 }
 
 void Rubber::move(point_t pos) {
-  double dx = pos.x - small_center_.x;
-  double dy = pos.y - small_center_.y;
+  const double dx = pos.x - small_center_.x;
+  const double dy = pos.y - small_center_.y;
   small_center_ = pos;
   large_center_.x += dx;
   large_center_.y += dy;
