@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <fstream>
 #include <cstddef>
@@ -125,6 +126,15 @@ namespace laptev {
 
     return count;
   }
+
+  void writeResults(std::ofstream& output, const int* data, std::size_t rows, std::size_t cols)
+  {
+    const std::size_t r12 = numRowLsr(data, rows, cols);
+    const std::size_t r18 = cntNzrDig(data, rows, cols);
+
+    output << r12 << '\n';
+    output << r18 << '\n';
+  }
 }
 
 int main(int argc, char** argv)
@@ -184,11 +194,7 @@ int main(int argc, char** argv)
 
     data = fixed_buf;
 
-    const std::size_t r12 = laptev::numRowLsr(data, rows, cols);
-    const std::size_t r18 = laptev::cntNzrDig(data, rows, cols);
-
-    output << r12 << '\n';
-    output << r18 << '\n';
+    laptev::writeResults(output, data, rows, cols);
 
   } else {
     if (total > 0) {
@@ -205,11 +211,7 @@ int main(int argc, char** argv)
       }
     }
 
-    const std::size_t r12 = laptev::numRowLsr(data, rows, cols);
-    const std::size_t r18 = laptev::cntNzrDig(data, rows, cols);
-
-    output << r12 << '\n';
-    output << r18 << '\n';
+    laptev::writeResults(output, data, rows, cols);
 
     delete[] data;
   }
