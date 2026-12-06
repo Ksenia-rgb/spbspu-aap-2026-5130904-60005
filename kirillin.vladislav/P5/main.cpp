@@ -35,7 +35,7 @@ void printStats(const char *title, Shape **shapes, size_t count) {
             << first_frame.pos.x << ", " << first_frame.pos.y << ")\n";
 
   for (size_t i = 1; i < count; ++i) {
-    const Shape *s = shapes[i];
+    Shape *const s = shapes[i];
     const double area = s->getArea();
     const rectangle_t frame = s->getFrameRect();
     total_area += area;
