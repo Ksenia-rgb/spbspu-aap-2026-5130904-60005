@@ -111,7 +111,7 @@ int main() {
 
     const point_t anchor = {px, py};
 
-    print_stats("Before scaling", shapes, SHAPES_COUNT);
+    printStats("Before scaling", shapes, SHAPES_COUNT);
 
     for (size_t i = 0; i < SHAPES_COUNT; ++i) {
       Shape *s = shapes[i];
@@ -126,7 +126,7 @@ int main() {
       s->move(target_pos.x - new_pos.x, target_pos.y - new_pos.y);
     }
 
-    print_stats("After scaling", shapes, SHAPES_COUNT);
+    printStats("After scaling", shapes, SHAPES_COUNT);
 
   } catch (const std::invalid_argument &e) {
     std::cerr << "Invalid argument error: " << e.what() << "\n";
