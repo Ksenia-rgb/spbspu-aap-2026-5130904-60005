@@ -11,18 +11,16 @@ namespace kirillin
   const int ret_data_error = 2;
   const int mode_fixed = 1;
   const int mode_dynamic = 2;
-  const int max_capacity = 10000;
+  const size_t max_capacity = 10000;
+  const int expected_argc = 4;
 
-  int min(int a, int b)
+  size_t min(size_t a, size_t b)
   {
     if (a < b)
     {
       return a;
     }
-    else
-    {
-      return b;
-    }
+    return b;
   }
 
   bool parseMode(const char *arg, int &mode)
@@ -31,7 +29,6 @@ namespace kirillin
     {
       return false;
     }
-
     if (arg[0] == '1')
     {
       mode = mode_fixed;
@@ -51,10 +48,9 @@ namespace kirillin
     {
       return false;
     }
-
-    for (int i = 0; str[i] != '\0'; ++i)
+    for (const char *p = str; *p; ++p)
     {
-      if (str[i] < '0' || str[i] > '9')
+      if (*p < '0' || *p > '9')
       {
         return false;
       }
@@ -62,207 +58,284 @@ namespace kirillin
     return true;
   }
 
-  void processVariant5(int *mat, int rows, int cols)
+  bool safeSub(int &val, int step)
   {
-    if (rows <= 0 || cols <= 0)
+    if (val < std::numeric_limits< int >::min() + step)
     {
-      return;
+      return false;
     }
+    val -= step;
+    return true;
+  }
 
-    int top = 0;
-    int bottom = rows - 1;
-    int left = 0;
-    int right = cols - 1;
+  bool safeAdd(int &val, int step)
+  {
+    if (val > std::numeric_limits< int >::max() - step)
+    {
+      return false;
+    }
+    val += step;
+    return true;
+  }
+
+  bool processVariant5(int *mat, size_t rows, size_t cols)
+  {
+    if (rows == 0 || cols == 0)
+    {
+      return true;
+    }
+    size_t top = 0, bottom = rows - 1, left = 0, right = cols - 1;
     int step = 1;
-
     while (top <= bottom && left <= right)
     {
-      for (int i = left; i <= right; ++i)
+      for (size_t i = left; i <= right; ++i)
       {
-        mat[top * cols + i] -= step++;
+        if (!safeSub(mat[top * cols + i], step++))
+        {
+          return false;
+        }
       }
-      top++;
-      for (int i = top; i <= bottom; ++i)
+      ++top;
+      for (size_t i = top; i <= bottom; ++i)
       {
-        mat[i * cols + right] -= step++;
+        if (!safeSub(mat[i * cols + right], step++))
+        {
+          return false;
+        }
       }
-      right--;
+      if (right == 0)
+      {
+        break;
+      }
+      --right;
       if (top <= bottom)
       {
-        for (int i = right; i >= left; --i)
+        for (size_t i = right + 1; i-- > left;)
         {
-          mat[bottom * cols + i] -= step++;
+          if (!safeSub(mat[bottom * cols + i], step++))
+          {
+            return false;
+          }
         }
-        bottom--;
+        --bottom;
       }
       if (left <= right)
       {
-        for (int i = bottom; i >= top; --i)
+        for (size_t i = bottom + 1; i-- > top;)
         {
-          mat[i * cols + left] -= step++;
+          if (!safeSub(mat[i * cols + left], step++))
+          {
+            return false;
+          }
         }
-        left++;
+        ++left;
       }
     }
+    return true;
   }
 
-  void processVariant8(int *mat, int rows, int cols)
+  bool processVariant8(int *mat, size_t rows, size_t cols)
   {
-    if (rows <= 0 || cols <= 0)
+    if (rows == 0 || cols == 0)
     {
-      return;
+      return true;
     }
-
-    const int layers = (min(rows, cols) + 1) / 2;
-    for (int l = 0; l < layers; ++l)
+    const size_t smaller = min(rows, cols);
+    const size_t layers = smaller / 2 + smaller % 2;
+    for (size_t l = 0; l < layers; ++l)
     {
-      const int step = l + 1;
-      for (int i = l; i < cols - l; ++i)
+      const int step = static_cast< int >(l + 1);
+      for (size_t i = l; i < cols - l; ++i)
       {
-        mat[l * cols + i] += step;
+        if (!safeAdd(mat[l * cols + i], step))
+        {
+          return false;
+        }
       }
-      for (int i = l + 1; i < rows - l; ++i)
+      for (size_t i = l + 1; i < rows - l; ++i)
       {
-        mat[i * cols + (cols - 1 - l)] += step;
+        if (!safeAdd(mat[i * cols + (cols - 1 - l)], step))
+        {
+          return false;
+        }
       }
       if (rows - 1 - l > l)
       {
-        for (int i = cols - 2 - l; i >= l; --i)
+        for (size_t i = cols - 1 - l; i > l; --i)
         {
-          mat[(rows - 1 - l) * cols + i] += step;
+          if (!safeAdd(mat[(rows - 1 - l) * cols + (i - 1)], step))
+          {
+            return false;
+          }
         }
       }
       if (cols - 1 - l > l)
       {
-        for (int i = rows - 2 - l; i > l; --i)
+        for (size_t i = rows - 1 - l; i > l + 1; --i)
         {
-          mat[i * cols + l] += step;
+          if (!safeAdd(mat[(i - 1) * cols + l], step))
+          {
+            return false;
+          }
         }
       }
     }
+    return true;
   }
 
-  void printMatrix(std::ostream &output, const int *mat, int rows, int cols)
+  void printMatrix(std::ostream &output, const int *mat, size_t rows, size_t cols, size_t total)
   {
     output << rows << " " << cols;
-    for (int i = 0; i < rows * cols; ++i)
+    for (size_t i = 0; i < total; ++i)
     {
       output << " " << mat[i];
     }
     output << "\n";
   }
 
-  bool readAndProcess(std::istream &input, std::ostream &output, int mode)
+  bool readDimensions(std::istream &input, size_t &rows, size_t &cols)
   {
-    int rows = 0, cols = 0;
-    if (!(input >> rows >> cols))
+    long long r = 0, c = 0;
+    if (!(input >> r >> c))
+    {
+      return false;
+    }
+    if (r < 0 || c < 0)
+    {
+      return false;
+    }
+    if (static_cast< unsigned long long >(r) > std::numeric_limits< size_t >::max())
+    {
+      return false;
+    }
+    if (static_cast< unsigned long long >(c) > std::numeric_limits< size_t >::max())
+    {
+      return false;
+    }
+    rows = static_cast< size_t >(r);
+    cols = static_cast< size_t >(c);
+    return true;
+  }
+
+  bool safeTotal(size_t rows, size_t cols, size_t &total)
+  {
+    if (rows != 0 && cols > std::numeric_limits< size_t >::max() / rows)
+    {
+      return false;
+    }
+    total = rows * cols;
+    if (total >= static_cast< size_t >(std::numeric_limits< int >::max()))
+    {
+      return false;
+    }
+    return true;
+  }
+
+  bool processBoth(
+      std::istream &input, std::ostream &output, int *mat, int *tmp, size_t rows, size_t cols, size_t total)
+  {
+    for (size_t i = 0; i < total; ++i)
+    {
+      if (!(input >> mat[i]))
+      {
+        return false;
+      }
+    }
+
+    char extra = '\0';
+    if (input >> extra)
     {
       return false;
     }
 
-    if (rows < 0 || cols < 0)
+    for (size_t i = 0; i < total; ++i)
+    {
+      tmp[i] = mat[i];
+    }
+    if (!processVariant5(tmp, rows, cols))
     {
       return false;
     }
+    printMatrix(output, tmp, rows, cols, total);
 
-    const long long total_ll = static_cast< long long >(rows) * cols;
-    if (total_ll > std::numeric_limits< int >::max())
+    for (size_t i = 0; i < total; ++i)
+    {
+      tmp[i] = mat[i];
+    }
+    if (!processVariant8(tmp, rows, cols))
     {
       return false;
     }
-    if (mode == mode_fixed && total_ll > max_capacity)
-    {
-      return false;
-    }
-
-    const int total = static_cast< int >(total_ll);
-
-    int *mat_original = nullptr;
-    int *mat5 = nullptr;
-    int *mat8 = nullptr;
-    int mat_stack[max_capacity];
-
-    try
-    {
-      if (mode == mode_fixed)
-      {
-        mat_original = &mat_stack[0];
-      }
-      else
-      {
-        mat_original = new int[total];
-      }
-
-      for (int i = 0; i < total; ++i)
-      {
-        if (!(input >> mat_original[i]))
-        {
-          if (mode == mode_dynamic)
-          {
-            delete[] mat_original;
-          }
-          return false;
-        }
-      }
-
-      mat5 = new int[total];
-      mat8 = new int[total];
-      for (int i = 0; i < total; ++i)
-      {
-        mat5[i] = mat_original[i];
-        mat8[i] = mat_original[i];
-      }
-
-      processVariant5(mat5, rows, cols);
-      processVariant8(mat8, rows, cols);
-      output << "Variant 5:\n";
-      printMatrix(output, mat5, rows, cols);
-      output << "Variant 8:\n";
-      printMatrix(output, mat8, rows, cols);
-    }
-    catch (const std::bad_alloc &)
-    {
-      if (mode == mode_dynamic && mat_original != nullptr)
-      {
-        delete[] mat_original;
-      }
-      if (mat5 != nullptr)
-      {
-        delete[] mat5;
-      }
-      if (mat8 != nullptr)
-      {
-        delete[] mat8;
-      }
-      return false;
-    }
-
-    if (mode == mode_dynamic && mat_original != nullptr)
-    {
-      delete[] mat_original;
-    }
-    if (mat5 != nullptr)
-    {
-      delete[] mat5;
-    }
-    if (mat8 != nullptr)
-    {
-      delete[] mat8;
-    }
+    printMatrix(output, tmp, rows, cols, total);
 
     return true;
   }
 
+  bool processFixed(std::istream &input, std::ostream &output, size_t rows, size_t cols, size_t total)
+  {
+    if (total > max_capacity)
+    {
+      return false;
+    }
+    int mat_stack[max_capacity];
+    int tmp_stack[max_capacity];
+    return processBoth(input, output, mat_stack, tmp_stack, rows, cols, total);
+  }
+
+  bool processDynamic(std::istream &input, std::ostream &output, size_t rows, size_t cols, size_t total)
+  {
+    int *mat = nullptr;
+    int *tmp = nullptr;
+    try
+    {
+      mat = new int[total];
+      tmp = new int[total];
+    }
+    catch (const std::bad_alloc &)
+    {
+      delete[] mat;
+      return false;
+    }
+    const bool ok = processBoth(input, output, mat, tmp, rows, cols, total);
+    delete[] mat;
+    delete[] tmp;
+    return ok;
+  }
+
+  bool readAndProcess(std::istream &input, std::ostream &output, int mode)
+  {
+    size_t rows = 0, cols = 0;
+    if (!readDimensions(input, rows, cols))
+    {
+      return false;
+    }
+    size_t total = 0;
+    if (!safeTotal(rows, cols, total))
+    {
+      return false;
+    }
+    if (total == 0)
+    {
+      output << rows << " " << cols << "\n";
+      output << rows << " " << cols << "\n";
+      return true;
+    }
+    if (mode == mode_fixed)
+    {
+      return processFixed(input, output, rows, cols, total);
+    }
+    return processDynamic(input, output, rows, cols, total);
+  }
 }
 
 int main(int argc, char **argv)
 {
-  if (argc < 4)
+  if (argc < kirillin::expected_argc)
   {
     std::cerr << "Not enough arguments" << std::endl;
     return kirillin::ret_args_error;
   }
-  if (argc > 4)
+  if (argc > kirillin::expected_argc)
   {
     std::cerr << "Too many arguments" << std::endl;
     return kirillin::ret_args_error;
@@ -288,7 +361,6 @@ int main(int argc, char **argv)
     std::cerr << "Cannot open input file" << std::endl;
     return kirillin::ret_args_error;
   }
-
   std::ofstream output(argv[3]);
   if (!output)
   {
@@ -298,9 +370,8 @@ int main(int argc, char **argv)
 
   if (!kirillin::readAndProcess(input, output, mode))
   {
-    std::cerr << "Invalid input or memory allocation failed" << std::endl;
+    std::cerr << "Invalid input, overflow, or memory allocation failed" << std::endl;
     return kirillin::ret_data_error;
   }
-
   return kirillin::ret_ok;
 }
