@@ -131,7 +131,7 @@ int main() {
     return ret_data_error;
   } catch (const std::exception &e) {
     std::cerr << "Error: " << e.what() << "\n";
-    return ret_data_erroe;
+    return ret_data_error;
   }
 
   return ret_ok;
