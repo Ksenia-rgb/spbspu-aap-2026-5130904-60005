@@ -11,7 +11,7 @@
 using namespace kirillin;
 
 const int ret_ok = 0;
-const int ret_bad = 1;
+const int ret_data_error = 1;
 const double CENTER_DIVISOR = 2.0;
 
 void print_stats(const char *title, Shape **shapes, size_t count) {
@@ -99,12 +99,12 @@ int main() {
     std::cout << "Enter anchor point (x y) and scale factor: ";
     if (!(std::cin >> px >> py >> k)) {
       std::cerr << "Error: Invalid input\n";
-      return ret_bad;
+      return ret_data_error;
     }
 
     if (k <= 0) {
       std::cerr << "Error: Scale factor must be positive\n";
-      return ret_bad;
+      return ret_data_error;
     }
 
     point_t anchor = {px, py};
@@ -128,10 +128,10 @@ int main() {
 
   } catch (const std::invalid_argument &e) {
     std::cerr << "Invalid argument error: " << e.what() << "\n";
-    return ret_bad;
+    return ret_data_error;
   } catch (const std::exception &e) {
     std::cerr << "Error: " << e.what() << "\n";
-    return ret_bad;
+    return ret_data_erroe;
   }
 
   return ret_ok;
