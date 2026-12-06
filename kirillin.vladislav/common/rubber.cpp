@@ -53,4 +53,4 @@ void Rubber::scale(double k) {
   large_center_.x = small_center_.x + (large_center_.x - small_center_.x) * k;
   large_center_.y = small_center_.y + (large_center_.y - small_center_.y) * k;
 }
-} // namespace kirillin
+}

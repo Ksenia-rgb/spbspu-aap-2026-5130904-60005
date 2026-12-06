@@ -26,4 +26,4 @@ void Rectangle::scale(double k) {
   width_ *= k;
   height_ *= k;
 }
-} // namespace kirillin
+}

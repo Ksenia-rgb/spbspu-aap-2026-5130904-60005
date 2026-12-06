@@ -35,4 +35,4 @@ void Ring::scale(double k) {
   inner_radius_ *= k;
   outer_radius_ *= k;
 }
-} // namespace kirillin
+}

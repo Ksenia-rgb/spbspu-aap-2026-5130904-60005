@@ -13,6 +13,6 @@ public:
   virtual void move(point_t pos) = 0;
   virtual void scale(double k) = 0;
 };
-} // namespace kirillin
+}
 
 #endif

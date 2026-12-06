@@ -20,6 +20,6 @@ public:
   void move(point_t pos) override;
   void scale(double k) override;
 };
-} // namespace kirillin
+}
 
 #endif
