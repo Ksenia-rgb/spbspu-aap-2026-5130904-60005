@@ -1,161 +1,308 @@
+#include "shapes/composite-shape.hpp"
+#include "shapes/base-types.hpp"
+
+#include <algorithm>
 #include <cmath>
-#include <cstddef>
-#include <iomanip>
-#include <iostream>
-#include <ostream>
 #include <stdexcept>
-#include <string>
 #include <utility>
 
-#include "../common/shapes/base-types.hpp"
-#include "../common/shapes/shape.hpp"
-#include "../common/shapes/rectangle.hpp"
-#include "../common/shapes/square.hpp"
-#include "../common/shapes/polygon.hpp"
-#include "../common/shapes/composite-shape.hpp"
-
-namespace isaev
+namespace
 {
-  const int bad_ec = 1;
-  const int good_ec = 0;
-
-  const double max_value_v = 1e6;
-  const int precision_v = 3;
-
-  const point_t rect_center_p{0.0, 0.0};
-  const double rect_width_v = 4.0;
-  const double rect_height_v = 2.0;
-  const point_t rect_left_bottom_p{-3.0, -1.0};
-  const point_t rect_right_top_p{1.0, 2.5};
-  const point_t square_center_p{5.0, 5.0};
-  const double square_side_v = 3.0;
-  const point_t polygon_vertices_a[] = {{1.0, 1.0}, {5.0, 1.0}, {6.0, 4.0}, {3.0, 6.0}, {0.0, 4.0}};
-  const std::size_t polygon_vertices_count_v = 5;
-  const std::size_t triangle_vertices_count_v = 3;
-
-  std::ostream& operator<<(std::ostream& out, const rectangle_t& rect);
-
-  double readDouble(std::istream& input);
-  point_t readPoint(std::istream& input);
-  void checkEndOfInput(std::istream& input);
-  void checkScaleParams(const point_t& anchor, double scale_coef);
-  void scaleAbout(Shape& shape, const point_t& anchor, double scale_coef);
-  void displayShapesSpecs(std::ostream& out, const char* title, const CompositeShape& shapes);
-  int process(std::istream& input, std::ostream& out, std::ostream& err_out);
-}
-
-int main()
-{
-  return isaev::process(std::cin, std::cout, std::cerr);
-}
-
-std::ostream& isaev::operator<<(std::ostream& out, const rectangle_t& rect)
-{
-  out << "width = " << rect.width << ", height = " << rect.height;
-  return out << ", center = (" << rect.pos.x << ", " << rect.pos.y << ")";
-}
-
-double isaev::readDouble(std::istream& input)
-{
-  double res = 0.0;
-  input >> res;
-  if (!input)
+  void destroy(isaev::Shape **shapes, std::size_t count)
   {
-    throw std::runtime_error("Invalid input");
+    for (std::size_t i = 0; i < count; ++i)
+    {
+      delete shapes[i];
+    }
+    delete[] shapes;
   }
-  return res;
-}
 
-isaev::point_t isaev::readPoint(std::istream& input)
-{
-  return point_t{readDouble(input), readDouble(input)};
-}
-
-void isaev::checkEndOfInput(std::istream& input)
-{
-  std::string rest;
-  std::getline(input, rest);
-  if (rest.find_first_not_of(" \t\r") != std::string::npos)
+  void scaleShapeAbout(isaev::Shape &shape, const isaev::point_t &center, double k)
   {
-    throw std::invalid_argument("Extra input after scale factor");
+    const isaev::point_t before = shape.getFrameRect().pos;
+    shape.scale(k);
+    const isaev::point_t after = shape.getFrameRect().pos;
+    const double target_x = center.x + (before.x - center.x) * k;
+    const double target_y = center.y + (before.y - center.y) * k;
+    shape.move(target_x - after.x, target_y - after.y);
   }
 }
 
-void isaev::checkScaleParams(const point_t& anchor, double scale_coef)
-{
-  if (!(scale_coef > 0.0))
-  {
-    throw std::invalid_argument("Scale factor must be positive only");
-  }
-  if (std::abs(anchor.x) > max_value_v || std::abs(anchor.y) > max_value_v || scale_coef > max_value_v)
-  {
-    throw std::invalid_argument("Values must satisfy |x|, |y| <= 1e6 and scale factor <= 1e6");
-  }
-}
+isaev::CompositeShape::CompositeShape():
+  shapes_(nullptr),
+  size_(0)
+{}
 
-void isaev::scaleAbout(Shape& shape, const point_t& anchor, double scale_coef)
+isaev::CompositeShape::CompositeShape(const CompositeShape &other):
+  shapes_(nullptr),
+  size_(0)
 {
-  const point_t before = shape.getFrameRect().pos;
-  shape.move(anchor);
-  const point_t after = shape.getFrameRect().pos;
-  shape.scale(scale_coef);
-  shape.move((before.x - after.x) * scale_coef, (before.y - after.y) * scale_coef);
-}
-
-void isaev::displayShapesSpecs(std::ostream& out, const char* title, const CompositeShape& shapes)
-{
-  if (shapes.empty())
+  if (other.size_ == 0)
   {
-    throw std::invalid_argument("Empty composite shape");
+    return;
   }
-  out << "=== " << title << " ===\n";
-  for (std::size_t i = 0; i < shapes.size(); i++)
-  {
-    out << "Shape " << i + 1 << ":\n";
-    out << "  area = " << shapes.at(i).getArea() << "\n";
-    out << "  frame: " << shapes.at(i).getFrameRect() << "\n";
-  }
-  out << "Total area = " << shapes.getArea() << "\n";
-  out << "Total frame: " << shapes.getFrameRect() << "\n";
-}
-
-int isaev::process(std::istream& input, std::ostream& out, std::ostream& err_out)
-{
+  Shape **const copy = new Shape *[other.size_]();
+  std::size_t i = 0;
   try
   {
-    CompositeShape composite;
-    composite.append(Square(square_center_p, square_side_v));
-    composite.preappend(Rectangle(rect_center_p, rect_width_v, rect_height_v));
-    composite.add(1, Rectangle(rect_left_bottom_p, rect_right_top_p));
-    composite.append(Polygon(polygon_vertices_a, polygon_vertices_count_v));
-    composite.append(Polygon(polygon_vertices_a, triangle_vertices_count_v));
-    CompositeShape composite_copy(composite);
-    CompositeShape work(std::move(composite_copy));
-    out << std::fixed << std::setprecision(precision_v);
-    out << "Input anchor point x and y" << std::endl;
-    const point_t anchor_p = readPoint(input);
-    out << "Input scale multiplier" << std::endl;
-    const double scale_coef = readDouble(input);
-    checkEndOfInput(input);
-    checkScaleParams(anchor_p, scale_coef);
-    displayShapesSpecs(out, "Before scaling", work);
-    scaleAbout(work, anchor_p, scale_coef);
-    displayShapesSpecs(out, "After scaling", work);
+    for (; i < other.size_; ++i)
+    {
+      copy[i] = other.shapes_[i]->clone();
+    }
   }
-  catch (const std::invalid_argument& e)
+  catch (...)
   {
-    err_out << "Invalid argument: " << e.what() << std::endl;
-    return bad_ec;
+    destroy(copy, i);
+    throw;
   }
-  catch (const std::runtime_error& e)
+  shapes_ = copy;
+  size_ = other.size_;
+}
+
+isaev::CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
+  shapes_(other.shapes_),
+  size_(other.size_)
+{
+  other.shapes_ = nullptr;
+  other.size_ = 0;
+}
+
+isaev::CompositeShape &isaev::CompositeShape::operator=(const CompositeShape &other)
+{
+  CompositeShape tmp(other);
+  swap(tmp);
+  return *this;
+}
+
+isaev::CompositeShape &isaev::CompositeShape::operator=(CompositeShape &&other) noexcept
+{
+  CompositeShape tmp(std::move(other));
+  swap(tmp);
+  return *this;
+}
+
+isaev::CompositeShape::~CompositeShape()
+{
+  destroy(shapes_, size_);
+}
+
+void isaev::CompositeShape::preappend(const Shape &shape)
+{
+  add(0, shape);
+}
+
+void isaev::CompositeShape::append(const Shape &shape)
+{
+  add(size_, shape);
+}
+
+void isaev::CompositeShape::add(std::size_t index, const Shape &shape)
+{
+  if (index > size_)
   {
-    err_out << "Runtime error: " << e.what() << std::endl;
-    return bad_ec;
+    throw std::out_of_range("CompositeShape: invalid index");
   }
-  catch (const std::exception& e)
+  Shape *const shape_copy = shape.clone();
+  Shape **new_shapes = nullptr;
+  try
   {
-    err_out << "Error: " << e.what() << std::endl;
-    return bad_ec;
+    new_shapes = new Shape *[size_ + 1];
   }
-  return good_ec;
+  catch (...)
+  {
+    delete shape_copy;
+    throw;
+  }
+  std::copy(shapes_, shapes_ + index, new_shapes);
+  new_shapes[index] = shape_copy;
+  std::copy(shapes_ + index, shapes_ + size_, new_shapes + index + 1);
+  delete[] shapes_;
+  shapes_ = new_shapes;
+  ++size_;
+}
+
+isaev::Shape &isaev::CompositeShape::first()
+{
+  if (empty())
+  {
+    throw std::out_of_range("CompositeShape: empty");
+  }
+  return *shapes_[0];
+}
+
+const isaev::Shape &isaev::CompositeShape::first() const
+{
+  if (empty())
+  {
+    throw std::out_of_range("CompositeShape: empty");
+  }
+  return *shapes_[0];
+}
+
+isaev::Shape &isaev::CompositeShape::last()
+{
+  if (empty())
+  {
+    throw std::out_of_range("CompositeShape: empty");
+  }
+  return *shapes_[size_ - 1];
+}
+
+const isaev::Shape &isaev::CompositeShape::last() const
+{
+  if (empty())
+  {
+    throw std::out_of_range("CompositeShape: empty");
+  }
+  return *shapes_[size_ - 1];
+}
+
+isaev::Shape &isaev::CompositeShape::at(std::size_t index)
+{
+  if (index >= size_)
+  {
+    throw std::out_of_range("CompositeShape: invalid index");
+  }
+  return *shapes_[index];
+}
+
+const isaev::Shape &isaev::CompositeShape::at(std::size_t index) const
+{
+  if (index >= size_)
+  {
+    throw std::out_of_range("CompositeShape: invalid index");
+  }
+  return *shapes_[index];
+}
+
+isaev::Shape &isaev::CompositeShape::get(std::size_t index)
+{
+  return *shapes_[index];
+}
+
+const isaev::Shape &isaev::CompositeShape::get(std::size_t index) const
+{
+  return *shapes_[index];
+}
+
+void isaev::CompositeShape::remove(std::size_t index)
+{
+  if (index >= size_)
+  {
+    throw std::out_of_range("CompositeShape: invalid index");
+  }
+  delete shapes_[index];
+  std::copy(shapes_ + index + 1, shapes_ + size_, shapes_ + index);
+  --size_;
+}
+
+void isaev::CompositeShape::dropFirst()
+{
+  remove(0);
+}
+
+void isaev::CompositeShape::dropLast()
+{
+  if (empty())
+  {
+    throw std::out_of_range("CompositeShape: empty");
+  }
+  remove(size_ - 1);
+}
+
+void isaev::CompositeShape::clear()
+{
+  destroy(shapes_, size_);
+  shapes_ = nullptr;
+  size_ = 0;
+}
+
+std::size_t isaev::CompositeShape::size() const
+{
+  return size_;
+}
+
+bool isaev::CompositeShape::empty() const
+{
+  return size_ == 0;
+}
+
+double isaev::CompositeShape::getArea() const
+{
+  double total = 0.0;
+  for (std::size_t i = 0; i < size_; ++i)
+  {
+    total += shapes_[i]->getArea();
+  }
+  if (!std::isfinite(total))
+  {
+    throw std::overflow_error("CompositeShape: area overflow");
+  }
+  return total;
+}
+
+isaev::rectangle_t isaev::CompositeShape::getFrameRect() const
+{
+  if (empty())
+  {
+    return rectangle_t{0.0, 0.0, {0.0, 0.0}};
+  }
+  const rectangle_t first_frame = shapes_[0]->getFrameRect();
+  double min_x = first_frame.pos.x - first_frame.width / 2;
+  double max_x = first_frame.pos.x + first_frame.width / 2;
+  double min_y = first_frame.pos.y - first_frame.height / 2;
+  double max_y = first_frame.pos.y + first_frame.height / 2;
+  for (std::size_t i = 1; i < size_; ++i)
+  {
+    const rectangle_t frame = shapes_[i]->getFrameRect();
+    min_x = std::min(min_x, frame.pos.x - frame.width / 2);
+    max_x = std::max(max_x, frame.pos.x + frame.width / 2);
+    min_y = std::min(min_y, frame.pos.y - frame.height / 2);
+    max_y = std::max(max_y, frame.pos.y + frame.height / 2);
+  }
+  const double width = max_x - min_x;
+  const double height = max_y - min_y;
+  return rectangle_t{width, height, {min_x + width / 2, min_y + height / 2}};
+}
+
+void isaev::CompositeShape::move(const point_t &p)
+{
+  const point_t center = getFrameRect().pos;
+  move(p.x - center.x, p.y - center.y);
+}
+
+void isaev::CompositeShape::move(double dx, double dy)
+{
+  CompositeShape tmp(*this);
+  for (std::size_t i = 0; i < tmp.size_; ++i)
+  {
+    tmp.shapes_[i]->move(dx, dy);
+  }
+  swap(tmp);
+}
+
+void isaev::CompositeShape::scale(double k)
+{
+  if (!(k > 0.0) || !std::isfinite(k))
+  {
+    throw std::invalid_argument("CompositeShape: scale factor must be positive and finite");
+  }
+  CompositeShape tmp(*this);
+  const point_t center = getFrameRect().pos;
+  for (std::size_t i = 0; i < tmp.size_; ++i)
+  {
+    scaleShapeAbout(*tmp.shapes_[i], center, k);
+  }
+  swap(tmp);
+}
+
+isaev::Shape *isaev::CompositeShape::clone() const
+{
+  return new CompositeShape(*this);
+}
+
+void isaev::CompositeShape::swap(CompositeShape &other) noexcept
+{
+  std::swap(shapes_, other.shapes_);
+  std::swap(size_, other.size_);
 }
