@@ -5,6 +5,7 @@
 #include <iostream>
 #include <ostream>
 #include <stdexcept>
+#include <string>
 
 #include "../common/shapes/base-types.hpp"
 #include "../common/shapes/shape.hpp"
@@ -36,6 +37,7 @@ namespace isaev
 
   double readDouble(std::istream& input);
   point_t readPoint(std::istream& input);
+  void checkEndOfInput(std::istream& input);
   void checkScaleParams(const point_t& anchor, double scale_coef);
   void scaleAbout(Shape& s, const point_t& anchor, double scale_coef);
   void scaleShapes(Shape* const* shapes, std::size_t k, const point_t& anchor, double scale_coef);
@@ -70,6 +72,16 @@ double isaev::readDouble(std::istream& input)
 isaev::point_t isaev::readPoint(std::istream& input)
 {
   return point_t{readDouble(input), readDouble(input)};
+}
+
+void isaev::checkEndOfInput(std::istream& input)
+{
+  std::string rest;
+  std::getline(input, rest);
+  if (rest.find_first_not_of(" \t\r") != std::string::npos)
+  {
+    throw std::invalid_argument("Extra input after scale factor");
+  }
 }
 
 void isaev::checkScaleParams(const point_t& anchor, double scale_coef)
@@ -170,6 +182,7 @@ int isaev::process(std::istream& input, std::ostream& out, std::ostream& err_out
     const point_t anchor_p = readPoint(input);
     out << "Input scale multiplier" << std::endl;
     const double scale_coef = readDouble(input);
+    checkEndOfInput(input);
     checkScaleParams(anchor_p, scale_coef);
     displayShapesSpecs(out, "Before scaling", shapes_arr, shapes_count_v);
     scaleShapes(shapes_arr, shapes_count_v, anchor_p, scale_coef);
