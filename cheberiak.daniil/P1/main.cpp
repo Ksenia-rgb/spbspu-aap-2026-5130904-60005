@@ -1,50 +1,93 @@
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
+#include <limits>
 
-namespace cheberiak {
-  class MonInc {
+namespace cheberiak
+{
+  class MonInc
+  {
     const std::size_t first_element_ = 1;
+    std::size_t count_ = 0, ans_for_6_ = 0, current_length_6_ = 1;
+    int previous_ = 0;
   public:
-    std::size_t count = 0, ans_for_6 = 0, current_length_6 = 1;
-    int previous = 0;
-    std::size_t longestNonDecreasing(int n)
+    std::size_t operator()(int n)
     {
-      if (count == 0) {
-        ans_for_6 = 1;
+      if (count_ == 0)
+      {
+        ans_for_6_ = 1;
       }
-      if (count >= first_element_) {
-        if (n < previous) {
-          current_length_6 = 1;
-        } else {
-          current_length_6 += 1;
+      if (count_ >= first_element_)
+      {
+        if (n < previous_)
+        {
+          current_length_6_ = 1;
         }
-        if (current_length_6 > ans_for_6) {
-          ans_for_6 = current_length_6;
+        else
+        {
+          if (current_length_6_ > std::numeric_limits< std::size_t >::max() - 1)
+          {
+            throw std::overflow_error("");
+          }
+          current_length_6_ += 1;
+        }
+        if (current_length_6_ > ans_for_6_)
+        {
+          ans_for_6_ = current_length_6_;
         }
       }
-      count++;
-      previous = n;
-      return ans_for_6;
+      if (count_ > std::numeric_limits< std::size_t >::max() - 1)
+      {
+        throw std::overflow_error("");
+      }
+      count_++;
+      previous_ = n;
+      return ans_for_6_;
+    }
+
+    std::size_t getResult() const
+    {
+      return ans_for_6_;
     }
   };
 
-  class SumDup {
+  class SumDup
+  {
     const std::size_t second_element_ = 2;
+    std::size_t count_ = 0, ans_for_15_ = 0;
+    int previous_ = 0, before_previous_ = 0;
   public:
-    std::size_t count = 0, ans_for_15 = 0;
-    int previous = 0, before_previous = 0;
-    std::size_t countPreviousSum(int n)
+    std::size_t operator()(int n)
     {
-      if (count >= second_element_) {
-        if (static_cast< long long >(n) == static_cast< long long >(previous) + before_previous) {
-          ans_for_15 += 1;
+      if (count_ >= second_element_)
+      {
+        if (static_cast< long long >(n) == static_cast< long long >(previous_) + before_previous_)
+        {
+          if (ans_for_15_ > std::numeric_limits< std::size_t >::max() - 1)
+          {
+            throw std::overflow_error("");
+          }
+          ans_for_15_ += 1;
         }
       }
-      count++;
-      before_previous = previous;
-      previous = n;
-      return ans_for_15;
+      if (count_ > std::numeric_limits< std::size_t >::max() - 1)
+      {
+        throw std::overflow_error("");
+      }
+      count_++;
+      before_previous_ = previous_;
+      previous_ = n;
+      return ans_for_15_;
+    }
+
+    std::size_t getResult() const
+    {
+      return ans_for_15_;
+    }
+
+    std::size_t getCount() const
+    {
+      return count_;
     }
   };
 }
@@ -55,25 +98,76 @@ int main()
   const int exit_code_good = 0;
   const int exit_code_incorrect_input = 1;
   const int exit_code_short_seq = 2;
-  const std::size_t min_sequence_length = 3;
-  cheberiak::SumDup sum_dup;
-  cheberiak::MonInc mon_inc;
-  while (std::cin >> n) {
-    if (n == 0) {
+  const std::size_t min_sequence_length_ = 3;
+
+  cheberiak::SumDup SumDup;
+  cheberiak::MonInc MonInc;
+
+  bool mon_ok = true;
+  bool sum_ok = true;
+
+  while (std::cin >> n)
+  {
+    if (n == 0)
+    {
       break;
     }
-    mon_inc.longestNonDecreasing(n);
-    sum_dup.countPreviousSum(n);
+
+    if (mon_ok)
+    {
+      try
+      {
+        MonInc(n);
+      }
+      catch (const std::overflow_error&)
+      {
+        mon_ok = false;
+        std::cerr << "MonInc: counter overflow\n";
+      }
+    }
+
+    if (sum_ok)
+    {
+      try
+      {
+        SumDup(n);
+      }
+      catch (const std::overflow_error&)
+      {
+        sum_ok = false;
+        std::cerr << "SumDup: counter overflow\n";
+      }
+    }
   }
-  if (std::cin.fail()) {
+
+  if (std::cin.fail())
+  {
     std::cerr << "Error: invalid input\n";
     return exit_code_incorrect_input;
   }
-  std::cout << mon_inc.ans_for_6 << std::endl;
-  if (sum_dup.count < min_sequence_length) {
-    std::cerr << "Sequence is too short";
+
+  if (mon_ok)
+  {
+    std::cout << MonInc.getResult() << std::endl;
+  }
+
+  if (sum_ok)
+  {
+    if (SumDup.getCount() < min_sequence_length_)
+    {
+      std::cerr << "Sequence is too short";
+      sum_ok = false;
+    }
+    else
+    {
+      std::cout << SumDup.getResult() << std::endl;
+    }
+  }
+
+  if (!mon_ok || !sum_ok)
+  {
     return exit_code_short_seq;
   }
-  std::cout << sum_dup.ans_for_15 << std::endl;
+
   return exit_code_good;
 }
