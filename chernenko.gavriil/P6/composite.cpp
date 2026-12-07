@@ -323,7 +323,7 @@ void chernenko::Composite::reserve(std::size_t cap)
 
 void chernenko::Composite::shrink()
 {
-  Shape** tmp_data = moveData(size_);
+  Shape** const tmp_data = moveData(size_);
   delete[] data_;
   capacity_ = size_;
   data_ = tmp_data;
