@@ -8,7 +8,7 @@
 
 namespace
 {
-  void destroy(isaev::Shape ** shapes, std::size_t count)
+  void destroy(isaev::Shape **shapes, std::size_t count)
   {
     for (std::size_t i = 0; i < count; ++i)
     {
@@ -17,7 +17,7 @@ namespace
     delete[] shapes;
   }
 
-  void scaleShapeAbout(isaev::Shape & shape, const isaev::point_t & center, double k)
+  void scaleShapeAbout(isaev::Shape &shape, const isaev::point_t &center, double k)
   {
     const isaev::point_t before = shape.getFrameRect().pos;
     shape.scale(k);
@@ -31,10 +31,9 @@ namespace
 isaev::CompositeShape::CompositeShape():
   shapes_(nullptr),
   size_(0)
-{
-}
+{}
 
-isaev::CompositeShape::CompositeShape(const CompositeShape & other):
+isaev::CompositeShape::CompositeShape(const CompositeShape &other):
   shapes_(nullptr),
   size_(0)
 {
@@ -42,7 +41,7 @@ isaev::CompositeShape::CompositeShape(const CompositeShape & other):
   {
     return;
   }
-  Shape ** copy = new Shape *[other.size_]();
+  Shape **copy = new Shape *[other.size_]();
   std::size_t i = 0;
   try
   {
@@ -60,7 +59,7 @@ isaev::CompositeShape::CompositeShape(const CompositeShape & other):
   size_ = other.size_;
 }
 
-isaev::CompositeShape::CompositeShape(CompositeShape && other) noexcept:
+isaev::CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
   shapes_(other.shapes_),
   size_(other.size_)
 {
@@ -68,14 +67,14 @@ isaev::CompositeShape::CompositeShape(CompositeShape && other) noexcept:
   other.size_ = 0;
 }
 
-isaev::CompositeShape & isaev::CompositeShape::operator=(const CompositeShape & other)
+isaev::CompositeShape &isaev::CompositeShape::operator=(const CompositeShape &other)
 {
   CompositeShape tmp(other);
   swap(tmp);
   return *this;
 }
 
-isaev::CompositeShape & isaev::CompositeShape::operator=(CompositeShape && other) noexcept
+isaev::CompositeShape &isaev::CompositeShape::operator=(CompositeShape &&other) noexcept
 {
   CompositeShape tmp(std::move(other));
   swap(tmp);
@@ -87,24 +86,24 @@ isaev::CompositeShape::~CompositeShape()
   destroy(shapes_, size_);
 }
 
-void isaev::CompositeShape::preappend(const Shape & shape)
+void isaev::CompositeShape::preappend(const Shape &shape)
 {
   add(0, shape);
 }
 
-void isaev::CompositeShape::append(const Shape & shape)
+void isaev::CompositeShape::append(const Shape &shape)
 {
   add(size_, shape);
 }
 
-void isaev::CompositeShape::add(std::size_t index, const Shape & shape)
+void isaev::CompositeShape::add(std::size_t index, const Shape &shape)
 {
   if (index > size_)
   {
     throw std::out_of_range("CompositeShape: invalid index");
   }
-  Shape * shape_copy = shape.clone();
-  Shape ** new_shapes = nullptr;
+  Shape *shape_copy = shape.clone();
+  Shape **new_shapes = nullptr;
   try
   {
     new_shapes = new Shape *[size_ + 1];
@@ -122,7 +121,7 @@ void isaev::CompositeShape::add(std::size_t index, const Shape & shape)
   ++size_;
 }
 
-isaev::Shape & isaev::CompositeShape::first()
+isaev::Shape &isaev::CompositeShape::first()
 {
   if (empty())
   {
@@ -131,7 +130,7 @@ isaev::Shape & isaev::CompositeShape::first()
   return *shapes_[0];
 }
 
-const isaev::Shape & isaev::CompositeShape::first() const
+const isaev::Shape &isaev::CompositeShape::first() const
 {
   if (empty())
   {
@@ -140,7 +139,7 @@ const isaev::Shape & isaev::CompositeShape::first() const
   return *shapes_[0];
 }
 
-isaev::Shape & isaev::CompositeShape::last()
+isaev::Shape &isaev::CompositeShape::last()
 {
   if (empty())
   {
@@ -149,7 +148,7 @@ isaev::Shape & isaev::CompositeShape::last()
   return *shapes_[size_ - 1];
 }
 
-const isaev::Shape & isaev::CompositeShape::last() const
+const isaev::Shape &isaev::CompositeShape::last() const
 {
   if (empty())
   {
@@ -158,7 +157,7 @@ const isaev::Shape & isaev::CompositeShape::last() const
   return *shapes_[size_ - 1];
 }
 
-isaev::Shape & isaev::CompositeShape::at(std::size_t index)
+isaev::Shape &isaev::CompositeShape::at(std::size_t index)
 {
   if (index >= size_)
   {
@@ -167,7 +166,7 @@ isaev::Shape & isaev::CompositeShape::at(std::size_t index)
   return *shapes_[index];
 }
 
-const isaev::Shape & isaev::CompositeShape::at(std::size_t index) const
+const isaev::Shape &isaev::CompositeShape::at(std::size_t index) const
 {
   if (index >= size_)
   {
@@ -176,12 +175,12 @@ const isaev::Shape & isaev::CompositeShape::at(std::size_t index) const
   return *shapes_[index];
 }
 
-isaev::Shape & isaev::CompositeShape::get(std::size_t index)
+isaev::Shape &isaev::CompositeShape::get(std::size_t index)
 {
   return *shapes_[index];
 }
 
-const isaev::Shape & isaev::CompositeShape::get(std::size_t index) const
+const isaev::Shape &isaev::CompositeShape::get(std::size_t index) const
 {
   return *shapes_[index];
 }
@@ -266,7 +265,7 @@ isaev::rectangle_t isaev::CompositeShape::getFrameRect() const
   return rectangle_t{width, height, {min_x + width / 2, min_y + height / 2}};
 }
 
-void isaev::CompositeShape::move(const point_t & p)
+void isaev::CompositeShape::move(const point_t &p)
 {
   const point_t center = getFrameRect().pos;
   move(p.x - center.x, p.y - center.y);
@@ -297,12 +296,12 @@ void isaev::CompositeShape::scale(double k)
   swap(tmp);
 }
 
-isaev::Shape * isaev::CompositeShape::clone() const
+isaev::Shape *isaev::CompositeShape::clone() const
 {
   return new CompositeShape(*this);
 }
 
-void isaev::CompositeShape::swap(CompositeShape & other) noexcept
+void isaev::CompositeShape::swap(CompositeShape &other) noexcept
 {
   std::swap(shapes_, other.shapes_);
   std::swap(size_, other.size_);
