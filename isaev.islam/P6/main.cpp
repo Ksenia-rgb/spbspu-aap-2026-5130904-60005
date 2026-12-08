@@ -3,9 +3,11 @@
 #include <iomanip>
 #include <iostream>
 #include <ostream>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "../common/shapes/base-types.hpp"
 #include "../common/shapes/shape.hpp"
@@ -19,6 +21,7 @@ namespace isaev
   const int bad_ec = 1;
   const int good_ec = 0;
 
+  const std::size_t params_count_v = 3;
   const double max_value_v = 1e6;
   const int precision_v = 3;
 
@@ -35,9 +38,8 @@ namespace isaev
 
   std::ostream& operator<<(std::ostream& out, const rectangle_t& rect);
 
-  double readDouble(std::istream& input);
-  point_t readPoint(std::istream& input);
-  void checkEndOfInput(std::istream& input);
+  double parseDouble(const std::string& token);
+  std::vector< double > readParams(std::istream& input);
   void checkScaleParams(const point_t& anchor, double scale_coef);
   void scaleAbout(Shape& shape, const point_t& anchor, double scale_coef);
   void displayShapesSpecs(std::ostream& out, const char* title, const CompositeShape& shapes);
@@ -55,30 +57,42 @@ std::ostream& isaev::operator<<(std::ostream& out, const rectangle_t& rect)
   return out << ", center = (" << rect.pos.x << ", " << rect.pos.y << ")";
 }
 
-double isaev::readDouble(std::istream& input)
+double isaev::parseDouble(const std::string& token)
 {
+  std::istringstream stream(token);
   double res = 0.0;
-  input >> res;
-  if (!input)
+  char rest = 0;
+  if (!(stream >> res) || (stream >> rest))
   {
     throw std::runtime_error("Invalid input");
   }
   return res;
 }
 
-isaev::point_t isaev::readPoint(std::istream& input)
+std::vector< double > isaev::readParams(std::istream& input)
 {
-  return point_t{readDouble(input), readDouble(input)};
-}
-
-void isaev::checkEndOfInput(std::istream& input)
-{
-  std::string rest;
-  std::getline(input, rest);
-  if (rest.find_first_not_of(" \t\r") != std::string::npos)
+  std::string line;
+  if (!std::getline(input, line))
   {
-    throw std::invalid_argument("Extra input after scale factor");
+    throw std::runtime_error("Invalid input");
   }
+  std::istringstream line_stream(line);
+  std::vector< std::string > tokens;
+  std::string token;
+  while (line_stream >> token)
+  {
+    tokens.push_back(token);
+  }
+  if (tokens.size() != params_count_v)
+  {
+    throw std::invalid_argument("Exactly 3 parameters required: x, y and multiplier");
+  }
+  std::vector< double > params;
+  for (const std::string& t : tokens)
+  {
+    params.push_back(parseDouble(t));
+  }
+  return params;
 }
 
 void isaev::checkScaleParams(const point_t& anchor, double scale_coef)
@@ -132,11 +146,10 @@ int isaev::process(std::istream& input, std::ostream& out, std::ostream& err_out
     CompositeShape composite_copy(composite);
     CompositeShape work(std::move(composite_copy));
     out << std::fixed << std::setprecision(precision_v);
-    out << "Input anchor point x and y" << std::endl;
-    const point_t anchor_p = readPoint(input);
-    out << "Input scale multiplier" << std::endl;
-    const double scale_coef = readDouble(input);
-    checkEndOfInput(input);
+    out << "Input x, y and scale multiplier (exactly 3 parameters):" << std::endl;
+    const std::vector< double > params = readParams(input);
+    const point_t anchor_p{params[0], params[1]};
+    const double scale_coef = params[2];
     checkScaleParams(anchor_p, scale_coef);
     displayShapesSpecs(out, "Before scaling", work);
     scaleAbout(work, anchor_p, scale_coef);
