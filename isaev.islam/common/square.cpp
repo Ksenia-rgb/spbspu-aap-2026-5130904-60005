@@ -58,8 +58,3 @@ void isaev::Square::scale(double k)
   validate(center_, side);
   side_ = side;
 }
-
-isaev::Shape * isaev::Square::clone() const
-{
-  return new Square(*this);
-}

@@ -14,7 +14,6 @@ namespace isaev
     virtual void move(const point_t & p) = 0;
     virtual void move(double dx, double dy) = 0;
     virtual void scale(double k) = 0;
-    virtual Shape * clone() const = 0;
   };
 }
 
