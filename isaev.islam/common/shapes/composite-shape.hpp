@@ -41,7 +41,7 @@ namespace isaev
     void move(const point_t & p) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
-    const Shape * clone() const override;
+    Shape * clone() const override;
   private:
     Shape ** shapes_;
     std::size_t size_;
