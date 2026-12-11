@@ -107,6 +107,7 @@ namespace novikov
 
 int main()
 {
+  const int error_code = 1;
   const std::size_t terminator_size = 1;
 
   std::size_t length = 0;
@@ -114,32 +115,25 @@ int main()
   if (input == nullptr)
   {
     std::cerr << "Error: not enough memory\n";
-    return 1;
+    return error_code;
   }
   if (std::cin.fail() && (length == 0))
   {
     std::free(input);
     std::cerr << "Error: input is empty\n";
-    return 1;
+    return error_code;
   }
 
   std::cout << novikov::countDifferentLatin(input) << '\n';
-
-  int code = 0;
 
   char* const digitless = static_cast< char* >(std::malloc(length + terminator_size));
   if (digitless == nullptr)
   {
     std::cerr << "Error: not enough memory\n";
-    code = 1;
+    return error_code;
   }
-  else
-  {
-    novikov::removeDigits(input, digitless);
-    std::cout << digitless << '\n';
-    std::free(digitless);
-  }
-
+  novikov::removeDigits(input, digitless);
+  std::cout << digitless << '\n';
+  std::free(digitless);
   std::free(input);
-  return code;
 }
