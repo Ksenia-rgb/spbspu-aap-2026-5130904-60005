@@ -4,12 +4,13 @@
 #include <limits>
 #include <new>
 
-const int all_is_good = 0;
-const int invalid_arguments = 1;
-const int invalid_input_file = 2;
-
 namespace novoydarskiy {
-
+  const int all_is_good = 0;
+  const int invalid_arguments = 1;
+  const int invalid_input_file = 2;
+  const int arg_count = 4;
+  const int first_mode = 1;
+  const int second_mode = 2;
   bool mode(const char* s, int& mode)
   {
     if (s == nullptr) {
@@ -19,22 +20,22 @@ namespace novoydarskiy {
       return false;
     }
     if (s[0] == '1') {
-      mode = 1;
+      mode = first_mode;
       return true;
     }
     if (s[0] == '2') {
-      mode = 2;
+      mode = second_mode;
       return true;
     }
     return false;
   }
 
-  long long longestColsSeries(const long long* data, size_t rows, size_t cols)
+  size_t longestColsSeries(const long long* data, size_t rows, size_t cols)
   {
     if (rows == 0 || cols == 0) {
       return 0;
     }
-    long long best_col = 1;
+    size_t best_col = 1;
     size_t best_len = 0;
     for (size_t c = 0; c < cols; ++c) {
       size_t current_len = 1;
@@ -51,18 +52,18 @@ namespace novoydarskiy {
       }
       if (max_len > best_len) {
         best_len = max_len;
-        best_col = static_cast< long long >(c) + 1;
+        best_col = c + 1;
       }
     }
     return best_col;
   }
 
-  long long longestRowsSeries(const long long* data, size_t rows, size_t cols)
+  size_t longestRowsSeries(const long long* data, size_t rows, size_t cols)
   {
     if (rows == 0 || cols == 0) {
       return 0;
     }
-    long long best_row = 1;
+    size_t best_row = 1;
     size_t best_len = 0;
     for (size_t r = 0; r < rows; ++r) {
       size_t current_len = 1;
@@ -79,7 +80,7 @@ namespace novoydarskiy {
       }
       if (max_len > best_len) {
         best_len = max_len;
-        best_row = static_cast< long long >(r) + 1;
+        best_row = r + 1;
       }
     }
     return best_row;
@@ -96,6 +97,11 @@ namespace novoydarskiy {
     }
     rows = static_cast< size_t >(r);
     cols = static_cast< size_t >(c);
+
+    if (rows != 0 && cols > std::numeric_limits< size_t >::max() / rows) {
+      return false;
+    }
+
     return true;
   }
 
@@ -107,33 +113,42 @@ namespace novoydarskiy {
     return out.good();
   }
 
+  bool readArrayAndCheckEnd(std::istream& in, long long* buffer, std::size_t count)
+  {
+    for (std::size_t i = 0; i < count; ++i) {
+      if (!(in >> buffer[i])) {
+        return false;
+      }
+    }
+    char extra = '\0';
+    if (!(in >> extra).eof()) {
+      return false;
+    }
+    return true;
+  }
+
+  bool processMatrix(std::istream& in, std::ostream& out, long long* buffer, size_t rows, size_t cols)
+  {
+    if (!readArrayAndCheckEnd(in, buffer, rows * cols)) {
+      return false;
+    }
+    return writeResults(out, buffer, rows, cols);
+  }
+
   bool fixedMassiv(std::istream& in, std::ostream& out)
   {
     size_t rows = 0, cols = 0;
     if (!readSizes(in, rows, cols)) {
       return false;
     }
-
     const size_t CAPACITY = 10000;
-    if (rows != 0 && cols > std::numeric_limits< size_t >::max() / rows) {
-      return false;
-    }
+
     if (rows * cols > CAPACITY) {
       return false;
     }
 
     long long buffer[CAPACITY];
-    for (size_t i = 0; i < rows * cols; ++i) {
-      if (!(in >> buffer[i])) {
-        return false;
-      }
-    }
-    long long extra = 0;
-    if (in >> extra) {
-      return false;
-    }
-
-    return writeResults(out, buffer, rows, cols);
+    return processMatrix(in, out, buffer, rows, cols);
   }
 
   bool dynamicMassiv(std::istream& in, std::ostream& out)
@@ -142,47 +157,32 @@ namespace novoydarskiy {
     if (!readSizes(in, rows, cols)) {
       return false;
     }
-    if (rows != 0 && cols > std::numeric_limits< size_t >::max() / rows) {
-      return false;
-    }
-    const size_t total = rows * cols;
     long long* buffer = nullptr;
-    if (total > 0) {
-      buffer = new (std::nothrow) long long[total];
+
+    if (rows * cols > 0) {
+      buffer = new (std::nothrow) long long[rows * cols];
       if (buffer == nullptr) {
         return false;
       }
     }
 
-    for (size_t i = 0; i < total; ++i) {
-      if (!(in >> buffer[i])) {
-        delete[] buffer;
-        return false;
-      }
-    }
-    long long extra = 0;
-    if (in >> extra) {
-      delete[] buffer;
-      return false;
-    }
-
-    const bool res_of_func = writeResults(out, buffer, rows, cols);
+    const bool ok = processMatrix(in, out, buffer, rows, cols);
     delete[] buffer;
-    return res_of_func;
+    return ok;
   }
 }
 
 int main(int argc, char** argv)
 {
-  if (argc != 4) {
+  if (argc != novoydarskiy::arg_count) {
     std::cerr << "Ошибка: требуется 3 аргумента\n";
-    return invalid_arguments;
+    return novoydarskiy::invalid_arguments;
   }
 
   int mode = 0;
   if (!novoydarskiy::mode(argv[1], mode)) {
     std::cerr << "Ошибка: первый аргумент - 1 или 2\n";
-    return invalid_arguments;
+    return novoydarskiy::invalid_arguments;
   }
 
   const char* const input_path = argv[2];
@@ -191,17 +191,17 @@ int main(int argc, char** argv)
   std::ifstream input{input_path};
   if (!input) {
     std::cerr << "Ошибка: не получается открыть входной файл\n";
-    return invalid_input_file;
+    return novoydarskiy::invalid_input_file;
   }
 
   std::ofstream output{output_path};
   if (!output) {
     std::cerr << "Ошибка: не получается открыть выходной файл\n";
-    return invalid_input_file;
+    return novoydarskiy::invalid_input_file;
   }
 
   bool completed = false;
-  if (mode == 1) {
+  if (mode == novoydarskiy::first_mode) {
     completed = novoydarskiy::fixedMassiv(input, output);
   } else {
     completed = novoydarskiy::dynamicMassiv(input, output);
@@ -209,8 +209,8 @@ int main(int argc, char** argv)
 
   if (!completed) {
     std::cerr << "Ошибка чтения входного файла\n";
-    return invalid_input_file;
+    return novoydarskiy::invalid_input_file;
   }
 
-  return all_is_good;
+  return novoydarskiy::all_is_good;
 }
