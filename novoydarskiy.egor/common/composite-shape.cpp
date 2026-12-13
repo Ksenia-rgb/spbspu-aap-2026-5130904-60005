@@ -3,10 +3,7 @@
 
 namespace novoydarskiy
 {
-  namespace
-  {
-    constexpr std::size_t INITIAL_CAPACITY = 4;
-  }
+  constexpr std::size_t INITIAL_CAPACITY = 4;
 
   CompositeShape::CompositeShape():
     items_(nullptr),
@@ -61,11 +58,11 @@ namespace novoydarskiy
     {
       clear();
       delete[] items_;
-      items_    = other.items_;
-      size_     = other.size_;
+      items_ = other.items_;
+      size_ = other.size_;
       capacity_ = other.capacity_;
-      other.items_    = nullptr;
-      other.size_     = 0;
+      other.items_ = nullptr;
+      other.size_ = 0;
       other.capacity_ = 0;
     }
     return *this;
@@ -79,17 +76,17 @@ namespace novoydarskiy
 
   void CompositeShape::swap(CompositeShape& other) noexcept
   {
-    Shape** tmpItems = items_;
+    Shape** const tmp_items = items_;
     items_ = other.items_;
-    other.items_ = tmpItems;
+    other.items_ = tmp_items;
 
-    std::size_t tmpSize = size_;
+    const std::size_t tmp_size = size_;
     size_ = other.size_;
-    other.size_ = tmpSize;
+    other.size_ = tmp_size;
 
-    std::size_t tmpCap = capacity_;
+    const std::size_t tmp_cap = capacity_;
     capacity_ = other.capacity_;
-    other.capacity_ = tmpCap;
+    other.capacity_ = tmp_cap;
   }
 
   void CompositeShape::ensureCapacity(std::size_t needed)
@@ -98,28 +95,28 @@ namespace novoydarskiy
     {
       return;
     }
-    std::size_t newCap = capacity_ == 0 ? INITIAL_CAPACITY : capacity_ * 2;
-    while (newCap < needed)
+    std::size_t new_cap = capacity_ == 0 ? INITIAL_CAPACITY : capacity_ * 2;
+    while (new_cap < needed)
     {
-      newCap *= 2;
+      new_cap *= 2;
     }
-    reserve(newCap);
+    reserve(new_cap);
   }
 
-  void CompositeShape::reserve(std::size_t newCapacity)
+  void CompositeShape::reserve(std::size_t new_capacity)
   {
-    if (newCapacity <= capacity_)
+    if (new_capacity <= capacity_)
     {
       return;
     }
-    Shape** fresh = new Shape*[newCapacity];
+    Shape** const fresh = new Shape*[new_capacity];
     for (std::size_t i = 0; i < size_; ++i)
     {
       fresh[i] = items_[i];
     }
     delete[] items_;
     items_ = fresh;
-    capacity_ = newCapacity;
+    capacity_ = new_capacity;
   }
 
   void CompositeShape::shrink()
@@ -135,7 +132,7 @@ namespace novoydarskiy
       capacity_ = 0;
       return;
     }
-    Shape** fresh = new Shape*[size_];
+    Shape** const fresh = new Shape*[size_];
     for (std::size_t i = 0; i < size_; ++i)
     {
       fresh[i] = items_[i];
@@ -187,7 +184,7 @@ namespace novoydarskiy
 
   void CompositeShape::add(Shape&& shape, std::size_t index)
   {
-    add(static_cast<const Shape&>(shape), index);
+    add(static_cast< const Shape& >(shape), index);
   }
 
   Shape& CompositeShape::first()
@@ -320,10 +317,10 @@ namespace novoydarskiy
       return {0.0, 0.0, {0.0, 0.0}};
     }
     rectangle_t fr = items_[0]->getFrameRect();
-    double minX = fr.pos.x - fr.width / DIVISOR_TWO;
-    double maxX = fr.pos.x + fr.width / DIVISOR_TWO;
-    double minY = fr.pos.y - fr.height / DIVISOR_TWO;
-    double maxY = fr.pos.y + fr.height / DIVISOR_TWO;
+    double min_x = fr.pos.x - fr.width / DIVISOR_TWO;
+    double max_x = fr.pos.x + fr.width / DIVISOR_TWO;
+    double min_y = fr.pos.y - fr.height / DIVISOR_TWO;
+    double max_y = fr.pos.y + fr.height / DIVISOR_TWO;
     for (std::size_t i = 1; i < size_; ++i)
     {
       fr = items_[i]->getFrameRect();
@@ -331,12 +328,24 @@ namespace novoydarskiy
       const double rx = fr.pos.x + fr.width / DIVISOR_TWO;
       const double ly = fr.pos.y - fr.height / DIVISOR_TWO;
       const double ry = fr.pos.y + fr.height / DIVISOR_TWO;
-      if (lx < minX) { minX = lx; }
-      if (rx > maxX) { maxX = rx; }
-      if (ly < minY) { minY = ly; }
-      if (ry > maxY) { maxY = ry; }
+      if (lx < min_x)
+      {
+        min_x = lx;
+      }
+      if (rx > max_x)
+      {
+        max_x = rx;
+      }
+      if (ly < min_y)
+      {
+        min_y = ly;
+      }
+      if (ry > max_y)
+      {
+        max_y = ry;
+      }
     }
-    return {maxX - minX, maxY - minY, {(minX + maxX) / DIVISOR_TWO, (minY + maxY) / DIVISOR_TWO}};
+    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / DIVISOR_TWO, (min_y + max_y) / DIVISOR_TWO}};
   }
 
   void CompositeShape::move(const point_t& pos)
@@ -368,10 +377,7 @@ namespace novoydarskiy
     {
       const point_t c = items_[i]->getFrameRect().pos;
       items_[i]->scale(factor);
-      const point_t newC{
-        center.x + (c.x - center.x) * factor,
-        center.y + (c.y - center.y) * factor
-      };
+      const point_t newC{center.x + (c.x - center.x) * factor, center.y + (c.y - center.y) * factor};
       items_[i]->move(newC);
     }
   }
