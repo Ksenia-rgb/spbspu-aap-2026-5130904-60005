@@ -46,3 +46,4 @@ namespace evsyukov {
   {
     return new Rectangle(*this);
   }
+}
