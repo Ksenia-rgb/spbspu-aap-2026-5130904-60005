@@ -43,7 +43,7 @@ namespace demyanov
     other.size_ = 0;
   }
 
-  Composite & Composite::operator=(const Composite &other)
+  Composite &Composite::operator=(const Composite &other)
   {
     if (this != &other)
     {
@@ -53,7 +53,7 @@ namespace demyanov
     return *this;
   }
 
-  Composite & Composite::operator=(Composite &&other) noexcept
+  Composite &Composite::operator=(Composite &&other) noexcept
   {
     if (this != &other)
     {
@@ -117,17 +117,17 @@ namespace demyanov
     ++size_;
   }
 
-  Shape & Composite::first()
+  Shape &Composite::first()
   {
     return at(0);
   }
 
-  const Shape & Composite::first() const
+  const Shape &Composite::first() const
   {
     return at(0);
   }
 
-  Shape & Composite::last()
+  Shape &Composite::last()
   {
     if (empty())
     {
@@ -136,7 +136,7 @@ namespace demyanov
     return *shapes_[size_ - 1];
   }
 
-  const Shape & Composite::last() const
+  const Shape &Composite::last() const
   {
     if (empty())
     {
@@ -145,7 +145,7 @@ namespace demyanov
     return *shapes_[size_ - 1];
   }
 
-  Shape & Composite::at(std::size_t index)
+  Shape &Composite::at(std::size_t index)
   {
     if (index >= size_)
     {
@@ -154,7 +154,7 @@ namespace demyanov
     return *shapes_[index];
   }
 
-  const Shape & Composite::at(std::size_t index) const
+  const Shape &Composite::at(std::size_t index) const
   {
     if (index >= size_)
     {
@@ -163,12 +163,12 @@ namespace demyanov
     return *shapes_[index];
   }
 
-  Shape & Composite::get(std::size_t index)
+  Shape &Composite::get(std::size_t index)
   {
     return at(index);
   }
 
-  const Shape & Composite::get(std::size_t index) const
+  const Shape &Composite::get(std::size_t index) const
   {
     return at(index);
   }

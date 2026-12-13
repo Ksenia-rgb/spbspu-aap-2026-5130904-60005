@@ -43,10 +43,22 @@ rectangle_t getTotalFrame(const Composite &shapes)
     const double bottom_y = frame.pos.y - frame.height / 2;
     const double top_y = frame.pos.y + frame.height / 2;
 
-    if (left_x < min_x) min_x = left_x;
-    if (right_x > max_x) max_x = right_x;
-    if (bottom_y < min_y) min_y = bottom_y;
-    if (top_y > max_y) max_y = top_y;
+    if (left_x < min_x)
+    {
+      min_x = left_x;
+    }
+    if (right_x > max_x)
+    {
+      max_x = right_x;
+    }
+    if (bottom_y < min_y)
+    {
+      min_y = bottom_y;
+    }
+    if (top_y > max_y)
+    {
+      max_y = top_y;
+    }
   }
 
   const double width = max_x - min_x;
@@ -71,13 +83,13 @@ void printShapes(const Composite &shapes)
   {
     const Shape &shape = shapes.at(i);
     const rectangle_t frame = shape.getFrameRect();
-    std::cout << frame.width << " " << frame.height << " " << frame.pos.x << " "
-              << frame.pos.y << " " << shape.getArea() << "\n";
+    std::cout << frame.width << " " << frame.height << " " << frame.pos.x << " " << frame.pos.y << " "
+              << shape.getArea() << "\n";
   }
 
   const rectangle_t total_frame = getTotalFrame(shapes);
-  std::cout << total_frame.width << " " << total_frame.height << " "
-            << total_frame.pos.x << " " << total_frame.pos.y << "\n";
+  std::cout << total_frame.width << " " << total_frame.height << " " << total_frame.pos.x << " " << total_frame.pos.y
+            << "\n";
 }
 
 int main()

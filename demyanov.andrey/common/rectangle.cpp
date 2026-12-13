@@ -48,4 +48,8 @@ namespace demyanov
     rect_.width *= k;
     rect_.height *= k;
   }
+  Shape *Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
 }
