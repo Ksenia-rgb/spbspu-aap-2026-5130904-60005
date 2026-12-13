@@ -3,24 +3,23 @@
 
 #include "shape.hpp"
 
-namespace evsyukov
-{
+namespace evsyukov {
 
-  class Circle: public Shape
-  {
-  public:
-    Circle(const point_t &center, double radius);
-    double getArea() const noexcept override;
-    rectangle_t getFrameRect() const noexcept override;
-    void move(const point_t &p) noexcept override;
-    void move(double dx, double dy) noexcept override;
-    void scale(double k) override;
+class Circle : public Shape {
+public:
+  Shape *clone() const override;
+  Circle(const point_t &center, double radius);
+  double getArea() const noexcept override;
+  rectangle_t getFrameRect() const noexcept override;
+  void move(const point_t &p) noexcept override;
+  void move(double dx, double dy) noexcept override;
+  void scale(double k) override;
 
-  private:
-    point_t pos_;
-    double radius_;
-  };
+private:
+  point_t pos_;
+  double radius_;
+};
 
-}
+} // namespace evsyukov
 
 #endif

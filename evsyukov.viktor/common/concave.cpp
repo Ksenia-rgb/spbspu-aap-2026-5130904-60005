@@ -104,5 +104,9 @@ namespace evsyukov
       v_[i].y = c.y + k * (v_[i].y - c.y);
     }
   }
+  Shape *Concave::clone() const
+  {
+    return new Concave(*this);
+  }
 }
 
