@@ -1,9 +1,9 @@
 #include <iostream>
 #include <stdexcept>
-#include "composite.hpp"
-#include "../../common/shapes/rectangle.hpp"
-#include "../../common/shapes/circle.hpp"
-#include "../../common/shapes/concave.hpp"
+#include "include/composite.hpp"
+#include "../common/shapes/rectangle.hpp"
+#include "../common/shapes/circle.hpp"
+#include "../common/shapes/concave.hpp"
 
 namespace evsyukov
 {
