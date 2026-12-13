@@ -127,7 +127,7 @@ namespace novoydarskiy
       p_[i].y = center_.y + (p_[i].y - center_.y) * factor;
     }
   }
-  
+
   Shape* Concave::clone() const
   {
     return new Concave(*this);
