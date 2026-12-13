@@ -6,7 +6,7 @@
 
 namespace novoydarskiy
 {
-  class CompositeShape : public Shape
+  class CompositeShape: public Shape
   {
   public:
     CompositeShape();
@@ -48,7 +48,7 @@ namespace novoydarskiy
     std::size_t size() const noexcept;
     bool empty() const noexcept;
 
-    void reserve(std::size_t newCapacity);
+    void reserve(std::size_t new_capacity);
     void shrink();
     std::size_t capacity() const noexcept;
 
