@@ -28,6 +28,9 @@ namespace novoydarskiy
   constexpr double CONCAVE_Y3 = 6.0;
   constexpr double CONCAVE_X4 = 7.0;
   constexpr double CONCAVE_Y4 = 3.0;
+
+  constexpr double SCALING_FACTOR = 2.0;
+  constexpr double ORIGIN = 0.0;
 }
 
 using namespace novoydarskiy;
@@ -78,7 +81,7 @@ int main()
 
     std::cout << "\n=== Копирование (копия через clone) ===\n";
     CompositeShape copy = composite;
-    copy.scale(2.0);
+    copy.scale(SCALING_FACTOR);
     printInfo("копия после скалирования(2)", copy);
     printInfo("оригинал", composite);
 
@@ -88,7 +91,7 @@ int main()
     printInfo("new first", composite.first());
 
     std::cout << "\n=== Перемещение всей фигуры в начало координат ===\n";
-    composite.move({0.0, 0.0});
+    composite.move({ORIGIN, ORIGIN});
     printInfo("CompositeShape", composite);
 
     std::cout << "\n=== Масштабирование относительно точки (как в P5) ===\n";
