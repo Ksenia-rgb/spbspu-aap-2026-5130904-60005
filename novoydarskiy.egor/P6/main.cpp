@@ -56,7 +56,7 @@ int main()
 
     std::cout << "\n=== Очистка ===\n";
     composite.clear();
-    std::cout << "  empty = " << (composite.empty() ? "true" : "false") << "\n";
+    std::cout << " empty = " << (composite.empty() ? "true" : "false") << "\n";
   }
   catch (const std::exception& e)
   {
