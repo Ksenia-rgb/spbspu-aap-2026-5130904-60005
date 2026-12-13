@@ -32,7 +32,7 @@ namespace demyanov
     rect_.pos.y += dy;
   }
 
-  void Rectangle::move(const point_t &point)
+  void Rectangle::move(const point_t & point)
   {
     rect_.pos.x = point.x;
     rect_.pos.y = point.y;

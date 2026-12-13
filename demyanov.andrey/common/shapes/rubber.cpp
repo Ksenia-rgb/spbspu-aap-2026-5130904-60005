@@ -42,7 +42,7 @@ namespace demyanov
     small_center_.y += dy;
   }
 
-  void Rubber::move(const point_t &point)
+  void Rubber::move(const point_t & point)
   {
     const double dx = point.x - small_center_.x;
     const double dy = point.y - small_center_.y;

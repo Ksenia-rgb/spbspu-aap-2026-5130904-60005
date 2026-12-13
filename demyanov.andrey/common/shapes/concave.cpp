@@ -13,32 +13,69 @@ namespace demyanov
 
   double Concave::getArea() const
   {
-    const double area = std::abs(p1_.x * p2_.y + p2_.x * p3_.y + p3_.x * p4_.y + p4_.x * p1_.y
-                               - p1_.y * p2_.x - p2_.y * p3_.x - p3_.y * p4_.x - p4_.y * p1_.x) / 2;
+    const double area = std::abs(p1_.x * p2_.y + p2_.x * p3_.y + p3_.x * p4_.y + p4_.x * p1_.y - p1_.y * p2_.x
+                            - p2_.y * p3_.x - p3_.y * p4_.x - p4_.y * p1_.x)
+        / 2;
     return area;
   }
 
   rectangle_t Concave::getFrameRect() const
   {
     double min_x = p1_.x;
-    if (min_x > p2_.x) min_x = p2_.x;
-    if (min_x > p3_.x) min_x = p3_.x;
-    if (min_x > p4_.x) min_x = p4_.x;
+    if (min_x > p2_.x)
+    {
+      min_x = p2_.x;
+    }
+    if (min_x > p3_.x)
+    {
+      min_x = p3_.x;
+    }
+    if (min_x > p4_.x)
+    {
+      min_x = p4_.x;
+    }
 
     double min_y = p1_.y;
-    if (min_y > p2_.y) min_y = p2_.y;
-    if (min_y > p3_.y) min_y = p3_.y;
-    if (min_y > p4_.y) min_y = p4_.y;
+    if (min_y > p2_.y)
+    {
+      min_y = p2_.y;
+    }
+    if (min_y > p3_.y)
+    {
+      min_y = p3_.y;
+    }
+    if (min_y > p4_.y)
+    {
+      min_y = p4_.y;
+    }
 
     double max_x = p1_.x;
-    if (max_x < p2_.x) max_x = p2_.x;
-    if (max_x < p3_.x) max_x = p3_.x;
-    if (max_x < p4_.x) max_x = p4_.x;
+    if (max_x < p2_.x)
+    {
+      max_x = p2_.x;
+    }
+    if (max_x < p3_.x)
+    {
+      max_x = p3_.x;
+    }
+    if (max_x < p4_.x)
+    {
+      max_x = p4_.x;
+    }
 
     double max_y = p1_.y;
-    if (max_y < p2_.y) max_y = p2_.y;
-    if (max_y < p3_.y) max_y = p3_.y;
-    if (max_y < p4_.y) max_y = p4_.y;
+    if (max_y < p2_.y)
+    {
+      max_y = p2_.y;
+    }
+    if (max_y < p3_.y)
+    {
+      max_y = p3_.y;
+    }
+    if (max_y < p4_.y)
+    {
+      max_y = p4_.y;
+    }
 
     const double width = max_x - min_x;
     const double height = max_y - min_y;
@@ -58,7 +95,7 @@ namespace demyanov
     p4_.y += dy;
   }
 
-  void Concave::move(const point_t &point)
+  void Concave::move(const point_t & point)
   {
     const double dx = point.x - p1_.x;
     const double dy = point.y - p1_.y;
