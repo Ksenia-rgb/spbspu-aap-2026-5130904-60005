@@ -100,17 +100,17 @@ int main()
   constexpr double small_radius = 2.0;
 
   const point_t pos = {0.0, 0.0};
-  Rectangle rectangle(rectangle_width, rectangle_height, pos);
+  const Rectangle rectangle(rectangle_width, rectangle_height, pos);
 
   const point_t big_center = {0.0, 0.0};
   const point_t small_center = {1.0, 0.0};
-  Rubber rubber{big_radius, small_radius, big_center, small_center};
+  const Rubber rubber{big_radius, small_radius, big_center, small_center};
 
   const point_t p1 = {1.0, 1.0};
   const point_t p2 = {0.0, 0.0};
   const point_t p3 = {4.0, 0.0};
   const point_t p4 = {0.0, 4.0};
-  Concave concave{p1, p2, p3, p4};
+  const Concave concave{p1, p2, p3, p4};
 
   Composite shapes;
   shapes.append(rectangle);

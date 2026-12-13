@@ -90,7 +90,7 @@ namespace demyanov
       throw std::out_of_range("Composite index is out of range");
     }
 
-    Shape *new_shape = shape.clone();
+    Shape *const new_shape = shape.clone();
     Shape **new_shapes = nullptr;
     try
     {

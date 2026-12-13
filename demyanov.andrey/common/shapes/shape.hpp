@@ -13,7 +13,7 @@ namespace demyanov
     virtual void move(double dx, double dy) = 0;
     virtual void move(const point_t &) = 0;
     virtual void scale(double) = 0;
-    virtual Shape * clone() const = 0;
+    virtual Shape* clone() const = 0;
     virtual ~Shape() = default;
   };
 
@@ -26,7 +26,7 @@ namespace demyanov
     void move(double dx, double dy) override;
     void move(const point_t &) override;
     void scale(double) override;
-    Shape * clone() const override;
+    Shape* clone() const override;
 
   private:
     rectangle_t rect_;
@@ -41,7 +41,7 @@ namespace demyanov
     void move(double dx, double dy) override;
     void move(const point_t &) override;
     void scale(double) override;
-    Shape * clone() const override;
+    Shape* clone() const override;
 
   private:
     double big_radius_;
@@ -59,7 +59,7 @@ namespace demyanov
     void move(double dx, double dy) override;
     void move(const point_t &) override;
     void scale(double) override;
-    Shape * clone() const override;
+    Shape* clone() const override;
 
   private:
     point_t p1_;
