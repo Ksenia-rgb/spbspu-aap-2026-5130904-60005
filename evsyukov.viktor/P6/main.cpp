@@ -24,94 +24,95 @@ namespace evsyukov {
     constexpr point_t k_concave_b = {6.0, 0.0};
     constexpr point_t k_concave_c = {3.0, 6.0};
     constexpr point_t k_concave_d = {3.0, 2.0};
+  }
+  void isoScale(Shape &shape, const point_t &center, const double k)
+  {
+    const point_t before = shape.getFrameRect().pos;
+    shape.move(center);
+    const point_t after = shape.getFrameRect().pos;
+    shape.scale(k);
+    shape.move(k * (before.x - after.x), k * (before.y - after.y));
+  }
 
-    void isoScale(Shape &shape, const point_t &center, const double k)
-    {
-      const point_t before = shape.getFrameRect().pos;
-      shape.move(center);
-      const point_t after = shape.getFrameRect().pos;
-      shape.scale(k);
-      shape.move(k * (before.x - after.x), k * (before.y - after.y));
+  void printFrame(const rectangle_t &frame)
+  {
+    std::cout << "frame: width=" << frame.width << " height=" << frame.height << " pos=(" << frame.pos.x << ", "
+              << frame.pos.y << ")\n";
+  }
+
+  void printShapes(const CompositeShape &composite)
+  {
+    for (size_t i = k_first_index; i < composite.size(); ++i) {
+      std::cout << "shape " << i << ": area=" << composite.get(i).getArea() << "\n";
+      printFrame(composite.get(i).getFrameRect());
     }
+    std::cout << "total area: " << composite.getArea() << "\n";
+    std::cout << "total ";
+    printFrame(composite.getFrameRect());
+  }
+}
 
-    void printFrame(const rectangle_t &frame)
-    {
-      std::cout << "frame: width=" << frame.width << " height=" << frame.height << " pos=(" << frame.pos.x << ", "
-                << frame.pos.y << ")\n";
-    }
+int main()
+{
+  using namespace evsyukov;
 
-    void printShapes(const CompositeShape &composite)
-    {
-      for (size_t i = k_first_index; i < composite.size(); ++i) {
-        std::cout << "shape " << i << ": area=" << composite.get(i).getArea() << "\n";
-        printFrame(composite.get(i).getFrameRect());
-      }
-      std::cout << "total area: " << composite.getArea() << "\n";
-      std::cout << "total ";
-      printFrame(composite.getFrameRect());
-    }
+  const Rectangle rectangle(k_rect_pos, k_rect_width, k_rect_height);
+  const Circle circle(k_circle_pos, k_circle_radius);
+  const Concave concave(k_concave_a, k_concave_b, k_concave_c, k_concave_d);
 
-    int main()
-    {
-      using namespace evsyukov;
+  CompositeShape composite;
+  std::cout << "empty: " << composite.empty() << " area: " << composite.getArea() << "\n";
 
-      const Rectangle rectangle(k_rect_pos, k_rect_width, k_rect_height);
-      const Circle circle(k_circle_pos, k_circle_radius);
-      const Concave concave(k_concave_a, k_concave_b, k_concave_c, k_concave_d);
+  composite.append(rectangle);
+  composite.preappend(circle);
+  composite.add(k_insert_index, concave);
 
-      CompositeShape composite;
-      std::cout << "empty: " << composite.empty() << " area: " << composite.getArea() << "\n";
+  std::cout << "size: " << composite.size() << " empty: " << composite.empty() << "\n";
+  std::cout << "first area: " << composite.first().getArea() << "\n";
+  std::cout << "last area: " << composite.last().getArea() << "\n";
+  std::cout << "at(1) area: " << composite.at(k_insert_index).getArea() << "\n";
 
-      composite.append(rectangle);
-      composite.preappend(circle);
-      composite.add(k_insert_index, concave);
+  CompositeShape copy(composite);
+  copy.remove(k_first_index);
+  copy.dropFirst();
+  copy.dropLast();
+  std::cout << "copy size after removals: " << copy.size() << "\n";
 
-      std::cout << "size: " << composite.size() << " empty: " << composite.empty() << "\n";
-      std::cout << "first area: " << composite.first().getArea() << "\n";
-      std::cout << "last area: " << composite.last().getArea() << "\n";
-      std::cout << "at(1) area: " << composite.at(k_insert_index).getArea() << "\n";
+  copy = composite;
+  CompositeShape moved(static_cast< CompositeShape && >(copy));
+  CompositeShape target;
+  target = static_cast< CompositeShape && >(moved);
+  composite.append(target);
+  target.clear();
+  std::cout << "cleared size: " << target.size() << "\n";
 
-      CompositeShape copy(composite);
-      copy.remove(k_first_index);
-      copy.dropFirst();
-      copy.dropLast();
-      std::cout << "copy size after removals: " << copy.size() << "\n";
+  try {
+    composite.at(k_bad_index);
+  } catch (const std::out_of_range &e) {
+    std::cout << e.what() << "\n";
+  }
 
-      copy = composite;
-      CompositeShape moved(static_cast< CompositeShape && >(copy));
-      CompositeShape target;
-      target = static_cast< CompositeShape && >(moved);
-      composite.append(target);
-      target.clear();
-      std::cout << "cleared size: " << target.size() << "\n";
+  point_t center = {k_zero, k_zero};
+  double factor = k_zero;
+  if (!(std::cin >> center.x >> center.y >> factor)) {
+    std::cerr << "Error: invalid input, expected: x y k\n";
+    return k_error;
+  }
+  if (factor <= k_zero) {
+    std::cerr << "Error: scale factor must be positive\n";
+    return k_error;
+  }
 
-      try {
-        composite.at(k_bad_index);
-      } catch (const std::out_of_range &e) {
-        std::cout << e.what() << "\n";
-      }
+  std::cout << "--- before ---\n";
+  printShapes(composite);
+  try {
+    isoScale(composite, center, factor);
+  } catch (const std::exception &e) {
+    std::cerr << e.what() << "\n";
+    return k_error;
+  }
+  std::cout << "--- after ---\n";
+  printShapes(composite);
 
-      point_t center = {k_zero, k_zero};
-      double factor = k_zero;
-      if (!(std::cin >> center.x >> center.y >> factor)) {
-        std::cerr << "Error: invalid input, expected: x y k\n";
-        return k_error;
-      }
-      if (factor <= k_zero) {
-        std::cerr << "Error: scale factor must be positive\n";
-        return k_error;
-      }
-
-      std::cout << "--- before ---\n";
-      printShapes(composite);
-      try {
-        isoScale(composite, center, factor);
-      } catch (const std::exception &e) {
-        std::cerr << e.what() << "\n";
-        return k_error;
-      }
-      std::cout << "--- after ---\n";
-      printShapes(composite);
-
-      return 0;
-    }
+  return 0;
+}

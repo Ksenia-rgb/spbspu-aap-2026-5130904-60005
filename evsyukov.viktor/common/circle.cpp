@@ -40,3 +40,4 @@ namespace evsyukov {
   {
     return new Circle(*this);
   }
+}
