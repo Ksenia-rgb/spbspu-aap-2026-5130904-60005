@@ -2,12 +2,8 @@
 #define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
-#include <limits>
-#include "../shapes/base-types.hpp"
 #include "../shapes/shape.hpp"
-#include "../shapes/diamond.hpp"
-#include "../shapes/rectangle.hpp"
-#include "../shapes/rubber.hpp"
+
 namespace yasko
 {
     class CompositeShape
