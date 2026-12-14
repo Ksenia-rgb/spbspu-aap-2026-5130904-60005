@@ -1,11 +1,11 @@
-#ifndef NEKHORUKOV_RECTANGLE_HPP
-#define NEKHORUKOV_RECTANGLE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
 namespace nekhorukov
 {
-  class Rectangle : public Shape
+  class Rectangle: public Shape
   {
   public:
     Rectangle(const point_t & center, double width, double height);

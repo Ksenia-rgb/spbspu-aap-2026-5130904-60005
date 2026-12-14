@@ -16,7 +16,7 @@ nekhorukov::CompositeShape::CompositeShape(const CompositeShape &other):
   {
     return;
   }
-  Shape **new_shapes = new Shape *[other.size_];
+  Shape **const new_shapes = new Shape *[other.size_];
   std::size_t copied = 0;
   try
   {
@@ -77,7 +77,7 @@ nekhorukov::CompositeShape &nekhorukov::CompositeShape::operator=(CompositeShape
 
 void nekhorukov::CompositeShape::swap(CompositeShape &other) noexcept
 {
-  Shape **tmp_shapes = shapes_;
+  Shape **const tmp_shapes = shapes_;
   shapes_ = other.shapes_;
   other.shapes_ = tmp_shapes;
   const std::size_t tmp_size = size_;
@@ -91,7 +91,7 @@ void nekhorukov::CompositeShape::add(const Shape &shape, std::size_t index)
   {
     throw std::out_of_range("CompositeShape::add index out of range");
   }
-  Shape **new_shapes = new Shape *[size_ + 1];
+  Shape **const new_shapes = new Shape *[size_ + 1];
   try
   {
     for (std::size_t i = 0; i < index; ++i)

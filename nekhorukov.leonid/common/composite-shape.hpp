@@ -1,5 +1,5 @@
-#ifndef NEKHORUKOV_COMPOSITE_SHAPE_HPP
-#define NEKHORUKOV_COMPOSITE_SHAPE_HPP
+#ifndef COMPOSITE_SHAPE_HPP
+#define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
 
@@ -25,7 +25,6 @@ namespace nekhorukov
     const Shape & last() const;
     Shape & at(std::size_t index);
     const Shape & at(std::size_t index) const;
-    // no bounds check: index must be less than size()
     Shape & operator[](std::size_t index);
     const Shape & operator[](std::size_t index) const;
     void remove(std::size_t index);

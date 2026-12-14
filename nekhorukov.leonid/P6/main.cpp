@@ -93,10 +93,10 @@ namespace nekhorukov
 int main()
 {
   using namespace nekhorukov;
-  Rectangle rect1({kRect1X, kRect1Y}, kRect1Width, kRect1Height);
-  Rectangle rect2({kRect2X, kRect2Y}, kRect2Width, kRect2Height);
-  Diamond diamond({0.0, 0.0}, kDiamondDiagX, kDiamondDiagY);
-  Triangle triangle({0.0, 0.0}, {kTriangleBX, 0.0}, {0.0, kTriangleCY});
+  const Rectangle rect1({kRect1X, kRect1Y}, kRect1Width, kRect1Height);
+  const Rectangle rect2({kRect2X, kRect2Y}, kRect2Width, kRect2Height);
+  const Diamond diamond({0.0, 0.0}, kDiamondDiagX, kDiamondDiagY);
+  const Triangle triangle({0.0, 0.0}, {kTriangleBX, 0.0}, {0.0, kTriangleCY});
 
   CompositeShape composite;
   composite.append(rect1);

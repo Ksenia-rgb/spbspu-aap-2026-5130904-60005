@@ -1,11 +1,11 @@
-#ifndef NEKHORUKOV_DIAMOND_HPP
-#define NEKHORUKOV_DIAMOND_HPP
+#ifndef DIAMOND_HPP
+#define DIAMOND_HPP
 
 #include "shape.hpp"
 
 namespace nekhorukov
 {
-  class Diamond : public Shape
+  class Diamond: public Shape
   {
   public:
     Diamond(const point_t & center, double diag_x, double diag_y);

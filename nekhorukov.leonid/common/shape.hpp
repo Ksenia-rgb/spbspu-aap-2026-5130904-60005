@@ -1,5 +1,5 @@
-#ifndef NEKHORUKOV_SHAPE_HPP
-#define NEKHORUKOV_SHAPE_HPP
+#ifndef SHAPE_HPP
+#define SHAPE_HPP
 
 #include "base-types.hpp"
 

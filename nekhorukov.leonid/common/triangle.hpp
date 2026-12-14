@@ -1,11 +1,11 @@
-#ifndef NEKHORUKOV_TRIANGLE_HPP
-#define NEKHORUKOV_TRIANGLE_HPP
+#ifndef TRIANGLE_HPP
+#define TRIANGLE_HPP
 
 #include "shape.hpp"
 
 namespace nekhorukov
 {
-  class Triangle : public Shape
+  class Triangle: public Shape
   {
   public:
     Triangle(const point_t & a, const point_t & b, const point_t & c);
