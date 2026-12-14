@@ -115,9 +115,9 @@ int main()
     const double number2 = 7.0;
     const double number3 = 4.0;
     const double number4 = 5.0;
-    Rectangle rect{rectangle_t{point_t{number1, number2}, number3, number4}};
-    Bubble bub{point_t{number1, number4}, point_t{number3, number2}, number1};
-    Diamond d{number4, number2, point_t{number3, number3}};
+    const Rectangle rect{rectangle_t{point_t{number1, number2}, number3, number4}};
+    const Bubble bub{point_t{number1, number4}, point_t{number3, number2}, number1};
+    const Diamond d{number4, number2, point_t{number3, number3}};
     CompositeShape mainobject;
     mainobject.append(rect);
     mainobject.append(bub);
