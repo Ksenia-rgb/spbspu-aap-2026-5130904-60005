@@ -20,7 +20,7 @@ denisevich::Diamond::Diamond(const Diamond& other):
 {
 }
 
-Shape* denisevich::Diamond::clone() const
+denisevich::Shape* denisevich::Diamond::clone() const
 {
   return new Diamond(*this);
 }
