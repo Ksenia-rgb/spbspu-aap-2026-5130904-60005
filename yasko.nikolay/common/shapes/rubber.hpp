@@ -4,7 +4,7 @@
 #include "../shapes/shape.hpp"
 namespace yasko
 {
-  class Rubber : public Shape
+  class Rubber: public Shape
   {
   public:
     Rubber(const point_t &big_center, double big_radius, const point_t &small_center, double small_radius);
