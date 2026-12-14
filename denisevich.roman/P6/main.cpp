@@ -19,11 +19,11 @@ namespace denisevich
     }
     for (std::size_t i = 0; i < size; ++i)
     {
-      const point_t before = array.at(i)->getFrameRect().pos;
-      array.at(i)->move(position);
-      const point_t after = array.at(i)->getFrameRect().pos;
-      array.at(i)->scale(factor);
-      array.at(i)->move(factor * (before.x - after.x), factor * (before.y - after.y));
+      const point_t before = array.at(i).getFrameRect().pos;
+      array.at(i).move(position);
+      const point_t after = array.at(i).getFrameRect().pos;
+      array.at(i).scale(factor);
+      array.at(i).move(factor * (before.x - after.x), factor * (before.y - after.y));
     }
   }
 
@@ -32,7 +32,7 @@ namespace denisevich
     double sum = 0.0;
     for (std::size_t i = 0; i < size; ++i)
     {
-      sum += array.at(i)->getArea();
+      sum += array.at(i).getArea();
     }
     return sum;
   }
@@ -42,13 +42,13 @@ namespace denisevich
     std::cout << "Areas: " << '\n';
     for (std::size_t i = 0; i < size; ++i)
     {
-      std::cout << array.at(i)->getArea() << ' ';
+      std::cout << array.at(i).getArea() << ' ';
     }
     std::cout << '\n';
     std::cout << "Frames: " << '\n';
     for (std::size_t i = 0; i < size; ++i)
     {
-      const rectangle_t frame = array.at(i)->getFrameRect();
+      const rectangle_t frame = array.at(i).getFrameRect();
       const double x = frame.pos.x;
       const double y = frame.pos.y;
       const double w = frame.width;
@@ -71,7 +71,7 @@ namespace denisevich
     double miny = std::numeric_limits< double >::max();
     for (std::size_t i = 0; i < k; ++i)
     {
-      const rectangle_t frame = array.at(i)->getFrameRect();
+      const rectangle_t frame = array.at(i).getFrameRect();
       const double halfWidth = frame.width * half;
       const double halfHeight = frame.height * half;
       maxx = std::max(maxx, frame.pos.x + halfWidth);
