@@ -39,6 +39,7 @@ char* RepSym(const char* str, char* rep_sym)
       if (!strchr(rep_sym, str[i]))
       {
         rep_sym[index++] = str[i];
+        rep_sym[index] = '\0';
       }
     }
   }
@@ -49,6 +50,7 @@ char* RepSym(const char* str, char* rep_sym)
 
 int main()
 {
+  const char err = 1;
   size_t start_size = 8, len = 0;
   char* str = new char[start_size];
 
@@ -56,6 +58,11 @@ int main()
 
   while (std::cin.get(symb) && symb != '\n')
   {
+    if (!std::cin)
+    {
+      return err;
+    }
+
     if (len + 1 >= start_size)
     {
       start_size *= 2;
@@ -67,9 +74,18 @@ int main()
     str[len] = symb;
     len++;
   }
+  if (len == 0)
+
+  {
+    delete[] str;
+    std::cerr << "null input\n";
+    return err;
+  }
+  str[len] = '\0';
   size_t lens = strlen(str);
   char* str_rmv_row = new char[lens + 1];
   char* rep_sym = new char[lens + 1];
+  rep_sym[0] = '\0';
   RmvRow(str, str_rmv_row);
   RepSym(str, rep_sym);
   delete[] str_rmv_row;
