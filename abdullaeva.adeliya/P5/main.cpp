@@ -4,37 +4,41 @@
 #include <new>
 #include <stdexcept>
 
-#include "../common/shapes/bubble.hpp"
-#include "../common/shapes/rectangle.hpp"
-#include "../common/shapes/square.hpp"
+#include <shapes/bubble.hpp>
+#include <shapes/rectangle.hpp>
+#include <shapes/square.hpp>
 
 namespace abdullaeva {
   const int input_error_code = 1;
   const int memory_error_code = 1;
   const size_t shapes_count = 4;
 
-  void printFrame(const rectangle_t &frame) {
+  void printFrame(const rectangle_t &frame)
+  {
     std::cout << "x=" << frame.pos.x << " y=" << frame.pos.y;
     std::cout << " width=" << frame.width << " height=" << frame.height;
   }
 
-  rectangle_t getTotalFrame(const Shape *const *shapes, size_t shapes_len) {
+  rectangle_t getTotalFrame(const Shape *const *shapes, size_t shapes_len)
+  {
+    const double half = 0.5;
     const rectangle_t first = shapes[0]->getFrameRect();
-    double left = first.pos.x - first.width / 2.0;
-    double right = first.pos.x + first.width / 2.0;
-    double bottom = first.pos.y - first.height / 2.0;
-    double top = first.pos.y + first.height / 2.0;
+    double left = first.pos.x - first.width * half;
+    double right = first.pos.x + first.width * half;
+    double bottom = first.pos.y - first.height * half;
+    double top = first.pos.y + first.height * half;
     for (size_t i = 1; i < shapes_len; i++) {
       const rectangle_t frame = shapes[i]->getFrameRect();
-      left = std::min(left, frame.pos.x - frame.width / 2.0);
-      right = std::max(right, frame.pos.x + frame.width / 2.0);
-      bottom = std::min(bottom, frame.pos.y - frame.height / 2.0);
-      top = std::max(top, frame.pos.y + frame.height / 2.0);
+      left = std::min(left, frame.pos.x - frame.width * half);
+      right = std::max(right, frame.pos.x + frame.width * half);
+      bottom = std::min(bottom, frame.pos.y - frame.height * half);
+      top = std::max(top, frame.pos.y + frame.height * half);
     }
-    return {right - left, top - bottom, {(left + right) / 2.0, (bottom + top) / 2.0}};
+    return {right - left, top - bottom, {(left + right) * half, (bottom + top) * half}};
   }
 
-  void print(const Shape *const *shapes, size_t shapes_len) {
+  void print(const Shape *const *shapes, size_t shapes_len)
+  {
     double total_area = 0.0;
     for (size_t i = 0; i < shapes_len; i++) {
       const double area = shapes[i]->getArea();
@@ -49,7 +53,8 @@ namespace abdullaeva {
     std::cout << "\n";
   }
 
-  void scaleAbout(Shape *const *shapes, size_t shapes_len, point_t target, double factor) {
+  void scaleAbout(Shape *const *shapes, size_t shapes_len, point_t target, double factor)
+  {
     if (!(factor > 0.0)) {
       throw std::invalid_argument("scale factor must be positive");
     }
@@ -65,23 +70,37 @@ namespace abdullaeva {
     }
   }
 
-  bool hasExtraInput() {
+  bool hasExtraInput()
+  {
     std::cin >> std::ws;
     return std::cin.peek() != std::istream::traits_type::eof();
   }
 
-  void freeShapes(Shape *const *shapes, size_t shapes_len) {
+  void freeShapes(Shape *const *shapes, size_t shapes_len)
+  {
     for (size_t i = 0; i < shapes_len; i++) {
       delete shapes[i];
     }
   }
 
-  int createShapes(Shape **shapes) {
+  int createShapes(Shape **shapes)
+  {
+    const point_t big_rect_pos = {5.0, -0.3};
+    const double big_rect_width = 10.0;
+    const double big_rect_height = 30.0;
+    const point_t small_rect_pos = {1.2, -2.14};
+    const double small_rect_width = 5.0;
+    const double small_rect_height = 12.25;
+    const point_t bubble_center = {-3.0, 4.0};
+    const double bubble_radius = 6.0;
+    const point_t bubble_pos = {-1.5, 5.0};
+    const point_t square_pos = {0.0, 0.0};
+    const double square_side = 4.0;
     try {
-      shapes[0] = new Rectangle({5.0, -0.3}, 10.0, 30.0);
-      shapes[1] = new Rectangle({1.2, -2.14}, 5.0, 12.25);
-      shapes[2] = new Bubble({-3.0, 4.0}, 6.0, {-1.5, 5.0});
-      shapes[3] = new Square({0.0, 0.0}, 4.0);
+      shapes[0] = new Rectangle(big_rect_pos, big_rect_width, big_rect_height);
+      shapes[1] = new Rectangle(small_rect_pos, small_rect_width, small_rect_height);
+      shapes[2] = new Bubble(bubble_center, bubble_radius, bubble_pos);
+      shapes[3] = new Square(square_pos, square_side);
     } catch (const std::bad_alloc &) {
       std::cerr << "error: not enough memory\n";
       return memory_error_code;
@@ -92,7 +111,8 @@ namespace abdullaeva {
     return 0;
   }
 
-  int scaleFromInput(Shape *const *shapes, size_t shapes_len) {
+  int scaleFromInput(Shape *const *shapes, size_t shapes_len)
+  {
     double x = 0.0;
     double y = 0.0;
     double factor = 0.0;
@@ -114,7 +134,8 @@ namespace abdullaeva {
   }
 }
 
-int main() {
+int main()
+{
   abdullaeva::Shape *shapes[abdullaeva::shapes_count] = {};
   int result = abdullaeva::createShapes(shapes);
   if (result == 0) {
