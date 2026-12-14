@@ -17,8 +17,7 @@ denisevich::Diamond::Diamond(const Diamond& other):
   diagx_(other.diagx_),
   diagy_(other.diagy_),
   center_(other.center_)
-{
-}
+{}
 
 denisevich::Shape* denisevich::Diamond::clone() const
 {
