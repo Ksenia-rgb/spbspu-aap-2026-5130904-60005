@@ -19,8 +19,7 @@ denisevich::Bubble::Bubble(const Bubble& other):
   rad_(other.rad_),
   center_(other.center_),
   strange_(other.strange_)
-{
-}
+{}
 
 denisevich::Shape* denisevich::Bubble::clone() const
 {
