@@ -14,6 +14,7 @@ namespace nekhorukov
     void move(const point_t & point) override;
     void move(double dx, double dy) override;
     void scale(double coefficient) override;
+    Diamond * clone() const override;
   private:
     point_t center_;
     double diag_x_;

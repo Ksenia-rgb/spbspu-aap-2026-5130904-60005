@@ -14,6 +14,7 @@ namespace nekhorukov
     void move(const point_t & point) override;
     void move(double dx, double dy) override;
     void scale(double coefficient) override;
+    Rectangle * clone() const override;
   private:
     rectangle_t rect_;
   };

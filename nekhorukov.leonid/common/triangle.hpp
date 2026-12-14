@@ -14,6 +14,7 @@ namespace nekhorukov
     void move(const point_t & point) override;
     void move(double dx, double dy) override;
     void scale(double coefficient) override;
+    Triangle * clone() const override;
   private:
     point_t getCenter() const;
     point_t a_;
