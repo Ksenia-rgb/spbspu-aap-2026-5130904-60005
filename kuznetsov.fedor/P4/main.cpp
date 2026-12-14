@@ -1,10 +1,10 @@
 #include <iostream>
 #include <cstring>
 
-char* RmvRow(const char* str, char* str_rmv_row)
+char* rmvRow(const char* str, char* str_rmv_row)
 {
   size_t index = 0;
-  size_t len = strlen(str);
+  const size_t len = strlen(str);
 
   for (size_t i = 0; i < len; i++)
   {
@@ -19,7 +19,7 @@ char* RmvRow(const char* str, char* str_rmv_row)
   return str_rmv_row;
 }
 
-char* RepSym(const char* str, char* rep_sym)
+char* repSym(const char* str, char* rep_sym)
 {
   size_t count_symb = 0, index = 0;
   for (size_t i = 0; i < strlen(str); i++)
@@ -50,8 +50,9 @@ char* RepSym(const char* str, char* rep_sym)
 
 int main()
 {
+  const size_t sizz = 8;
   const char err = 1;
-  size_t start_size = 8, len = 0;
+  size_t start_size = sizz, len = 0;
   char* str = new char[start_size];
 
   char symb = 0;
@@ -66,7 +67,7 @@ int main()
     if (len + 1 >= start_size)
     {
       start_size *= 2;
-      char* str_new = new char[start_size];
+      char* const str_new = new char[start_size];
       std::memcpy(str_new, str, len);
       delete[] str;
       str = str_new;
@@ -82,12 +83,12 @@ int main()
     return err;
   }
   str[len] = '\0';
-  size_t lens = strlen(str);
-  char* str_rmv_row = new char[lens + 1];
-  char* rep_sym = new char[lens + 1];
+   const size_t lens = strlen(str);
+  char* const str_rmv_row = new char[lens + 1];
+  char* const rep_sym = new char[lens + 1];
   rep_sym[0] = '\0';
-  RmvRow(str, str_rmv_row);
-  RepSym(str, rep_sym);
+  rmvRow(str, str_rmv_row);
+  repSym(str, rep_sym);
   delete[] str_rmv_row;
   delete[] rep_sym;
   delete[] str;
