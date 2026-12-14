@@ -1,9 +1,7 @@
 #ifndef COMPOSITE_SHAPE_HPP
 #define COMPOSITE_SHAPE_HPP
-
 #include <cstddef>
 #include "../shapes/shape.hpp"
-
 namespace yasko
 {
     class CompositeShape
@@ -13,12 +11,9 @@ namespace yasko
         CompositeShape(const Shape *const *shapes, std::size_t n);
         CompositeShape(const CompositeShape &other);
         CompositeShape(CompositeShape &&other) noexcept;
-
         CompositeShape &operator=(const CompositeShape &other);
         CompositeShape &operator=(CompositeShape &&other);
-
         ~CompositeShape();
-
         void add(const Shape &shape, std::size_t idx);
         void preappend(const Shape &shape);
         void append(const Shape &shape);
