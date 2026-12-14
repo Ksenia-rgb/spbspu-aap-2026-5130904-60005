@@ -19,7 +19,7 @@ denisevich::CompositeShape::CompositeShape(const CompositeShape& other):
   Shape** new_array = nullptr;
   if (other.size_ > 0)
   {
-    new_array = new Shape*[other.size_] {};
+    new_array = new Shape*[other.size_]();
   }
   std::size_t allocated = 0;
   try
@@ -70,7 +70,7 @@ denisevich::CompositeShape& denisevich::CompositeShape::operator=(const Composit
     Shape** new_array = nullptr;
     if (other.size_ > 0)
     {
-      new_array = new Shape*[other.size_] {};
+      new_array = new Shape*[other.size_]();
     }
     std::size_t allocated = 0;
     try
