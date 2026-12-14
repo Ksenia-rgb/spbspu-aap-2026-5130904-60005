@@ -16,7 +16,7 @@ denisevich::Rectangle::Rectangle(const Rectangle& other):
 {
 }
 
-Shape* denisevich::Rectangle::clone() const
+denisevich::Shape* denisevich::Rectangle::clone() const
 {
   return new Rectangle(*this);
 }
