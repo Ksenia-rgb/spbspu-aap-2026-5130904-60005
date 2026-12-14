@@ -20,7 +20,7 @@ denisevich::CompositeShape::CompositeShape(const CompositeShape& other):
   Shape** newArray = nullptr;
   if (other.size_ > 0)
   {
-    newArray = new Shape*[other.size_]{};   // может бросить — объект не тронут
+    newArray = new Shape*[other.size_]{};
   }
   std::size_t allocated = 0;
   try
@@ -71,7 +71,7 @@ denisevich::CompositeShape& denisevich::CompositeShape::operator=(const Composit
     Shape** newArray = nullptr;
     if (other.size_ > 0)
     {
-      newArray = new Shape*[other.size_]{};   // может бросить — объект не тронут
+      newArray = new Shape*[other.size_]{};
     }
     std::size_t allocated = 0;
     try
@@ -115,12 +115,12 @@ void denisevich::CompositeShape::add(const Shape& other, std::size_t k)
   {
     throw std::out_of_range("CompositeShape.add() : invalid index");
   }
-  Shape* cloned = other.clone();   // может бросить — array_ не тронут
+  Shape* cloned = other.clone();
   const std::size_t newsize = size_ + 1;
   Shape** temporary = nullptr;
   try
   {
-    temporary = new Shape*[newsize];   // может бросить — cloned надо удалить
+    temporary = new Shape*[newsize];
     for (std::size_t i = 0; i < k; ++i)
     {
       temporary[i] = array_[i];
