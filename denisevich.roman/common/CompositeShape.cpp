@@ -115,7 +115,7 @@ void denisevich::CompositeShape::add(const Shape& other, std::size_t k)
   {
     throw std::out_of_range("CompositeShape.add() : invalid index");
   }
-  Shape* cloned = other.clone();
+  const Shape* cloned = other.clone();
   const std::size_t newsize = size_ + 1;
   Shape** temporary = nullptr;
   try
