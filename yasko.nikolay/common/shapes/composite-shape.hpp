@@ -1,7 +1,10 @@
 #ifndef COMPOSITE_SHAPE_HPP
 #define COMPOSITE_SHAPE_HPP
+
 #include <cstddef>
+
 #include "../shapes/shape.hpp"
+
 namespace yasko
 {
     class CompositeShape
@@ -43,4 +46,5 @@ namespace yasko
         void changeCapacity(std::size_t capacity);
     };
 }
+
 #endif
