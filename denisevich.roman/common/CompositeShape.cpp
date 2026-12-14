@@ -5,8 +5,7 @@
 denisevich::CompositeShape::CompositeShape():
   array_(nullptr),
   size_(0)
-{
-}
+{}
 
 denisevich::CompositeShape::~CompositeShape()
 {
