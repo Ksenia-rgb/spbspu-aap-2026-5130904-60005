@@ -21,7 +21,7 @@ char*  RmvRow(const char* str, char* str_rmv_row)
 
 char* RepSym(const char* str, char* rep_sym)
 {
-    
+
     size_t count_symb = 0, index = 0;
     for(size_t i = 0; i<strlen(str); i++)
     {
@@ -59,7 +59,7 @@ int main()
     {
         if(len+1 >= start_size)
         {
-            start_size *= 2; 
+            start_size *= 2;
             char* str_new = new char[start_size];
             std::memcpy(str_new,str,len);
             delete[] str;
