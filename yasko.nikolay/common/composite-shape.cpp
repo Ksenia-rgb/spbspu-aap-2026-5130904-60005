@@ -68,7 +68,7 @@ yasko::CompositeShape &yasko::CompositeShape::operator=(const CompositeShape &ot
   swap(copy);
   return *this;
 }
-yasko::CompositeShape &yasko::CompositeShape::operator=(CompositeShape &&other)
+yasko::CompositeShape &yasko::CompositeShape::operator=(CompositeShape &&other) noexcept
 {
   if (this != &other)
   {
@@ -184,7 +184,7 @@ void yasko::CompositeShape::remove(std::size_t idx)
   {
     throw std::out_of_range("CompositeShape::remove: index is out of range\n");
   }
-  Shape *removed = shapes_[idx];
+  const Shape *removed = shapes_[idx];
   for (size_t i = idx + 1; i < size_; i++)
   {
     shapes_[i - 1] = shapes_[i];

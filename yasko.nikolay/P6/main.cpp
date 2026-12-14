@@ -33,7 +33,7 @@ namespace yasko
     double max_y = std::numeric_limits< double >::lowest();
     for (size_t i = 0; i < composite.size(); i++)
     {
-      rectangle_t rec = composite.get(i).getFrameRect();
+      const rectangle_t rec = composite.get(i).getFrameRect();
       const double x1 = rec.pos.x - rec.width / 2;
       const double x2 = rec.pos.x + rec.width / 2;
       const double y1 = rec.pos.y - rec.height / 2;
@@ -50,7 +50,7 @@ namespace yasko
     double sum_area = 0;
     for (size_t i = 0; i < composite.size(); i++)
     {
-      double area = composite.get(i).getArea();
+      const double area = composite.get(i).getArea();
       sum_area += area;
       std::cout << "Figure # " << i + 1 << ": \n";
       std::cout << "Area : " << area << "\n" << composite.get(i).getFrameRect() << "\n";
