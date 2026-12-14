@@ -116,9 +116,11 @@ int main()
   }
   catch (const std::exception& e)
   {
+
     std::cerr << "last catch\n";
     deleteData(shapes, k_shapes);
     return err_arg;
+
   }
   return 0;
 }
