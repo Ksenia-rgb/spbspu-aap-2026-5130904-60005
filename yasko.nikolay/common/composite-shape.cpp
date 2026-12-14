@@ -94,7 +94,7 @@ void yasko::CompositeShape::add(const Shape &shape, std::size_t idx)
   {
     throw std::out_of_range("CompositeShape::add: index is out of range\n");
   }
-  Shape *copy = shape.clone();
+  Shape *const copy = shape.clone();
   if (size_ == capacity_)
   {
     try
@@ -184,7 +184,7 @@ void yasko::CompositeShape::remove(std::size_t idx)
   {
     throw std::out_of_range("CompositeShape::remove: index is out of range\n");
   }
-  const Shape *removed = shapes_[idx];
+  const Shape *const removed = shapes_[idx];
   for (size_t i = idx + 1; i < size_; i++)
   {
     shapes_[i - 1] = shapes_[i];
@@ -238,7 +238,7 @@ std::size_t yasko::CompositeShape::capacity() const
 }
 void yasko::CompositeShape::swap(CompositeShape &other) noexcept
 {
-  Shape **shapes = shapes_;
+  Shape **const shapes = shapes_;
   const size_t size = size_;
   const size_t capacity = capacity_;
   shapes_ = other.shapes_;
@@ -250,7 +250,7 @@ void yasko::CompositeShape::swap(CompositeShape &other) noexcept
 }
 void yasko::CompositeShape::changeCapacity(std::size_t capacity)
 {
-  Shape **shapes = capacity > 0 ? new Shape *[capacity] : nullptr;
+  Shape **const shapes = capacity > 0 ? new Shape *[capacity] : nullptr;
   for (size_t i = 0; i < size_; i++)
   {
     shapes[i] = shapes_[i];
