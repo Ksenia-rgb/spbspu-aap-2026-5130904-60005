@@ -22,7 +22,7 @@ denisevich::Bubble::Bubble(const Bubble& other):
 {
 }
 
-Shape* denisevich::Bubble::clone() const
+denisevich::Shape* denisevich::Bubble::clone() const
 {
   return new Bubble(*this);
 }
