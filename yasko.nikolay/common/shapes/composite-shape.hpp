@@ -15,7 +15,7 @@ namespace yasko
     CompositeShape(const CompositeShape &other);
     CompositeShape(CompositeShape &&other) noexcept;
     CompositeShape &operator=(const CompositeShape &other);
-    CompositeShape &operator=(CompositeShape &&other);
+    CompositeShape &operator=(CompositeShape &&other) noexcept;
     ~CompositeShape();
     void add(const Shape &shape, std::size_t idx);
     void preappend(const Shape &shape);
