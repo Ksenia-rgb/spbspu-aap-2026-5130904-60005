@@ -9,7 +9,8 @@
 #include "../common/shapes/rectangle.hpp"
 #include "../common/shapes/xquare.hpp"
 
-namespace cheberiak {
+namespace cheberiak
+{
   void printFigureInfo(const Shape &figure, double &total_area)
 
   {
@@ -139,62 +140,62 @@ namespace cheberiak {
   }
 }
 
-  int main()
+int main()
+{
+  constexpr int SUCCESS = 0;
+  constexpr int INPUT_ERROR = 1;
+  constexpr int INVALID_ARGUMENT = 2;
+
+  constexpr double RECTANGLE_WIDTH = 4.0;
+  constexpr double RECTANGLE_HEIGHT = 3.0;
+  constexpr double RECTANGLE_CENTER_X = 2.0;
+  constexpr double RECTANGLE_CENTER_Y = 5.0;
+  constexpr double XQUARE_SIDE = 2.0;
+  constexpr double QUAD_EXTENT = 4.0;
+
+  try
   {
-    constexpr int SUCCESS = 0;
-    constexpr int INPUT_ERROR = 1;
-    constexpr int INVALID_ARGUMENT = 2;
+    cheberiak::CompositeShape figures;
+    figures.append(cheberiak::Rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, {RECTANGLE_CENTER_X, RECTANGLE_CENTER_Y}));
+    figures.append(cheberiak::Xquare(XQUARE_SIDE, {1.0, 1.0}));
+    figures.append(
+        cheberiak::Complexquad({0.0, 0.0}, {QUAD_EXTENT, QUAD_EXTENT}, {0.0, QUAD_EXTENT}, {QUAD_EXTENT, 0.0}));
 
-    constexpr double RECTANGLE_WIDTH = 4.0;
-    constexpr double RECTANGLE_HEIGHT = 3.0;
-    constexpr double RECTANGLE_CENTER_X = 2.0;
-    constexpr double RECTANGLE_CENTER_Y = 5.0;
-    constexpr double XQUARE_SIDE = 2.0;
-    constexpr double QUAD_EXTENT = 4.0;
+    double total_area = 0.0;
+    std::cout << "Before scaling:\n";
+    cheberiak::printFiguresInfo(figures, total_area);
 
-    try
+    double move_x = 0.0;
+    double move_y = 0.0;
+    double k = 0.0;
+    std::cout << "X-coordinate of the scaling point: ";
+    std::cin >> move_x;
+    std::cout << "Y-coordinate of the scaling point: ";
+    std::cin >> move_y;
+    std::cout << "Scaling factor: ";
+    std::cin >> k;
+
+    if (!std::cin)
     {
-      cheberiak::CompositeShape figures;
-      figures.append(cheberiak::Rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, {RECTANGLE_CENTER_X, RECTANGLE_CENTER_Y}));
-      figures.append(cheberiak::Xquare(XQUARE_SIDE, {1.0, 1.0}));
-      figures.append(
-          cheberiak::Complexquad({0.0, 0.0}, {QUAD_EXTENT, QUAD_EXTENT}, {0.0, QUAD_EXTENT}, {QUAD_EXTENT, 0.0}));
-
-      double total_area = 0.0;
-      std::cout << "Before scaling:\n";
-      cheberiak::printFiguresInfo(figures, total_area);
-
-      double move_x = 0.0;
-      double move_y = 0.0;
-      double k = 0.0;
-      std::cout << "X-coordinate of the scaling point: ";
-      std::cin >> move_x;
-      std::cout << "Y-coordinate of the scaling point: ";
-      std::cin >> move_y;
-      std::cout << "Scaling factor: ";
-      std::cin >> k;
-
-      if (!std::cin)
-      {
-        std::cerr << "Invalid input\n";
-        return INPUT_ERROR;
-      }
-      if (k <= 0.0)
-      {
-        std::cerr << "Invalid scaling factor\n";
-        return INVALID_ARGUMENT;
-      }
-
-      cheberiak::scaleAll(figures, {move_x, move_y}, k);
-      std::cout << "After scaling:\n";
-      cheberiak::printFiguresInfo(figures, total_area);
-      cheberiak::demonstrateComposite(figures);
+      std::cerr << "Invalid input\n";
+      return INPUT_ERROR;
     }
-    catch (const std::exception &e)
+    if (k <= 0.0)
     {
-      std::cerr << e.what() << '\n';
+      std::cerr << "Invalid scaling factor\n";
       return INVALID_ARGUMENT;
     }
 
-    return SUCCESS;
+    cheberiak::scaleAll(figures, {move_x, move_y}, k);
+    std::cout << "After scaling:\n";
+    cheberiak::printFiguresInfo(figures, total_area);
+    cheberiak::demonstrateComposite(figures);
+  }
+  catch (const std::exception &e)
+  {
+    std::cerr << e.what() << '\n';
+    return INVALID_ARGUMENT;
+  }
+
+  return SUCCESS;
 }
