@@ -48,8 +48,3 @@ void nekhorukov::Diamond::scale(double coefficient)
   diag_x_ *= coefficient;
   diag_y_ *= coefficient;
 }
-
-nekhorukov::Diamond * nekhorukov::Diamond::clone() const
-{
-  return new Diamond(*this);
-}

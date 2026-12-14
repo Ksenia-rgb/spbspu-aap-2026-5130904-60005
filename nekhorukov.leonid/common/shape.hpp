@@ -1,5 +1,5 @@
-#ifndef SHAPE_HPP
-#define SHAPE_HPP
+#ifndef NEKHORUKOV_SHAPE_HPP
+#define NEKHORUKOV_SHAPE_HPP
 
 #include "base-types.hpp"
 
@@ -14,7 +14,6 @@ namespace nekhorukov
     virtual void move(const point_t & point) = 0;
     virtual void move(double dx, double dy) = 0;
     virtual void scale(double coefficient) = 0;
-    virtual Shape * clone() const = 0;
   };
 }
 
