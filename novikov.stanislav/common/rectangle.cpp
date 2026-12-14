@@ -1,5 +1,6 @@
 #include "shapes/rectangle.hpp"
 
+#include <memory>
 #include <stdexcept>
 
 novikov::Rectangle::Rectangle(double width, double height, const point_t& center):
@@ -42,4 +43,9 @@ void novikov::Rectangle::scale(double coefficient)
   }
   width_ *= coefficient;
   height_ *= coefficient;
+}
+
+std::unique_ptr< novikov::Shape > novikov::Rectangle::clone() const
+{
+  return std::make_unique< Rectangle >(*this);
 }

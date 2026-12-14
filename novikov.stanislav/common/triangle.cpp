@@ -1,6 +1,7 @@
 #include "shapes/triangle.hpp"
 
 #include <cmath>
+#include <memory>
 #include <stdexcept>
 
 novikov::Triangle::Triangle(const point_t& a, const point_t& b, const point_t& c):
@@ -8,17 +9,21 @@ novikov::Triangle::Triangle(const point_t& a, const point_t& b, const point_t& c
   b_(b),
   c_(c)
 {
-  if (getArea() == 0.0)
+  if (getTwiceArea() == 0.0)
   {
     throw std::invalid_argument("Invalid Area");
   }
 }
 
+double novikov::Triangle::getTwiceArea() const
+{
+  return (b_.x - a_.x) * (c_.y - a_.y) - (c_.x - a_.x) * (b_.y - a_.y);
+}
+
 double novikov::Triangle::getArea() const
 {
-  const double determinant = (b_.x - a_.x) * (c_.y - a_.y) - (c_.x - a_.x) * (b_.y - a_.y);
   const double half = 0.5;
-  return std::abs(determinant) * half;
+  return std::abs(getTwiceArea()) * half;
 }
 
 novikov::point_t novikov::Triangle::getCenter() const
@@ -107,4 +112,9 @@ void novikov::Triangle::scale(double coefficient)
 
   c_.x = center.x + (c_.x - center.x) * coefficient;
   c_.y = center.y + (c_.y - center.y) * coefficient;
+}
+
+std::unique_ptr< novikov::Shape > novikov::Triangle::clone() const
+{
+  return std::make_unique< Triangle >(*this);
 }
