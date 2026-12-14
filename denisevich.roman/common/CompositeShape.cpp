@@ -17,17 +17,17 @@ denisevich::CompositeShape::CompositeShape(const CompositeShape& other):
   array_(nullptr),
   size_(0)
 {
-  Shape** newArray = nullptr;
+  Shape** new_array = nullptr;
   if (other.size_ > 0)
   {
-    newArray = new Shape *[other.size_]{};
+    new_array = new Shape *[other.size_]{};
   }
   std::size_t allocated = 0;
   try
   {
     for (std::size_t i = 0; i < other.size_; ++i)
     {
-      newArray[i] = other.array_[i]->clone();
+      new_array[i] = other.array_[i]->clone();
       ++allocated;
     }
   }
@@ -35,12 +35,12 @@ denisevich::CompositeShape::CompositeShape(const CompositeShape& other):
   {
     for (std::size_t j = 0; j < allocated; ++j)
     {
-      delete newArray[j];
+      delete new_array[j];
     }
-    delete[] newArray;
+    delete[] new_array;
     throw;
   }
-  array_ = newArray;
+  array_ = new_array;
   size_ = other.size_;
 }
 
@@ -68,17 +68,17 @@ denisevich::CompositeShape& denisevich::CompositeShape::operator=(const Composit
 {
   if (this != &other)
   {
-    Shape** newArray = nullptr;
+    Shape** new_array = nullptr;
     if (other.size_ > 0)
     {
-      newArray = new Shape *[other.size_]{};
+      new_array = new Shape *[other.size_]{};
     }
     std::size_t allocated = 0;
     try
     {
       for (std::size_t i = 0; i < other.size_; ++i)
       {
-        newArray[i] = other.array_[i]->clone();
+        new_array[i] = other.array_[i]->clone();
         ++allocated;
       }
     }
@@ -86,13 +86,13 @@ denisevich::CompositeShape& denisevich::CompositeShape::operator=(const Composit
     {
       for (std::size_t j = 0; j < allocated; ++j)
       {
-        delete newArray[j];
+        delete new_array[j];
       }
-      delete[] newArray;
+      delete[] new_array;
       throw;
     }
     clear();
-    array_ = newArray;
+    array_ = new_array;
     size_ = other.size_;
   }
   return *this;
