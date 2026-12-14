@@ -19,7 +19,8 @@ public:
   void move(double dx, double dy) override;
   void move(point_t pos) override;
   void scale(double k) override;
+  Shape *clone() const override;
 };
-}
+} // namespace kirillin
 
 #endif

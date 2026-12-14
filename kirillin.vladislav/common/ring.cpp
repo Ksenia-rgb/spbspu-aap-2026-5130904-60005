@@ -35,4 +35,5 @@ void Ring::scale(double k) {
   inner_radius_ *= k;
   outer_radius_ *= k;
 }
-}
+Shape *Ring::clone() const { return new Ring(*this); }
+} // namespace kirillin

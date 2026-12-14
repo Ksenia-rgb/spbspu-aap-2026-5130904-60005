@@ -26,4 +26,5 @@ void Rectangle::scale(double k) {
   width_ *= k;
   height_ *= k;
 }
-}
+Shape *Rectangle::clone() const { return new Rectangle(*this); }
+} // namespace kirillin
