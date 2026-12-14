@@ -13,8 +13,7 @@ denisevich::Rectangle::Rectangle(rectangle_t input):
 
 denisevich::Rectangle::Rectangle(const Rectangle& other):
   data_(other.data_)
-{
-}
+{}
 
 denisevich::Shape* denisevich::Rectangle::clone() const
 {
