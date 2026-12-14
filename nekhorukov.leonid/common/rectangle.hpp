@@ -1,11 +1,11 @@
-#ifndef NEKHORUKOV_RECTANGLE_HPP
-#define NEKHORUKOV_RECTANGLE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
 namespace nekhorukov
 {
-  class Rectangle : public Shape
+  class Rectangle: public Shape
   {
   public:
     Rectangle(const point_t & center, double width, double height);
@@ -14,6 +14,7 @@ namespace nekhorukov
     void move(const point_t & point) override;
     void move(double dx, double dy) override;
     void scale(double coefficient) override;
+    Rectangle * clone() const override;
   private:
     rectangle_t rect_;
   };

@@ -41,3 +41,8 @@ void nekhorukov::Rectangle::scale(double coefficient)
   rect_.width *= coefficient;
   rect_.height *= coefficient;
 }
+
+nekhorukov::Rectangle * nekhorukov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}

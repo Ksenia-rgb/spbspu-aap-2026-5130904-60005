@@ -1,12 +1,13 @@
 #include "triangle.hpp"
 
 #include <cmath>
+#include <cstddef>
 #include <stdexcept>
 
 namespace nekhorukov
 {
   const double kHalf = 0.5;
-  const double kVertexCount = 3.0;
+  const std::size_t kVertexCount = 3;
 }
 
 nekhorukov::Triangle::Triangle(const point_t & a, const point_t & b, const point_t & c):
@@ -17,7 +18,8 @@ nekhorukov::Triangle::Triangle(const point_t & a, const point_t & b, const point
 
 nekhorukov::point_t nekhorukov::Triangle::getCenter() const
 {
-  return {(a_.x + b_.x + c_.x) / kVertexCount, (a_.y + b_.y + c_.y) / kVertexCount};
+  const double divisor = static_cast< double >(kVertexCount);
+  return {(a_.x + b_.x + c_.x) / divisor, (a_.y + b_.y + c_.y) / divisor};
 }
 
 double nekhorukov::Triangle::getArea() const
@@ -31,8 +33,8 @@ nekhorukov::rectangle_t nekhorukov::Triangle::getFrameRect() const
   double max_x = a_.x;
   double min_y = a_.y;
   double max_y = a_.y;
-  const point_t vertices[3] = {a_, b_, c_};
-  for (std::size_t i = 0; i < 3; ++i)
+  const point_t vertices[kVertexCount] = {a_, b_, c_};
+  for (std::size_t i = 0; i < kVertexCount; ++i)
   {
     if (vertices[i].x < min_x)
     {
@@ -80,4 +82,9 @@ void nekhorukov::Triangle::scale(double coefficient)
   a_ = {center.x + (a_.x - center.x) * coefficient, center.y + (a_.y - center.y) * coefficient};
   b_ = {center.x + (b_.x - center.x) * coefficient, center.y + (b_.y - center.y) * coefficient};
   c_ = {center.x + (c_.x - center.x) * coefficient, center.y + (c_.y - center.y) * coefficient};
+}
+
+nekhorukov::Triangle * nekhorukov::Triangle::clone() const
+{
+  return new Triangle(*this);
 }
