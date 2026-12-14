@@ -142,7 +142,7 @@ void denisevich::CompositeShape::add(const Shape& other, std::size_t k)
   size_ = newsize;
 }
 
-Shape& denisevich::CompositeShape::last()
+denisevich::Shape& denisevich::CompositeShape::last()
 {
   if (size_ == 0)
   {
@@ -151,7 +151,7 @@ Shape& denisevich::CompositeShape::last()
   return *(array_[size_ - 1]);
 }
 
-Shape& denisevich::CompositeShape::first()
+denisevich::Shape& denisevich::CompositeShape::first()
 {
   if (size_ == 0)
   {
@@ -160,7 +160,7 @@ Shape& denisevich::CompositeShape::first()
   return *(array_[0]);
 }
 
-const Shape& denisevich::CompositeShape::last() const
+const denisevich::Shape& denisevich::CompositeShape::last() const
 {
   if (size_ == 0)
   {
@@ -169,7 +169,7 @@ const Shape& denisevich::CompositeShape::last() const
   return *(array_[size_ - 1]);
 }
 
-const Shape& denisevich::CompositeShape::first() const
+const denisevich::Shape& denisevich::CompositeShape::first() const
 {
   if (size_ == 0)
   {
@@ -178,7 +178,7 @@ const Shape& denisevich::CompositeShape::first() const
   return *(array_[0]);
 }
 
-Shape& denisevich::CompositeShape::at(std::size_t k)
+denisevich::Shape& denisevich::CompositeShape::at(std::size_t k)
 {
   if (k >= size_)
   {
@@ -187,7 +187,7 @@ Shape& denisevich::CompositeShape::at(std::size_t k)
   return *array_[k];
 }
 
-const Shape& denisevich::CompositeShape::at(std::size_t k) const
+const denisevich::Shape& denisevich::CompositeShape::at(std::size_t k) const
 {
   if (k >= size_)
   {
@@ -196,12 +196,12 @@ const Shape& denisevich::CompositeShape::at(std::size_t k) const
   return *array_[k];
 }
 
-Shape& denisevich::CompositeShape::get(std::size_t k)
+denisevich::Shape& denisevich::CompositeShape::get(std::size_t k)
 {
   return *array_[k];
 }
 
-const Shape& denisevich::CompositeShape::get(std::size_t k) const
+const denisevich::Shape& denisevich::CompositeShape::get(std::size_t k) const
 {
   return *array_[k];
 }
