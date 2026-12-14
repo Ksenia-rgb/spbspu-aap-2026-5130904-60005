@@ -9,8 +9,7 @@
 #include "../common/shapes/rectangle.hpp"
 #include "../common/shapes/xquare.hpp"
 
-namespace cheberiak
-{
+namespace cheberiak {
   void printFigureInfo(const Shape &figure, double &total_area)
 
   {
@@ -138,6 +137,7 @@ namespace cheberiak
       std::cout << "Invalid index: " << e.what() << '\n';
     }
   }
+}
 
   int main()
   {
@@ -197,5 +197,4 @@ namespace cheberiak
     }
 
     return SUCCESS;
-  }
 }
