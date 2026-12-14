@@ -83,7 +83,7 @@ int main()
     return err;
   }
   str[len] = '\0';
-   const size_t lens = strlen(str);
+  const size_t lens = strlen(str);
   char* const str_rmv_row = new char[lens + 1];
   char* const rep_sym = new char[lens + 1];
   rep_sym[0] = '\0';
