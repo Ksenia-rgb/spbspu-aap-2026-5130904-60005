@@ -5,7 +5,7 @@
 
 namespace yasko
 {
-  class Rectangle: public Shape
+  class Rectangle : public Shape
   {
   public:
     Rectangle(const point_t &center, double width, double height);
@@ -15,6 +15,7 @@ namespace yasko
     void move(const point_t &p) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
+    Shape *clone() const override;
 
   private:
     point_t center_;

@@ -59,3 +59,7 @@ void yasko::Rubber::scale(double k)
   small_radius_ *= k;
   big_radius_ *= k;
 }
+yasko::Shape *yasko::Rubber::clone() const
+{
+  return new Rubber(*this);
+}
