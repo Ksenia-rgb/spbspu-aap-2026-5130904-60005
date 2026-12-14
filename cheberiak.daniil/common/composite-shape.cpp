@@ -1,7 +1,6 @@
 #include <iostream>
 #include <cstddef>
 #include <stdexcept>
-
 #include "./shapes/composite-shape.hpp"
 #include "./shapes/shape.hpp"
 
@@ -15,7 +14,7 @@ namespace cheberiak
     shape_(nullptr),
     k_(0)
   {
-    Shape** temp = new Shape* [other.k_]
+    Shape** const temp = new Shape* [other.k_]
     {
     };
     try
@@ -93,22 +92,22 @@ namespace cheberiak
   };
   void CompositeShape::append(const Shape& fig)
   {
-    Shape** new_shape_ = new Shape*[k_ + 1];
+    Shape** const new_shape = new Shape*[k_ + 1];
     for (size_t i = 0; i < k_; i++)
     {
-      new_shape_[i] = shape_[i];
+      new_shape[i] = shape_[i];
     }
     try
     {
-      new_shape_[k_] = fig.clone();
+      new_shape[k_] = fig.clone();
     }
     catch (...)
     {
-      delete[] new_shape_;
+      delete[] new_shape;
       throw;
     }
     delete[] shape_;
-    shape_ = new_shape_;
+    shape_ = new_shape;
     k_ = k_ + 1;
   }
   Shape& CompositeShape::at(size_t index)
@@ -202,7 +201,7 @@ namespace cheberiak
     {
       throw std::out_of_range("Invalid index");
     }
-    Shape** temp_shape = new Shape*[k_ + 1];
+    Shape** const temp_shape = new Shape*[k_ + 1];
     for (size_t i = 0; i < index; i++)
     {
       temp_shape[i] = shape_[i];

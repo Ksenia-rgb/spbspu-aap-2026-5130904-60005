@@ -1,11 +1,13 @@
-#ifndef COMPOSITE_HPP
-#define COMPOSITE_HPP
+#ifndef COMPOSITE_SHAPE_HPP
+#define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
 #include "shape.hpp"
 
-namespace cheberiak {
-    class CompositeShape {
+namespace cheberiak
+{
+    class CompositeShape
+    {
         Shape** shape_;
         size_t k_;
 

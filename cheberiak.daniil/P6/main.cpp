@@ -12,6 +12,7 @@
 namespace cheberiak
 {
   void printFigureInfo(const Shape& figure, double& total_area)
+
   {
     std::cout << "    1)square: " << figure.getArea() << '\n';
     total_area += figure.getArea();
@@ -23,6 +24,7 @@ namespace cheberiak
   }
 
   void getTotalFrameRect(const CompositeShape& figures)
+
   {
     if (figures.empty())
     {
@@ -51,6 +53,7 @@ namespace cheberiak
   }
 
   void printFiguresInfo(const CompositeShape& figures, double& total_area)
+
   {
     total_area = 0.0;
     for (size_t i = 0; i < figures.size(); ++i)
@@ -63,6 +66,7 @@ namespace cheberiak
   }
 
   void scaleAll(CompositeShape& figures, const point_t point, const double k)
+
   {
     for (size_t i = 0; i < figures.size(); ++i)
     {
@@ -78,6 +82,7 @@ namespace cheberiak
   }
 
   void demonstrateComposite(const CompositeShape& figures)
+
   {
     std::cout << "--- Copy and move ---\n";
     CompositeShape copied(figures);
@@ -85,7 +90,7 @@ namespace cheberiak
     std::cout << "Original size: " << figures.size() << '\n';
     std::cout << "Copy size: " << copied.size() << '\n';
 
-    CompositeShape moved(std::move(copied));
+    const CompositeShape moved(std::move(copied));
     std::cout << "Moved size: " << moved.size() << '\n';
     std::cout << "Source after move: " << copied.size() << '\n';
 
@@ -100,8 +105,13 @@ namespace cheberiak
 
     std::cout << "--- Add, access, remove ---\n";
     CompositeShape test(figures);
-    test.preappend(Rectangle(4.0, 3.0, {2.0, 5.0}));
-    test.add(1, Xquare(2.0, {1.0, 1.0}));
+    constexpr double RECTANGLE_WIDTH = 4.0;
+    constexpr double RECTANGLE_HEIGHT = 3.0;
+    constexpr double RECTANGLE_CENTER_X = 2.0;
+    constexpr double RECTANGLE_CENTER_Y = 5.0;
+    constexpr double XQUARE_SIDE = 2.0;
+    test.preappend(Rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, {RECTANGLE_CENTER_X, RECTANGLE_CENTER_Y}));
+    test.add(1, Xquare(XQUARE_SIDE, {1.0, 1.0}));
     std::cout << "Size after insertions: " << test.size() << '\n';
     std::cout << "Area at index 1: " << test.get(1).getArea() << '\n';
 
@@ -146,10 +156,11 @@ int main()
   try
   {
     cheberiak::CompositeShape figures;
-    figures.append(cheberiak::Rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, {RECTANGLE_CENTER_X, RECTANGLE_CENTER_Y}));
+    figures.append(cheberiak::Rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT,
+                                       {RECTANGLE_CENTER_X, RECTANGLE_CENTER_Y}));
     figures.append(cheberiak::Xquare(XQUARE_SIDE, {1.0, 1.0}));
-    figures.append(
-        cheberiak::Complexquad({0.0, 0.0}, {QUAD_EXTENT, QUAD_EXTENT}, {0.0, QUAD_EXTENT}, {QUAD_EXTENT, 0.0}));
+    figures.append(cheberiak::Complexquad({0.0, 0.0}, {QUAD_EXTENT, QUAD_EXTENT},
+                                          {0.0, QUAD_EXTENT}, {QUAD_EXTENT, 0.0}));
 
     double total_area = 0.0;
     std::cout << "Before scaling:\n";
