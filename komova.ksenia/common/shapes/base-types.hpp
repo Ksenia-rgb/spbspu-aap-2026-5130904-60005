@@ -12,6 +12,6 @@ namespace komova {
     double height;
     point_t pos;
   };
-} // namespace komova
+}
 
 #endif
