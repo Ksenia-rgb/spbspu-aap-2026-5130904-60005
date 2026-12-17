@@ -2,13 +2,11 @@
 
 #include <stdexcept>
 
-namespace komova
-{
+namespace komova {
   Rectangle::Rectangle(point_t pos, double width, double height):
     rect_{width, height, pos}
   {
-    if (width <= 0.0 or height <= 0.0)
-    {
+    if (width <= 0.0 or height <= 0.0) {
       throw std::invalid_argument("Rectangle sides must be positive");
     }
   }
@@ -36,11 +34,15 @@ namespace komova
 
   void Rectangle::scale(double k)
   {
-    if (k <= 0.0)
-    {
+    if (k <= 0.0) {
       throw std::invalid_argument("Scale factor must be positive");
     }
     rect_.width *= k;
     rect_.height *= k;
+  }
+
+  Shape *Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }

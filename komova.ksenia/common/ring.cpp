@@ -3,20 +3,17 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace komova
-{
+namespace komova {
   const double pi = 3.14159265358979323846;
   Ring::Ring(point_t center, double outer_radius, double inner_radius):
     center_(center),
     outer_radius_(outer_radius),
     inner_radius_(inner_radius)
   {
-    if (outer_radius <= 0.0 or inner_radius <= 0.0)
-    {
+    if (outer_radius <= 0.0 or inner_radius <= 0.0) {
       throw std::invalid_argument("Ring radii must be positive");
     }
-    if (inner_radius >= outer_radius)
-    {
+    if (inner_radius >= outer_radius) {
       throw std::invalid_argument("Inner radius must be less than outer radius");
     }
   }
@@ -45,11 +42,15 @@ namespace komova
 
   void Ring::scale(double k)
   {
-    if (k <= 0.0)
-    {
+    if (k <= 0.0) {
       throw std::invalid_argument("Scale factor must be positive");
     }
     outer_radius_ *= k;
     inner_radius_ *= k;
+  }
+
+  Shape *Ring::clone() const
+  {
+    return new Ring(*this);
   }
 }
