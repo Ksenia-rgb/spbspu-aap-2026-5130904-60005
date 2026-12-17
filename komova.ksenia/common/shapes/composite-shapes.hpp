@@ -1,5 +1,5 @@
-#ifndef COMPOSITE_SHAPE_HPP
-#define COMPOSITE_SHAPE_HPP
+#ifndef COMPOSITE_SHAPES_HPP
+#define COMPOSITE_SHAPES_HPP
 
 #include <cstddef>
 
