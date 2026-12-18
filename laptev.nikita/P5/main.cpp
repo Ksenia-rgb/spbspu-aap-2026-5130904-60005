@@ -1,15 +1,18 @@
-
-#include <iostream>
-#include <cmath>
 #include <algorithm>
-#include <string>
+#include <cmath>
 #include <cstddef>
+#include <iostream>
+#include <string>
+
+#include "base-types.hpp"
+#include "circle.hpp"
+#include "constants.hpp"
+#include "diamond.hpp"
+#include "rectangle.hpp"
+#include "shape.hpp"
 
 namespace constants
 {
-  constexpr double half = 0.5;
-  constexpr double two = 2.0;
-
   constexpr double rectangle_width = 10.0;
   constexpr double rectangle_height = 5.0;
 
@@ -22,154 +25,6 @@ namespace constants
   constexpr double diamond_x = -5.0;
   constexpr double diamond_y = 2.0;
 }
-
-struct point_t
-{
-  double x;
-  double y;
-};
-
-struct rectangle_t
-{
-  double width;
-  double height;
-  point_t pos;
-};
-
-class Shape
-{
-public:
-  virtual ~Shape() = default;
-
-  virtual double getArea() const = 0;
-  virtual rectangle_t getFrameRect() const = 0;
-  virtual void move(const point_t& pos) = 0;
-  virtual void move(double dx, double dy) = 0;
-  virtual void scale(double k) = 0;
-};
-
-class Rectangle: public Shape
-{
-private:
-  double width_;
-  double height_;
-  point_t pos_;
-
-public:
-  Rectangle(double width, double height, const point_t& pos):
-    width_(width),
-    height_(height),
-    pos_(pos)
-  {}
-
-  double getArea() const override
-  {
-    return width_ * height_;
-  }
-
-  rectangle_t getFrameRect() const override
-  {
-    return {width_, height_, pos_};
-  }
-
-  void move(const point_t& pos) override
-  {
-    pos_ = pos;
-  }
-
-  void move(double dx, double dy) override
-  {
-    pos_.x += dx;
-    pos_.y += dy;
-  }
-
-  void scale(double k) override
-  {
-    width_ *= k;
-    height_ *= k;
-  }
-};
-
-class Circle: public Shape
-{
-private:
-  double radius_;
-  point_t pos_;
-
-public:
-  Circle(double radius, const point_t& pos):
-    radius_(radius),
-    pos_(pos)
-  {}
-
-  double getArea() const override
-  {
-    return std::acos(-1.0) * radius_ * radius_;
-  }
-
-  rectangle_t getFrameRect() const override
-  {
-    return {radius_ * constants::two, radius_ * constants::two, pos_};
-  }
-
-  void move(const point_t& pos) override
-  {
-    pos_ = pos;
-  }
-
-  void move(double dx, double dy) override
-  {
-    pos_.x += dx;
-    pos_.y += dy;
-  }
-
-  void scale(double k) override
-  {
-    radius_ *= k;
-  }
-};
-
-class Diamond: public Shape
-{
-private:
-  double diag_h_;
-  double diag_v_;
-  point_t pos_;
-
-public:
-  Diamond(double diag_h, double diag_v, const point_t& pos):
-    diag_h_(diag_h),
-    diag_v_(diag_v),
-    pos_(pos)
-  {}
-
-  double getArea() const override
-  {
-    return constants::half * diag_h_ * diag_v_;
-  }
-
-  rectangle_t getFrameRect() const override
-  {
-    return {diag_h_, diag_v_, pos_};
-  }
-
-  void move(const point_t& pos) override
-  {
-    pos_ = pos;
-  }
-
-  void move(double dx, double dy) override
-  {
-    pos_.x += dx;
-    pos_.y += dy;
-  }
-
-  void scale(double k) override
-  {
-    diag_h_ *= k;
-    diag_v_ *= k;
-  }
-};
 
 rectangle_t getTotalFrameRect(Shape* const* shapes, std::size_t count)
 {
