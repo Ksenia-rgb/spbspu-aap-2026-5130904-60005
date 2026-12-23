@@ -2,11 +2,11 @@
 #define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
-#include "shape.hpp"
+#include "cloneable-shape.hpp"
 
 namespace eliseev
 {
-  class CompositeShape: public Shape
+  class CompositeShape: public CloneableShape
   {
   public:
     CompositeShape();
@@ -16,20 +16,20 @@ namespace eliseev
     CompositeShape& operator=(CompositeShape&& other) noexcept;
     ~CompositeShape() override;
 
-    void append(const Shape& shape);
-    void preappend(const Shape& shape);
-    void add(const Shape& shape, std::size_t index);
+    void append(const CloneableShape& shape);
+    void preappend(const CloneableShape& shape);
+    void add(const CloneableShape& shape, std::size_t index);
 
-    Shape& first();
-    const Shape& first() const;
-    Shape& last();
-    const Shape& last() const;
-    Shape& at(std::size_t index);
-    const Shape& at(std::size_t index) const;
-    Shape& get(std::size_t index);
-    const Shape& get(std::size_t index) const;
+    CloneableShape& first();
+    const CloneableShape& first() const;
+    CloneableShape& last();
+    const CloneableShape& last() const;
+    CloneableShape& at(std::size_t index);
+    const CloneableShape& at(std::size_t index) const;
+    CloneableShape& get(std::size_t index);
+    const CloneableShape& get(std::size_t index) const;
 
-    void remove(std::size_t index);
+    bool remove(std::size_t index) noexcept;
     void dropFirst();
     void dropLast();
     void clear();
@@ -42,12 +42,12 @@ namespace eliseev
     void move(double dx, double dy) override;
     void move(const point_t& pos) override;
     void scale(double k) override;
-    Shape* clone() const override;
+    CloneableShape* clone() const override;
 
   private:
-    Shape** shapes_;
+    CloneableShape** shapes_;
     std::size_t size_;
-    void insertClone(const Shape& shape, std::size_t index);
+    void insertClone(const CloneableShape& shape, std::size_t index);
     void swap(CompositeShape& other) noexcept;
   };
 }

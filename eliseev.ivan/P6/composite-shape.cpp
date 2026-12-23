@@ -1,6 +1,7 @@
 #include "composite-shape.hpp"
 
-#include <algorithm>
+#include <cmath>
+#include <geometry.hpp>
 #include <stdexcept>
 
 namespace eliseev
@@ -19,7 +20,7 @@ namespace eliseev
       return;
     }
 
-    Shape** new_shapes = new Shape*[other.size_];
+    CloneableShape** const new_shapes = new CloneableShape*[other.size_];
     std::size_t copied = 0;
     try
     {
@@ -64,12 +65,9 @@ namespace eliseev
   {
     if (this != &other)
     {
-      clear();
-      delete[] shapes_;
-      shapes_ = other.shapes_;
-      size_ = other.size_;
-      other.shapes_ = nullptr;
-      other.size_ = 0;
+      CompositeShape temp;
+      temp.swap(other);
+      swap(temp);
     }
     return *this;
   }
@@ -80,17 +78,17 @@ namespace eliseev
     delete[] shapes_;
   }
 
-  void CompositeShape::append(const Shape& shape)
+  void CompositeShape::append(const CloneableShape& shape)
   {
     insertClone(shape, size_);
   }
 
-  void CompositeShape::preappend(const Shape& shape)
+  void CompositeShape::preappend(const CloneableShape& shape)
   {
     insertClone(shape, 0);
   }
 
-  void CompositeShape::add(const Shape& shape, std::size_t index)
+  void CompositeShape::add(const CloneableShape& shape, std::size_t index)
   {
     if (index > size_)
     {
@@ -99,14 +97,14 @@ namespace eliseev
     insertClone(shape, index);
   }
 
-  void CompositeShape::insertClone(const Shape& shape, std::size_t index)
+  void CompositeShape::insertClone(const CloneableShape& shape, std::size_t index)
   {
-    Shape* new_shape = shape.clone();
-    Shape** new_shapes = nullptr;
+    CloneableShape* const new_shape = shape.clone();
+    CloneableShape** new_shapes = nullptr;
 
     try
     {
-      new_shapes = new Shape*[size_ + 1];
+      new_shapes = new CloneableShape*[size_ + 1];
     }
     catch (...)
     {
@@ -129,7 +127,7 @@ namespace eliseev
     ++size_;
   }
 
-  Shape& CompositeShape::first()
+  CloneableShape& CompositeShape::first()
   {
     if (empty())
     {
@@ -138,7 +136,7 @@ namespace eliseev
     return *shapes_[0];
   }
 
-  const Shape& CompositeShape::first() const
+  const CloneableShape& CompositeShape::first() const
   {
     if (empty())
     {
@@ -147,7 +145,7 @@ namespace eliseev
     return *shapes_[0];
   }
 
-  Shape& CompositeShape::last()
+  CloneableShape& CompositeShape::last()
   {
     if (empty())
     {
@@ -156,7 +154,7 @@ namespace eliseev
     return *shapes_[size_ - 1];
   }
 
-  const Shape& CompositeShape::last() const
+  const CloneableShape& CompositeShape::last() const
   {
     if (empty())
     {
@@ -165,7 +163,7 @@ namespace eliseev
     return *shapes_[size_ - 1];
   }
 
-  Shape& CompositeShape::at(std::size_t index)
+  CloneableShape& CompositeShape::at(std::size_t index)
   {
     if (index >= size_)
     {
@@ -174,7 +172,7 @@ namespace eliseev
     return *shapes_[index];
   }
 
-  const Shape& CompositeShape::at(std::size_t index) const
+  const CloneableShape& CompositeShape::at(std::size_t index) const
   {
     if (index >= size_)
     {
@@ -183,21 +181,21 @@ namespace eliseev
     return *shapes_[index];
   }
 
-  Shape& CompositeShape::get(std::size_t index)
+  CloneableShape& CompositeShape::get(std::size_t index)
   {
     return at(index);
   }
 
-  const Shape& CompositeShape::get(std::size_t index) const
+  const CloneableShape& CompositeShape::get(std::size_t index) const
   {
     return at(index);
   }
 
-  void CompositeShape::remove(std::size_t index)
+  bool CompositeShape::remove(std::size_t index) noexcept
   {
     if (index >= size_)
     {
-      throw std::out_of_range("CompositeShape::remove: index is out of range");
+      return false;
     }
 
     delete shapes_[index];
@@ -206,6 +204,7 @@ namespace eliseev
       shapes_[i - 1] = shapes_[i];
     }
     --size_;
+    return true;
   }
 
   void CompositeShape::dropFirst()
@@ -260,22 +259,12 @@ namespace eliseev
       throw std::logic_error("Cannot get frame rectangle of an empty CompositeShape");
     }
 
-    const rectangle_t first_frame = shapes_[0]->getFrameRect();
-    double min_x = first_frame.pos.x - first_frame.width / 2.0;
-    double max_x = first_frame.pos.x + first_frame.width / 2.0;
-    double min_y = first_frame.pos.y - first_frame.height / 2.0;
-    double max_y = first_frame.pos.y + first_frame.height / 2.0;
-
+    rectangle_t frame = shapes_[0]->getFrameRect();
     for (std::size_t i = 1; i < size_; ++i)
     {
-      const rectangle_t frame = shapes_[i]->getFrameRect();
-      min_x = std::min(min_x, frame.pos.x - frame.width / 2.0);
-      max_x = std::max(max_x, frame.pos.x + frame.width / 2.0);
-      min_y = std::min(min_y, frame.pos.y - frame.height / 2.0);
-      max_y = std::max(max_y, frame.pos.y + frame.height / 2.0);
+      frame = joinFrames(frame, shapes_[i]->getFrameRect());
     }
-
-    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
+    return frame;
   }
 
   void CompositeShape::move(double dx, double dy)
@@ -298,7 +287,7 @@ namespace eliseev
 
   void CompositeShape::scale(double k)
   {
-    if (k <= 0.0)
+    if (k <= 0.0 || !std::isfinite(k))
     {
       throw std::invalid_argument("Scale factor must be positive");
     }
@@ -310,21 +299,22 @@ namespace eliseev
     const point_t center = getFrameRect().pos;
     for (std::size_t i = 0; i < size_; ++i)
     {
-      const point_t old_pos = shapes_[i]->getFrameRect().pos;
-      shapes_[i]->move(center);
-      shapes_[i]->scale(k);
-      shapes_[i]->move((old_pos.x - center.x) * k, (old_pos.y - center.y) * k);
+      scaleShape(*shapes_[i], center, k);
     }
   }
 
-  Shape* CompositeShape::clone() const
+  CloneableShape* CompositeShape::clone() const
   {
     return new CompositeShape(*this);
   }
 
   void CompositeShape::swap(CompositeShape& other) noexcept
   {
-    std::swap(shapes_, other.shapes_);
-    std::swap(size_, other.size_);
+    CloneableShape** const temp = shapes_;
+    const std::size_t count = size_;
+    shapes_ = other.shapes_;
+    size_ = other.size_;
+    other.shapes_ = temp;
+    other.size_ = count;
   }
 }

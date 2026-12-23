@@ -1,7 +1,7 @@
 #ifndef SHAPE_HPP
 #define SHAPE_HPP
 
-#include "base-types.hpp"
+#include <base-types.hpp>
 
 namespace eliseev
 {
@@ -14,7 +14,6 @@ namespace eliseev
     virtual void move(double dx, double dy) = 0;
     virtual void move(const point_t& pos) = 0;
     virtual void scale(double k) = 0;
-    virtual Shape* clone() const = 0;
   };
 }
 

@@ -1,7 +1,7 @@
 #ifndef SHAPES_HPP
 #define SHAPES_HPP
 
-#include "shape.hpp"
+#include <shape.hpp>
 
 namespace eliseev
 {
@@ -14,7 +14,6 @@ namespace eliseev
     void move(double dx, double dy) override;
     void move(const point_t& pos) override;
     void scale(double k) override;
-    Shape* clone() const override;
 
   private:
     double width_;
@@ -31,7 +30,6 @@ namespace eliseev
     void move(double dx, double dy) override;
     void move(const point_t& pos) override;
     void scale(double k) override;
-    Shape* clone() const override;
 
   private:
     double rx_;
@@ -42,16 +40,15 @@ namespace eliseev
   class Regular: public Shape
   {
   public:
-    Regular(int angles, double radius, const point_t& pos);
+    Regular(double angles, double radius, const point_t& pos);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(double dx, double dy) override;
     void move(const point_t& pos) override;
     void scale(double k) override;
-    Shape* clone() const override;
 
   private:
-    int angles_;
+    double angles_;
     double radius_;
     point_t pos_;
   };
