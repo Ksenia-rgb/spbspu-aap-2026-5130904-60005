@@ -3,6 +3,8 @@
 
 namespace eliseev
 {
+  const double TWO = 2.0;
+
   struct point_t
   {
     double x;
