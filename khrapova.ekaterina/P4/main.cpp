@@ -100,7 +100,7 @@ namespace khrapova
       if (length + 1 >= memory)
       {
         const size_t new_memory = memory * 2;
-        char *new_buffer = allocate(new_memory);
+        char *const new_buffer = allocate(new_memory);
         if (new_buffer == nullptr)
         {
           delete[] buffer;
