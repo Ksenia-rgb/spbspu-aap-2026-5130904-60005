@@ -74,37 +74,41 @@ namespace denisevich {
 
 int main()
 {
-  const int nul = 0;
-  const int one = 1;
   const char defline[] = "def ghk";
   std::size_t size = 0;
   char* line = nullptr;
   char* result = nullptr;
   char* result2 = nullptr;
-  const int resultsize = 27;
+  const std::size_t resultsize = 27;
+
   try {
     line = denisevich::reading(size);
     result = new char[resultsize]();
-    result2 = new char[std::strlen(line) + 1]();
+    result2 = new char[denisevich::length(line) + 1]();
   } catch (const std::bad_alloc&) {
-    std::cerr << "Memory allocation failed" << "\n";
+    std::cerr << "Memory allocation failed\n";
     delete[] line;
     delete[] result;
     delete[] result2;
-    return one;
+    return 1;
   }
+
   if (line[0] == '\0' && std::cin.eof()) {
     std::cerr << "Input is empty\n";
     delete[] line;
     delete[] result;
     delete[] result2;
-    return one;
+    return 1;
   }
+
   result = denisevich::unitelatin(line, defline, result);
-  result2 = new char[denisevich::length(line) + 1]();
+  result2 = denisevich::removelatin(line, result2);
+
   std::cout << result << "\n" << result2 << "\n";
+
   delete[] line;
   delete[] result;
   delete[] result2;
-  return nul;
+
+  return 0;
 }
