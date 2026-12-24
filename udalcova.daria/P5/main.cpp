@@ -108,7 +108,10 @@ int main()
   {
     udalcova::Rectangle rect(4, 2, {1, 2});
     udalcova::Square square({-2, 3}, 3);
-    udalcova::Bubble bubble({1, 6}, {1.5, 6.5}, 2);
+    constexpr udalcova::point_t bubblePos{1.0, 6.0};
+    constexpr udalcova::point_t bubbleCenter{1.5, 6.5};
+    constexpr double bubbleRadius = 2.0;
+    udalcova::Bubble bubble(bubblePos, bubbleCenter, bubbleRadius);
 
     udalcova::Shape * const shapes[3] = {&rect, &square, &bubble};
     const char * const names[3] = {"R", "S", "B"};
