@@ -1,8 +1,8 @@
 #ifndef BUBBLE_HPP
 #define BUBBLE_HPP
 
-#include "../base-types.hpp"
-#include "../shape.hpp"
+#include "base-types.hpp"
+#include "shape.hpp"
 
 namespace udalcova
 {

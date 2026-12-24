@@ -1,15 +1,15 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
+#ifndef SQUARE_HPP
+#define SQUARE_HPP
 
-#include "../base-types.hpp"
-#include "../shape.hpp"
+#include "base-types.hpp"
+#include "shape.hpp"
 
 namespace udalcova
 {
-  class Rectangle final: public Shape
+  class Square final: public Shape
   {
   public:
-    Rectangle(double width, double height, const point_t & pos);
+    Square(const point_t & pos, double side);
 
     double getArea() const noexcept override;
     rectangle_t getFrameRect() const noexcept override;
@@ -18,9 +18,8 @@ namespace udalcova
     void scale(double k) override;
 
   private:
-    double width_;
-    double height_;
     point_t pos_;
+    double side_;
   };
 }
 
