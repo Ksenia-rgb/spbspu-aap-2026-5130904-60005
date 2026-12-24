@@ -87,7 +87,7 @@ namespace udalcova
   }
 
   void printAll(
-    std::ostream & out, const Shape * const * const shapes, const char * const * const names, const std::size_t count)
+      std::ostream & out, const Shape * const * const shapes, const char * const * const names, const std::size_t count)
   {
     for (std::size_t i = 0; i < count; ++i)
     {

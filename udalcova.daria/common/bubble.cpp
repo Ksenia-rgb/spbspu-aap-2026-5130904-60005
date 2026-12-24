@@ -14,7 +14,7 @@ udalcova::Bubble::Bubble(const point_t & pos, const point_t & circle, const doub
   radius_(radius)
 {
   if (!std::isfinite(pos_.x) || !std::isfinite(pos_.y) || !std::isfinite(circle_.x) || !std::isfinite(circle_.y)
-    || !std::isfinite(radius_))
+      || !std::isfinite(radius_))
   {
     throw std::invalid_argument("Wrong bubble");
   }
