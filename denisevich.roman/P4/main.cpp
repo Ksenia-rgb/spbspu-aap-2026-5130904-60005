@@ -7,7 +7,8 @@ namespace denisevich {
   std::size_t length(const char* str)
   {
     std::size_t i = 0;
-    while (str[i] != '\0') {
+    while (str[i] != '\0')
+    {
         ++i;
     }
     return i;
