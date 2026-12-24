@@ -88,38 +88,39 @@ namespace udalcova {
     printRect(out, totalFrame(shapes, count));
     out << "\n";
   }
+}
 
-  int main()
-  {
-    try {
-      udalcova::Rectangle rect(4, 2, {1, 2});
-      udalcova::Square square({-2, 3}, 3);
-      udalcova::Bubble bubble({1, 6}, {1.5, 6.5}, 2);
+int main()
+{
+  try {
+    udalcova::Rectangle rect(4, 2, {1, 2});
+    udalcova::Square square({-2, 3}, 3);
+    udalcova::Bubble bubble({1, 6}, {1.5, 6.5}, 2);
 
-      udalcova::Shape *const shapes[3] = {&rect, &square, &bubble};
-      const char *const names[3] = {"R", "S", "B"};
+    udalcova::Shape *const shapes[3] = {&rect, &square, &bubble};
+    const char *const names[3] = {"R", "S", "B"};
 
-      std::cout << "Before:\n";
-      udalcova::printAll(std::cout, shapes, names, 3);
-      std::cout << "Enter x, y and scale:\n";
+    std::cout << "Before:\n";
+    udalcova::printAll(std::cout, shapes, names, 3);
+    std::cout << "Enter x, y and scale:\n";
 
-      udalcova::point_t point{0, 0};
-      double k = 0;
-      if (!(std::cin >> point.x >> point.y >> k)) {
-        std::cerr << "Input error\n";
-        return 1;
-      }
-      if (!std::isfinite(point.x) || !std::isfinite(point.y) || !std::isfinite(k) || k <= 0) {
-        std::cerr << "Wrong scale\n";
-        return 1;
-      }
-
-      udalcova::scaleAll(shapes, 3, point, k);
-      std::cout << "After:\n";
-      udalcova::printAll(std::cout, shapes, names, 3);
-    } catch (const std::exception &err) {
-      std::cerr << err.what() << "\n";
+    udalcova::point_t point{0, 0};
+    double k = 0;
+    if (!(std::cin >> point.x >> point.y >> k)) {
+      std::cerr << "Input error\n";
       return 1;
     }
-    return 0;
+    if (!std::isfinite(point.x) || !std::isfinite(point.y) || !std::isfinite(k) || k <= 0) {
+      std::cerr << "Wrong scale\n";
+      return 1;
+    }
+
+    udalcova::scaleAll(shapes, 3, point, k);
+    std::cout << "After:\n";
+    udalcova::printAll(std::cout, shapes, names, 3);
+  } catch (const std::exception &err) {
+    std::cerr << err.what() << "\n";
+    return 1;
   }
+  return 0;
+}
