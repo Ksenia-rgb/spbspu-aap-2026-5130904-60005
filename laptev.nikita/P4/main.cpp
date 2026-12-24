@@ -5,6 +5,11 @@
 #include <new>
 
 namespace laptev {
+  const std::size_t INITIAL_CAPACITY = 16;
+  const char* const INPUT_MEMORY_ERROR = "Error: Failed to allocate memory.";
+  const char* const EMPTY_INPUT_ERROR = "Error: Empty input.";
+  const char* const RESULT_MEMORY_ERROR = "Error: Failed to allocate memory for results.";
+
   std::size_t latRmv(const char* src, char* dest)
   {
     std::size_t j = 0;
@@ -32,7 +37,6 @@ namespace laptev {
 
   char* readLine(std::size_t* out_len)
   {
-    const std::size_t INITIAL_CAPACITY = 16;
     std::size_t capacity = INITIAL_CAPACITY;
     std::size_t length = 0;
 
@@ -71,13 +75,13 @@ int main()
   char* const input = laptev::readLine(&length);
 
   if (!input) {
-    std::cerr << "Error: Failed to allocate memory." << std::endl;
+    std::cerr << laptev::INPUT_MEMORY_ERROR << std::endl;
     return EXIT_FAILURE;
   }
 
   if (length == 0) {
     delete[] input;
-    std::cerr << "Error: Empty input." << std::endl;
+    std::cerr << laptev::EMPTY_INPUT_ERROR << std::endl;
     return EXIT_FAILURE;
   }
 
@@ -88,7 +92,7 @@ int main()
     delete[] input;
     delete[] res1;
     delete[] res2;
-    std::cerr << "Error: Failed to allocate memory for results." << std::endl;
+    std::cerr << laptev::RESULT_MEMORY_ERROR << std::endl;
     return EXIT_FAILURE;
   }
 
