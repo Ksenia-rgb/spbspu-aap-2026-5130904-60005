@@ -4,6 +4,14 @@
 #include <cctype>
 
 namespace denisevich {
+  std::size_t length(const char* str)
+  {
+    std::size_t i = 0;
+    while (str[i] != '\0') {
+        ++i;
+    }
+    return i;
+  }
   char* removelatin(const char* string, char* buffer)
   {
     std::size_t j = 0;
@@ -66,6 +74,8 @@ namespace denisevich {
 
 int main()
 {
+  const int nul = 0;
+  const int one = 1;
   const char defline[] = "def ghk";
   std::size_t size = 0;
   char* line = nullptr;
@@ -81,20 +91,20 @@ int main()
     delete[] line;
     delete[] result;
     delete[] result2;
-    return 1;
+    return one;
   }
   if (line[0] == '\0' && std::cin.eof()) {
     std::cerr << "Input is empty\n";
     delete[] line;
     delete[] result;
     delete[] result2;
-    return 1;
+    return one;
   }
   result = denisevich::unitelatin(line, defline, result);
-  result2 = denisevich::removelatin(line, result2);
+  result2 = new char[denisevich::length(line) + 1]();
   std::cout << result << "\n" << result2 << "\n";
   delete[] line;
   delete[] result;
   delete[] result2;
-  return 0;
+  return nul;
 }
