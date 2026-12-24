@@ -1,8 +1,6 @@
 #include <cctype>
 #include <cstddef>
-#include <cstring>
 #include <iostream>
-#include <new>
 
 namespace khrapova
 {
@@ -13,41 +11,54 @@ namespace khrapova
   const size_t alphabet_size = 26;
   const size_t initial_memory = 16;
 
-  char *appendDigits(char *dest, const char *src)
+  size_t getLength(const char *s)
   {
-    size_t len = std::strlen(dest);
-    for (size_t i = 0; src[i] != '\0'; ++i)
+    size_t length = 0;
+    while (s[length] != '\0')
     {
-      if (std::isdigit(static_cast< unsigned char >(src[i])))
-      {
-        dest[len++] = src[i];
-      }
+      ++length;
     }
-    dest[len] = '\0';
-    return dest;
+    return length;
   }
 
-  void markLetters(bool *seen, const char *s)
+  char *appendDigits(char *dest, const char *src1, const char *src2)
   {
-    for (size_t i = 0; s[i] != '\0'; ++i)
+    size_t len = 0;
+    for (size_t i = 0; src1[i] != '\0'; ++i)
     {
-      const unsigned char c = static_cast< unsigned char >(s[i]);
-      if (std::isalpha(c))
+      dest[len++] = src1[i];
+    }
+    for (size_t i = 0; src2[i] != '\0'; ++i)
+    {
+      if (std::isdigit(static_cast< unsigned char >(src2[i])))
       {
-        const int idx = std::tolower(c) - 'a';
-        if (idx >= 0 && static_cast< size_t >(idx) < alphabet_size)
-        {
-          seen[idx] = true;
-        }
+        dest[len++] = src2[i];
       }
     }
+
+    dest[len] = '\0';
+    return dest;
   }
 
   char *makeLatinUnion(char *dest, const char *src1, const char *src2)
   {
     bool seen[alphabet_size] = {};
-    markLetters(seen, src1);
-    markLetters(seen, src2);
+    const char *const sources[] = {src1, src2};
+    for (size_t k = 0; k < 2; ++k)
+    {
+      for (size_t i = 0; sources[k][i] != '\0'; ++i)
+      {
+        const unsigned char c = static_cast< unsigned char >(sources[k][i]);
+        if (std::isalpha(c))
+        {
+          const int idx = std::tolower(c) - 'a';
+          if (idx >= 0 && static_cast< size_t >(idx) < alphabet_size)
+          {
+            seen[idx] = true;
+          }
+        }
+      }
+    }
     size_t n = 0;
     for (size_t i = 0; i < alphabet_size; ++i)
     {
@@ -60,59 +71,56 @@ namespace khrapova
     return dest;
   }
 
-  char *readString(std::istream &in)
-  {
-    size_t memory = initial_memory;
-    size_t length = 0;
-    char *buffer = nullptr;
-
-    try
-    {
-      buffer = new char[memory];
-    }
-    catch (const std::bad_alloc &)
-    {
-      return nullptr;
-    }
-
-    char c = 0;
-    while (in.get(c) && c != '\n')
-    {
-      if (length + 1 >= memory)
-      {
-        const size_t new_memory = memory * 2;
-        char *new_buffer = nullptr;
-        try
-        {
-          new_buffer = new char[new_memory];
-        }
-        catch (const std::bad_alloc &)
-        {
-          delete[] buffer;
-          return nullptr;
-        }
-        std::memcpy(new_buffer, buffer, length);
-        delete[] buffer;
-        buffer = new_buffer;
-        memory = new_memory;
-      }
-      buffer[length++] = c;
-    }
-
-    buffer[length] = '\0';
-    return buffer;
-  }
-
   char *allocate(size_t n)
   {
     try
     {
       return new char[n];
     }
-    catch (const std::bad_alloc &)
+    catch (...)
     {
       return nullptr;
     }
+  }
+
+  char *readString(std::istream &in)
+  {
+    size_t memory = initial_memory;
+    size_t length = 0;
+    char *buffer = allocate(memory);
+    if (buffer == nullptr)
+    {
+      return nullptr;
+    }
+
+    in >> std::noskipws;
+    char c = 0;
+    while (in >> c && c != '\n')
+    {
+      if (length + 1 >= memory)
+      {
+        const size_t new_memory = memory * 2;
+        char *new_buffer = allocate(new_memory);
+        if (new_buffer == nullptr)
+        {
+          delete[] buffer;
+          in >> std::skipws;
+          return nullptr;
+        }
+        for (size_t i = 0; i < length; ++i)
+        {
+          new_buffer[i] = buffer[i];
+        }
+        delete[] buffer;
+        buffer = new_buffer;
+        memory = new_memory;
+      }
+      buffer[length++] = c;
+    }
+    in >> std::skipws;
+
+    buffer[length] = '\0';
+    return buffer;
   }
 
   int process(std::istream &in, std::ostream &out, std::ostream &err)
@@ -133,7 +141,7 @@ namespace khrapova
       return input_error_code;
     }
 
-    char *const result16 = allocate(std::strlen(main_string) + std::strlen(second16) + 1);
+    char *const result16 = allocate(getLength(main_string) + getLength(second16) + 1);
     char *const result20 = allocate(alphabet_size + 1);
     if (result16 == nullptr || result20 == nullptr)
     {
@@ -144,8 +152,7 @@ namespace khrapova
       return memory_error_code;
     }
 
-    std::strcpy(result16, main_string);
-    appendDigits(result16, second16);
+    appendDigits(result16, main_string, second16);
     makeLatinUnion(result20, main_string, second20);
 
     out << result20 << '\n';
