@@ -73,6 +73,8 @@ namespace denisevich {
 
 int main()
 {
+  const int one = 1;
+  const int nul = 0;
   const char defline[] = "def ghk";
   std::size_t size = 0;
   char *line = nullptr;
@@ -89,7 +91,7 @@ int main()
     delete[] line;
     delete[] result;
     delete[] result2;
-    return 1;
+    return one;
   }
 
   if (line[0] == '\0' && std::cin.eof()) {
@@ -97,7 +99,7 @@ int main()
     delete[] line;
     delete[] result;
     delete[] result2;
-    return 1;
+    return one;
   }
 
   result = denisevich::unitelatin(line, defline, result);
@@ -109,5 +111,5 @@ int main()
   delete[] result;
   delete[] result2;
 
-  return 0;
+  return nul;
 }
