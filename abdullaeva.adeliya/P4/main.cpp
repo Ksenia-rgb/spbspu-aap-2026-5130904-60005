@@ -1,12 +1,20 @@
 #include <cctype>
 #include <cstddef>
 #include <cstdlib>
-#include <cstring>
 #include <iostream>
 
 namespace abdullaeva {
 
   const int alloc_error_code = 1;
+
+  std::size_t getLength(const char * str) noexcept
+  {
+    std::size_t length = 0;
+    while (str[length] != '\0') {
+      ++length;
+    }
+    return length;
+  }
 
   char * readLine(std::istream & in)
   {
@@ -22,11 +30,15 @@ namespace abdullaeva {
     while (in.get(symbol) && symbol != '\n') {
       if (length + 1 >= capacity) {
         const std::size_t new_capacity = capacity * growth_factor;
-        char * const tmp = static_cast< char * >(std::realloc(buffer, new_capacity));
+        char * const tmp = static_cast< char * >(std::malloc(new_capacity));
         if (tmp == nullptr) {
           std::free(buffer);
           return nullptr;
         }
+        for (std::size_t i = 0; i < length; ++i) {
+          tmp[i] = buffer[i];
+        }
+        std::free(buffer);
         buffer = tmp;
         capacity = new_capacity;
       }
@@ -85,8 +97,8 @@ int main()
     return abdullaeva::alloc_error_code;
   }
 
-  char * const no_digits = static_cast< char * >(std::malloc(std::strlen(input) + 1));
-  const std::size_t unique_size = std::strlen(input) + std::strlen(second) + 1;
+  char * const no_digits = static_cast< char * >(std::malloc(abdullaeva::getLength(input) + 1));
+  const std::size_t unique_size = abdullaeva::getLength(input) + abdullaeva::getLength(second) + 1;
   char * const unique = static_cast< char * >(std::malloc(unique_size));
   if (no_digits == nullptr || unique == nullptr) {
     std::cerr << "memory allocation error\n";
