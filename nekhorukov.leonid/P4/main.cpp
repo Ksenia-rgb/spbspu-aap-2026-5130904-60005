@@ -18,7 +18,7 @@ namespace nekhorukov
   const std::size_t kAlphabetSize = 256;
   const char kSecondString[] = "abc ef";
 
-  char * readLine(std::istream & in, std::size_t * length)
+  char * readLine(std::istream & in, std::size_t & length)
   {
     std::size_t capacity = kInitialCapacity;
     char * buffer = static_cast< char * >(std::malloc(capacity));
@@ -32,7 +32,8 @@ namespace nekhorukov
     {
       if (size + 1 >= capacity)
       {
-        if (capacity > std::numeric_limits< std::size_t >::max() / kGrowthFactor)
+        const std::size_t max_capacity = std::numeric_limits< std::size_t >::max() / kGrowthFactor;
+        if (capacity > max_capacity)
         {
           std::free(buffer);
           return nullptr;
@@ -56,7 +57,7 @@ namespace nekhorukov
       ++size;
     }
     buffer[size] = '\0';
-    *length = size;
+    length = size;
     return buffer;
   }
 
@@ -103,7 +104,7 @@ namespace nekhorukov
   int process(std::istream & in, std::ostream & out, std::ostream & err)
   {
     std::size_t length = 0;
-    char * const input = readLine(in, &length);
+    char * const input = readLine(in, length);
     if (input == nullptr)
     {
       err << "memory allocation error\n";
