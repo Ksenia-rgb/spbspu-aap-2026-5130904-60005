@@ -14,6 +14,7 @@ namespace poddubnyj {
   bool checkLowerTriangular(const int *matrix, std::size_t cols, std::size_t size);
   void reduceSpiralMatrix(int *matrix, std::size_t rows, std::size_t cols);
   void writeMatrix(std::ostream &out, const int *matrix, std::size_t rows, std::size_t cols);
+  void processMatrix(std::istream &input, std::ostream &output, int *matrix, std::size_t rows, std::size_t cols);
 }
 
 void poddubnyj::readMatrix(std::istream &input, int *matrix, std::size_t n)
@@ -102,6 +103,40 @@ void poddubnyj::writeMatrix(std::ostream &out, const int *matrix, std::size_t ro
   }
 }
 
+void poddubnyj::processMatrix(
+    std::istream &input, std::ostream &output, int *matrix, std::size_t rows, std::size_t cols)
+{
+  const std::size_t total = rows * cols;
+  if (total > 0) {
+    poddubnyj::readMatrix(input, matrix, total);
+  } else {
+    char extra = 0;
+    if (input >> extra) {
+      throw std::invalid_argument("extra data after matrix");
+    }
+  }
+
+  std::size_t size = 0;
+  if (rows < cols) {
+    size = rows;
+  } else {
+    size = cols;
+  }
+
+  const bool is_lower = poddubnyj::checkLowerTriangular(matrix, cols, size);
+  if (is_lower) {
+    output << "true\n";
+  } else {
+    output << "false\n";
+  }
+
+  if (total > 0) {
+    poddubnyj::reduceSpiralMatrix(matrix, rows, cols);
+  }
+
+  poddubnyj::writeMatrix(output, matrix, rows, cols);
+}
+
 int main(int argc, char **argv)
 {
   if (argc != 4) {
@@ -115,7 +150,7 @@ int main(int argc, char **argv)
     return poddubnyj::INCORRECT_ARGS;
   }
 
-  const int modeNum = mode[0] - '0';
+  const int mode_num = mode[0] - '0';
 
   std::ifstream input{argv[2]};
   if (!input) {
@@ -129,88 +164,59 @@ int main(int argc, char **argv)
     return poddubnyj::INCORRECT_ARGS;
   }
 
-  long long rowsLL = 0;
-  long long colsLL = 0;
-  if (!(input >> rowsLL >> colsLL) || rowsLL < 0 || colsLL < 0) {
+  long long rows_ll = 0;
+  long long cols_ll = 0;
+  if (!(input >> rows_ll >> cols_ll) || rows_ll < 0 || cols_ll < 0) {
     std::cerr << "error: incorrect matrix\n";
     return poddubnyj::INCORRECT_MATRIX;
   }
 
-  const std::size_t rows = static_cast< std::size_t >(rowsLL);
-  const std::size_t cols = static_cast< std::size_t >(colsLL);
+  const std::size_t rows = static_cast< std::size_t >(rows_ll);
+  const std::size_t cols = static_cast< std::size_t >(cols_ll);
 
-  const std::size_t maxSize = std::numeric_limits< std::size_t >::max();
-  if (cols != 0 && rows > maxSize / cols) {
+  const std::size_t max_size = std::numeric_limits< std::size_t >::max();
+  if (cols != 0 && rows > max_size / cols) {
     std::cerr << "error: matrix too large\n";
     return poddubnyj::INCORRECT_MATRIX;
   }
 
   const std::size_t total = rows * cols;
 
-  int fixedMatrix[poddubnyj::FIXED_SIZE] = {};
-  int *matrix = nullptr;
-  bool dynamic = false;
-
-  if (modeNum == poddubnyj::FIXED_MODE) {
+  if (mode_num == poddubnyj::FIXED_MODE) {
     if (total > poddubnyj::FIXED_SIZE) {
       std::cerr << "error: matrix too large for fixed mode\n";
       return poddubnyj::INCORRECT_MATRIX;
     }
 
-    matrix = fixedMatrix;
-  } else {
-    if (total > 0) {
-      try {
-        matrix = new int[total];
-        dynamic = true;
-      } catch (const std::bad_alloc &) {
-        std::cerr << "error: cannot allocate matrix\n";
-        return poddubnyj::INCORRECT_MATRIX;
-      }
+    int fixed_matrix[poddubnyj::FIXED_SIZE] = {};
+    try {
+      poddubnyj::processMatrix(input, output, fixed_matrix, rows, cols);
+    } catch (const std::invalid_argument &e) {
+      std::cerr << "error: " << e.what() << '\n';
+      return poddubnyj::INCORRECT_MATRIX;
+    }
+
+    return 0;
+  }
+
+  int *matrix = nullptr;
+  if (total > 0) {
+    try {
+      matrix = new int[total];
+    } catch (const std::bad_alloc &) {
+      std::cerr << "error: cannot allocate matrix\n";
+      return poddubnyj::INCORRECT_MATRIX;
     }
   }
 
   try {
-    if (total > 0) {
-      poddubnyj::readMatrix(input, matrix, total);
-    } else {
-      char extra = 0;
-      if (input >> extra) {
-        throw std::invalid_argument("extra data after matrix");
-      }
-    }
+    poddubnyj::processMatrix(input, output, matrix, rows, cols);
   } catch (const std::invalid_argument &e) {
-    if (dynamic) {
-      delete[] matrix;
-    }
-
+    delete[] matrix;
     std::cerr << "error: " << e.what() << '\n';
     return poddubnyj::INCORRECT_MATRIX;
   }
 
-  std::size_t size = 0;
-  if (rows < cols) {
-    size = rows;
-  } else {
-    size = cols;
-  }
-
-  const bool isLower = poddubnyj::checkLowerTriangular(matrix, cols, size);
-  if (isLower) {
-    output << "true\n";
-  } else {
-    output << "false\n";
-  }
-
-  if (total > 0) {
-    poddubnyj::reduceSpiralMatrix(matrix, rows, cols);
-  }
-
-  poddubnyj::writeMatrix(output, matrix, rows, cols);
-
-  if (dynamic) {
-    delete[] matrix;
-  }
-
+  delete[] matrix;
   return 0;
 }
