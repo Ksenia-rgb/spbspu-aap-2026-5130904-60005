@@ -9,6 +9,7 @@ namespace nekhorukov
   enum ErrorCode
   {
     kSuccess = 0,
+    kInputError = 1,
     kMemoryError = 1
   };
 
@@ -17,7 +18,7 @@ namespace nekhorukov
   const std::size_t kAlphabetSize = 256;
   const char kSecondString[] = "abc ef";
 
-  char * readLine(std::istream & in, std::size_t * length)
+  char * readLine(std::istream & in, std::size_t & length)
   {
     std::size_t capacity = kInitialCapacity;
     char * buffer = static_cast< char * >(std::malloc(capacity));
@@ -31,13 +32,14 @@ namespace nekhorukov
     {
       if (size + 1 >= capacity)
       {
-        if (capacity > std::numeric_limits< std::size_t >::max() / kGrowthFactor)
+        const std::size_t max_capacity = std::numeric_limits< std::size_t >::max() / kGrowthFactor;
+        if (capacity > max_capacity)
         {
           std::free(buffer);
           return nullptr;
         }
         const std::size_t new_capacity = capacity * kGrowthFactor;
-        char * new_buffer = static_cast< char * >(std::malloc(new_capacity));
+        char * const new_buffer = static_cast< char * >(std::malloc(new_capacity));
         if (new_buffer == nullptr)
         {
           std::free(buffer);
@@ -55,7 +57,7 @@ namespace nekhorukov
       ++size;
     }
     buffer[size] = '\0';
-    *length = size;
+    length = size;
     return buffer;
   }
 
@@ -102,14 +104,20 @@ namespace nekhorukov
   int process(std::istream & in, std::ostream & out, std::ostream & err)
   {
     std::size_t length = 0;
-    char * input = readLine(in, &length);
+    char * const input = readLine(in, length);
     if (input == nullptr)
     {
       err << "memory allocation error\n";
       return kMemoryError;
     }
-    char * uncommon = static_cast< char * >(std::malloc(kAlphabetSize + 1));
-    char * without_digits = static_cast< char * >(std::malloc(length + 1));
+    if (length == 0 && !in)
+    {
+      err << "empty input\n";
+      std::free(input);
+      return kInputError;
+    }
+    char * const uncommon = static_cast< char * >(std::malloc(kAlphabetSize + 1));
+    char * const without_digits = static_cast< char * >(std::malloc(length + 1));
     if (uncommon == nullptr || without_digits == nullptr)
     {
       err << "memory allocation error\n";
