@@ -2,123 +2,127 @@
 
 #include <utility>
 
+#include "base-types.hpp"
 #include "shape-utils.hpp"
 
-PolymorphicCompositeShape::PolymorphicCompositeShape(const CompositeShape& shapes):
-  shapes_(shapes)
-{}
-
-PolymorphicCompositeShape::PolymorphicCompositeShape(CompositeShape&& shapes) noexcept:
-  shapes_(std::move(shapes))
-{}
-
-double PolymorphicCompositeShape::getArea() const
+namespace laptev
 {
-  return shapes_.getArea();
-}
+  PolymorphicCompositeShape::PolymorphicCompositeShape(const CompositeShape& shapes):
+    shapes_(shapes)
+  {}
 
-rectangle_t PolymorphicCompositeShape::getFrameRect() const
-{
-  return shapes_.getFrameRect();
-}
+  PolymorphicCompositeShape::PolymorphicCompositeShape(CompositeShape&& shapes) noexcept:
+    shapes_(std::move(shapes))
+  {}
 
-void PolymorphicCompositeShape::move(const point_t& pos)
-{
-  const point_t center = shapes_.getFrameRect().pos;
-  move(pos.x - center.x, pos.y - center.y);
-}
-
-void PolymorphicCompositeShape::move(double dx, double dy)
-{
-  for (std::size_t i = 0; i < shapes_.size(); ++i)
+  double PolymorphicCompositeShape::getArea() const
   {
-    shapes_.get(i).move(dx, dy);
+    return shapes_.getArea();
   }
-}
 
-void PolymorphicCompositeShape::scale(double k)
-{
-  requirePositive(k, "PolymorphicCompositeShape: scaling factor must be finite and positive");
-
-  const point_t center = shapes_.getFrameRect().pos;
-
-  for (std::size_t i = 0; i < shapes_.size(); ++i)
+  rectangle_t PolymorphicCompositeShape::getFrameRect() const
   {
-    scaleShapeRelativeToPoint(shapes_.get(i), center, k);
+    return shapes_.getFrameRect();
   }
-}
 
-PolymorphicCompositeShape* PolymorphicCompositeShape::clone() const
-{
-  return new PolymorphicCompositeShape(*this);
-}
+  void PolymorphicCompositeShape::move(const point_t& pos)
+  {
+    const point_t center = shapes_.getFrameRect().pos;
+    move(pos.x - center.x, pos.y - center.y);
+  }
 
-Shape& PolymorphicCompositeShape::first()
-{
-  return shapes_.first();
-}
+  void PolymorphicCompositeShape::move(double dx, double dy)
+  {
+    for (std::size_t i = 0; i < shapes_.size(); ++i)
+    {
+      shapes_.get(i).move(dx, dy);
+    }
+  }
 
-const Shape& PolymorphicCompositeShape::first() const
-{
-  return shapes_.first();
-}
+  void PolymorphicCompositeShape::scale(double k)
+  {
+    requirePositive(k, "PolymorphicCompositeShape: scaling factor must be finite and positive");
 
-Shape& PolymorphicCompositeShape::last()
-{
-  return shapes_.last();
-}
+    const point_t center = shapes_.getFrameRect().pos;
 
-const Shape& PolymorphicCompositeShape::last() const
-{
-  return shapes_.last();
-}
+    for (std::size_t i = 0; i < shapes_.size(); ++i)
+    {
+      scaleShapeRelativeToPoint(shapes_.get(i), center, k);
+    }
+  }
 
-Shape& PolymorphicCompositeShape::at(std::size_t index)
-{
-  return shapes_.at(index);
-}
+  PolymorphicCompositeShape* PolymorphicCompositeShape::clone() const
+  {
+    return new PolymorphicCompositeShape(*this);
+  }
 
-const Shape& PolymorphicCompositeShape::at(std::size_t index) const
-{
-  return shapes_.at(index);
-}
+  Shape& PolymorphicCompositeShape::first()
+  {
+    return shapes_.first();
+  }
 
-Shape& PolymorphicCompositeShape::get(std::size_t index)
-{
-  return shapes_.get(index);
-}
+  const Shape& PolymorphicCompositeShape::first() const
+  {
+    return shapes_.first();
+  }
 
-const Shape& PolymorphicCompositeShape::get(std::size_t index) const
-{
-  return shapes_.get(index);
-}
+  Shape& PolymorphicCompositeShape::last()
+  {
+    return shapes_.last();
+  }
 
-void PolymorphicCompositeShape::remove(std::size_t index)
-{
-  shapes_.remove(index);
-}
+  const Shape& PolymorphicCompositeShape::last() const
+  {
+    return shapes_.last();
+  }
 
-void PolymorphicCompositeShape::dropFirst()
-{
-  shapes_.dropFirst();
-}
+  Shape& PolymorphicCompositeShape::at(std::size_t index)
+  {
+    return shapes_.at(index);
+  }
 
-void PolymorphicCompositeShape::dropLast()
-{
-  shapes_.dropLast();
-}
+  const Shape& PolymorphicCompositeShape::at(std::size_t index) const
+  {
+    return shapes_.at(index);
+  }
 
-void PolymorphicCompositeShape::clear() noexcept
-{
-  shapes_.clear();
-}
+  Shape& PolymorphicCompositeShape::get(std::size_t index)
+  {
+    return shapes_.get(index);
+  }
 
-std::size_t PolymorphicCompositeShape::size() const noexcept
-{
-  return shapes_.size();
-}
+  const Shape& PolymorphicCompositeShape::get(std::size_t index) const
+  {
+    return shapes_.get(index);
+  }
 
-bool PolymorphicCompositeShape::empty() const noexcept
-{
-  return shapes_.empty();
+  void PolymorphicCompositeShape::remove(std::size_t index)
+  {
+    shapes_.remove(index);
+  }
+
+  void PolymorphicCompositeShape::dropFirst()
+  {
+    shapes_.dropFirst();
+  }
+
+  void PolymorphicCompositeShape::dropLast()
+  {
+    shapes_.dropLast();
+  }
+
+  void PolymorphicCompositeShape::clear() noexcept
+  {
+    shapes_.clear();
+  }
+
+  std::size_t PolymorphicCompositeShape::size() const noexcept
+  {
+    return shapes_.size();
+  }
+
+  bool PolymorphicCompositeShape::empty() const noexcept
+  {
+    return shapes_.empty();
+  }
 }

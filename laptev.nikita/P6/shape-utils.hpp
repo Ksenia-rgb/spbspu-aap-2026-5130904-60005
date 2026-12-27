@@ -7,17 +7,20 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-void requirePositive(double value, const char* message);
+namespace laptev
+{
+  void requirePositive(double value, const char* message);
 
-double getTotalArea(const Shape* const* shapes, std::size_t count);
+  double getTotalArea(const Shape* const* shapes, std::size_t count);
 
-rectangle_t getTotalFrameRect(const Shape* const* shapes, std::size_t count);
+  rectangle_t getTotalFrameRect(const Shape* const* shapes, std::size_t count);
 
-void scaleShapeRelativeToPoint(Shape& shape, const point_t& center, double k);
+  void scaleShapeRelativeToPoint(Shape& shape, const point_t& center, double k);
 
-bool inputScalingParameters(point_t& scale_point, double& k);
+  bool inputScalingParameters(point_t& scale_point, double& k);
 
-void printShapeInfo(const std::string& name, const Shape& shape);
-void printTotalInfo(double total_area, const rectangle_t& total_frame);
+  void printShapeInfo(const std::string& name, const Shape& shape);
+  void printTotalInfo(double total_area, const rectangle_t& total_frame);
+}
 
 #endif

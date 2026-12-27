@@ -4,22 +4,25 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-class Rectangle: public Shape
+namespace laptev
 {
-private:
-  double width_;
-  double height_;
-  point_t pos_;
+  class Rectangle: public Shape
+  {
+  private:
+    double width_;
+    double height_;
+    point_t pos_;
 
-public:
-  Rectangle(double width, double height, const point_t& pos);
+  public:
+    Rectangle(double width, double height, const point_t& pos);
 
-  double getArea() const override;
-  rectangle_t getFrameRect() const override;
-  void move(const point_t& pos) override;
-  void move(double dx, double dy) override;
-  void scale(double k) override;
-  Rectangle* clone() const override;
-};
+    double getArea() const override;
+    rectangle_t getFrameRect() const override;
+    void move(const point_t& pos) override;
+    void move(double dx, double dy) override;
+    void scale(double k) override;
+    Rectangle* clone() const override;
+  };
+}
 
 #endif
