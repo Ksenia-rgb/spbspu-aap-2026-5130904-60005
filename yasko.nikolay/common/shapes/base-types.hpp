@@ -15,4 +15,5 @@ namespace yasko
     point_t pos;
   };
 }
+
 #endif

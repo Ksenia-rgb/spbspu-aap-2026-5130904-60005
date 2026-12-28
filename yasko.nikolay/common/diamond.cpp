@@ -37,3 +37,7 @@ void yasko::Diamond::scale(double k)
   horizontal_diag_ *= k;
   vertical_diag_ *= k;
 }
+yasko::Shape *yasko::Diamond::clone() const
+{
+  return new Diamond(*this);
+}

@@ -48,3 +48,7 @@ void yasko::Rectangle::scale(double k)
   width_ *= k;
   height_ *= k;
 }
+yasko::Shape *yasko::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
