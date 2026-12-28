@@ -1,4 +1,4 @@
-#include "include/composite.hpp"
+#include "shapes/composite.hpp"
 #include <stdexcept>
 
 namespace evsyukov {

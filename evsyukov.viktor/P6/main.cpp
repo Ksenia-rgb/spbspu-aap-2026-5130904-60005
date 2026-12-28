@@ -1,7 +1,7 @@
 #include "../common/shapes/circle.hpp"
 #include "../common/shapes/concave.hpp"
 #include "../common/shapes/rectangle.hpp"
-#include "include/composite.hpp"
+#include "../common/shapes/composite.hpp"
 #include <iostream>
 #include <stdexcept>
 
