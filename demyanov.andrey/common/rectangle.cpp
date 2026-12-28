@@ -1,4 +1,4 @@
-#include "shapes/shape.hpp"
+#include "shapes/rectangle.hpp"
 #include <stdexcept>
 
 namespace demyanov

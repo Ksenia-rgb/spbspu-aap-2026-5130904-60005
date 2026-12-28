@@ -1,4 +1,7 @@
 #include "../common/shapes/base-types.hpp"
+#include "../common/shapes/concave.hpp"
+#include "../common/shapes/rectangle.hpp"
+#include "../common/shapes/rubber.hpp"
 #include "../common/shapes/shape.hpp"
 #include <iostream>
 #include <stdexcept>
@@ -10,59 +13,62 @@ using demyanov::rectangle_t;
 using demyanov::Rubber;
 using demyanov::Shape;
 
-constexpr size_t shape_count = 3;
-
-void scaleShapes(Shape **shapes, const point_t data[], point_t scale_point, double k, size_t count)
+namespace demyanov
 {
-  for (size_t i = 0; i < count; i++)
-  {
-    const double dx = data[i].x - scale_point.x;
-    const double dy = data[i].y - scale_point.y;
-    shapes[i]->move(scale_point);
-    shapes[i]->scale(k);
-    shapes[i]->move(dx * k, dy * k);
-  }
-}
+  constexpr size_t shape_count = 3;
 
-rectangle_t getTotalFrame(Shape **shapes, size_t count)
-{
-  const rectangle_t frame1 = shapes[0]->getFrameRect();
-  double min_x = frame1.pos.x - frame1.width / 2;
-  double max_x = frame1.pos.x + frame1.width / 2;
-  double min_y = frame1.pos.y - frame1.height / 2;
-  double max_y = frame1.pos.y + frame1.height / 2;
-
-  for (size_t i = 1; i < count; i++)
+  void scaleShapes(Shape **shapes, const point_t data[], point_t scale_point, double k, size_t count)
   {
-    const rectangle_t frame2 = shapes[i]->getFrameRect();
-    if ((frame2.pos.x - frame2.width / 2) < min_x)
+    for (size_t i = 0; i < count; i++)
     {
-      min_x = frame2.pos.x - frame2.width / 2;
-    }
-    const double right_x = frame2.pos.x + frame2.width / 2;
-    if (right_x > max_x)
-    {
-      max_x = right_x;
-    }
-    const double bottom_y = frame2.pos.y - frame2.height / 2;
-    if (bottom_y < min_y)
-    {
-      min_y = bottom_y;
-    }
-    const double top_y = frame2.pos.y + frame2.height / 2;
-    if (top_y > max_y)
-    {
-      max_y = top_y;
+      const double dx = data[i].x - scale_point.x;
+      const double dy = data[i].y - scale_point.y;
+      shapes[i]->move(scale_point);
+      shapes[i]->scale(k);
+      shapes[i]->move(dx * k, dy * k);
     }
   }
 
-  const double height = max_y - min_y;
-  const double width = max_x - min_x;
-  const double pos_x = (min_x + max_x) / 2;
-  const double pos_y = (min_y + max_y) / 2;
-  const point_t pos_xy = {pos_x, pos_y};
+  rectangle_t getTotalFrame(Shape **shapes, size_t count)
+  {
+    const rectangle_t frame1 = shapes[0]->getFrameRect();
+    double min_x = frame1.pos.x - frame1.width / 2;
+    double max_x = frame1.pos.x + frame1.width / 2;
+    double min_y = frame1.pos.y - frame1.height / 2;
+    double max_y = frame1.pos.y + frame1.height / 2;
 
-  return rectangle_t{width, height, pos_xy};
+    for (size_t i = 1; i < count; i++)
+    {
+      const rectangle_t frame2 = shapes[i]->getFrameRect();
+      if ((frame2.pos.x - frame2.width / 2) < min_x)
+      {
+        min_x = frame2.pos.x - frame2.width / 2;
+      }
+      const double right_x = frame2.pos.x + frame2.width / 2;
+      if (right_x > max_x)
+      {
+        max_x = right_x;
+      }
+      const double bottom_y = frame2.pos.y - frame2.height / 2;
+      if (bottom_y < min_y)
+      {
+        min_y = bottom_y;
+      }
+      const double top_y = frame2.pos.y + frame2.height / 2;
+      if (top_y > max_y)
+      {
+        max_y = top_y;
+      }
+    }
+
+    const double height = max_y - min_y;
+    const double width = max_x - min_x;
+    const double pos_x = (min_x + max_x) / 2;
+    const double pos_y = (min_y + max_y) / 2;
+    const point_t pos_xy = {pos_x, pos_y};
+
+    return rectangle_t{width, height, pos_xy};
+  }
 }
 
 int main()
@@ -85,12 +91,12 @@ int main()
   const point_t p4 = {0.0, 4.0};
   Concave concave{p1, p2, p3, p4};
 
-  Shape *shapes[shape_count] = {&rectangle, &rubber, &concave};
-  const point_t data[shape_count] = {pos, small_center, p1};
+  Shape *shapes[demyanov::shape_count] = {&rectangle, &rubber, &concave};
+  const point_t data[demyanov::shape_count] = {pos, small_center, p1};
 
   double total_area = 0.0;
 
-  for (size_t i = 0; i < shape_count; ++i)
+  for (size_t i = 0; i < demyanov::shape_count; ++i)
   {
     std::cout << shapes[i]->getArea() << "\n";
     total_area += shapes[i]->getArea();
@@ -98,14 +104,14 @@ int main()
 
   std::cout << total_area << "\n";
 
-  for (size_t j = 0; j < shape_count; ++j)
+  for (size_t j = 0; j < demyanov::shape_count; ++j)
   {
     const rectangle_t frame_rectangle = shapes[j]->getFrameRect();
     std::cout << frame_rectangle.width << " " << frame_rectangle.height << " " << frame_rectangle.pos.x << " "
               << frame_rectangle.pos.y << " " << shapes[j]->getArea() << "\n";
   }
 
-  rectangle_t total_frame = getTotalFrame(shapes, shape_count);
+  rectangle_t total_frame = demyanov::getTotalFrame(shapes, demyanov::shape_count);
 
   std::cout << total_frame.width << " " << total_frame.height << " " << total_frame.pos.x << " " << total_frame.pos.y
             << "\n";
@@ -124,10 +130,10 @@ int main()
     {
       throw std::invalid_argument("Invalid scale coefficient");
     }
-    scaleShapes(shapes, data, scale_point, k, shape_count);
+    demyanov::scaleShapes(shapes, data, scale_point, k, demyanov::shape_count);
 
     total_area = 0.0;
-    for (size_t j = 0; j < shape_count; ++j)
+    for (size_t j = 0; j < demyanov::shape_count; ++j)
     {
       const rectangle_t frame_rectangle = shapes[j]->getFrameRect();
       std::cout << frame_rectangle.width << " " << frame_rectangle.height << " " << frame_rectangle.pos.x << " "
@@ -142,7 +148,7 @@ int main()
     return 1;
   }
 
-  total_frame = getTotalFrame(shapes, shape_count);
+  total_frame = demyanov::getTotalFrame(shapes, demyanov::shape_count);
 
   std::cout << total_frame.width << " " << total_frame.height << " " << total_frame.pos.x << " " << total_frame.pos.y
             << "\n";

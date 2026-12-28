@@ -1,4 +1,4 @@
-#include "shapes/shape.hpp"
+#include "shapes/rubber.hpp"
 #include <cmath>
 #include <stdexcept>
 

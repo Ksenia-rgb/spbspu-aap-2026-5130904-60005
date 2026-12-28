@@ -1,3 +1,6 @@
+#include "../common/shapes/concave.hpp"
+#include "../common/shapes/rectangle.hpp"
+#include "../common/shapes/rubber.hpp"
 #include "composite.hpp"
 #include <iostream>
 #include <stdexcept>
