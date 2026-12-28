@@ -19,13 +19,7 @@ namespace isaev
   const point_t square_center_p{5.0, 5.0};
   const double square_side_v = 3.0;
 
-  const point_t polygon_vertices_a[] = {
-    {1.0, 1.0},
-    {5.0, 1.0},
-    {6.0, 4.0},
-    {3.0, 6.0},
-    {0.0, 4.0}
-  };
+  const point_t polygon_vertices_a[] = {{1.0, 1.0}, {5.0, 1.0}, {6.0, 4.0}, {3.0, 6.0}, {0.0, 4.0}};
 
   const std::size_t polygon_vertices_count_v = 5;
   const std::size_t triangle_vertices_count_v = 3;
@@ -35,10 +29,7 @@ namespace isaev
   void readParams(std::istream& input, double& x, double& y, double& scale_coef);
   void checkScaleParams(const point_t& anchor, double scale_coef);
   void scaleAbout(Shape& shape, const point_t& anchor, double scale_coef);
-  void displayShapesSpecs(
-    std::ostream& out,
-    const char* title,
-    const CompositeShape& shapes);
+  void displayShapesSpecs(std::ostream& out, const char* title, const CompositeShape& shapes);
 
   int process(std::istream& input, std::ostream& out, std::ostream& err_out);
 }
@@ -54,11 +45,7 @@ std::ostream& isaev::operator<<(std::ostream& out, const rectangle_t& rect)
   return out << ", center = (" << rect.pos.x << ", " << rect.pos.y << ")";
 }
 
-void isaev::readParams(
-  std::istream& input,
-  double& x,
-  double& y,
-  double& scale_coef)
+void isaev::readParams(std::istream& input, double& x, double& y, double& scale_coef)
 {
   if (!(input >> x >> y >> scale_coef))
   {
@@ -73,10 +60,9 @@ void isaev::readParams(
     ch = input.peek();
   }
 
-  if (ch != '\n' && ch != std::char_traits<char>::eof())
+  if (ch != '\n' && ch != std::char_traits< char >::eof())
   {
-    throw std::invalid_argument(
-      "Exactly 3 parameters required: x, y and multiplier");
+    throw std::invalid_argument("Exactly 3 parameters required: x, y and multiplier");
   }
 
   if (ch == '\n')
@@ -84,9 +70,7 @@ void isaev::readParams(
     input.get();
   }
 
-  if (!std::isfinite(x) ||
-      !std::isfinite(y) ||
-      !std::isfinite(scale_coef))
+  if (!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(scale_coef))
   {
     throw std::invalid_argument("Parameters must be finite");
   }
@@ -99,19 +83,13 @@ void isaev::checkScaleParams(const point_t& anchor, double scale_coef)
     throw std::invalid_argument("Scale factor must be positive only");
   }
 
-  if (std::abs(anchor.x) > max_value_v ||
-      std::abs(anchor.y) > max_value_v ||
-      scale_coef > max_value_v)
+  if (std::abs(anchor.x) > max_value_v || std::abs(anchor.y) > max_value_v || scale_coef > max_value_v)
   {
-    throw std::invalid_argument(
-      "Values must satisfy |x|, |y| <= 1e6 and scale factor <= 1e6");
+    throw std::invalid_argument("Values must satisfy |x|, |y| <= 1e6 and scale factor <= 1e6");
   }
 }
 
-void isaev::scaleAbout(
-  Shape& shape,
-  const point_t& anchor,
-  double scale_coef)
+void isaev::scaleAbout(Shape& shape, const point_t& anchor, double scale_coef)
 {
   const point_t before = shape.getFrameRect().pos;
 
@@ -121,15 +99,10 @@ void isaev::scaleAbout(
 
   shape.scale(scale_coef);
 
-  shape.move(
-    (before.x - after.x) * scale_coef,
-    (before.y - after.y) * scale_coef);
+  shape.move((before.x - after.x) * scale_coef, (before.y - after.y) * scale_coef);
 }
 
-void isaev::displayShapesSpecs(
-  std::ostream& out,
-  const char* title,
-  const CompositeShape& shapes)
+void isaev::displayShapesSpecs(std::ostream& out, const char* title, const CompositeShape& shapes)
 {
   if (shapes.empty())
   {
@@ -149,10 +122,7 @@ void isaev::displayShapesSpecs(
   out << "Total frame: " << shapes.getFrameRect() << "\n";
 }
 
-int isaev::process(
-  std::istream& input,
-  std::ostream& out,
-  std::ostream& err_out)
+int isaev::process(std::istream& input, std::ostream& out, std::ostream& err_out)
 {
   try
   {
@@ -160,15 +130,13 @@ int isaev::process(
 
     composite.append(Square(square_center_p, square_side_v));
 
-    composite.append(
-      Polygon(polygon_vertices_a, polygon_vertices_count_v));
+    composite.append(Polygon(polygon_vertices_a, polygon_vertices_count_v));
 
-    composite.append(
-      Polygon(polygon_vertices_a, triangle_vertices_count_v));
+    composite.append(Polygon(polygon_vertices_a, triangle_vertices_count_v));
 
     CompositeShape composite_copy(composite);
 
-    CompositeShape work(static_cast<CompositeShape&&>(composite_copy));
+    CompositeShape work(static_cast< CompositeShape&& >(composite_copy));
 
     out << "Input x, y and scale multiplier (exactly 3 parameters):\n";
 
