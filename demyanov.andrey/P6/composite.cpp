@@ -224,7 +224,7 @@ namespace demyanov
 
   void Composite::swap(Composite &other) noexcept
   {
-    Shape **temp_shapes = shapes_;
+    Shape **const temp_shapes = shapes_;
     shapes_ = other.shapes_;
     other.shapes_ = temp_shapes;
     const std::size_t temp_size = size_;
