@@ -1,6 +1,5 @@
 #include "composite.hpp"
 #include <stdexcept>
-#include <utility>
 
 namespace demyanov
 {
@@ -225,7 +224,11 @@ namespace demyanov
 
   void Composite::swap(Composite &other) noexcept
   {
-    std::swap(shapes_, other.shapes_);
-    std::swap(size_, other.size_);
+    Shape **temp_shapes = shapes_;
+    shapes_ = other.shapes_;
+    other.shapes_ = temp_shapes;
+    const std::size_t temp_size = size_;
+    size_ = other.size_;
+    other.size_ = temp_size;
   }
 }
