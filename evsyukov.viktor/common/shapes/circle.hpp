@@ -3,12 +3,11 @@
 
 #include "shape.hpp"
 
-namespace evsyukov
-{
+namespace evsyukov {
 
-  class Circle: public Shape
-  {
+  class Circle: public Shape {
   public:
+    Shape *clone() const override;
     Circle(const point_t &center, double radius);
     double getArea() const noexcept override;
     rectangle_t getFrameRect() const noexcept override;

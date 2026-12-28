@@ -2,11 +2,10 @@
 #define RECTANGLE_HPP
 
 #include "shape.hpp"
-namespace evsyukov
-{
-  class Rectangle: public Shape
-  {
+namespace evsyukov {
+  class Rectangle: public Shape {
   public:
+    Shape *clone() const override;
     Rectangle(const point_t &center, double width, double height);
     double getArea() const noexcept override;
     rectangle_t getFrameRect() const noexcept override;
@@ -19,6 +18,7 @@ namespace evsyukov
     double width_;
     double height_;
   };
+
 }
 
 #endif

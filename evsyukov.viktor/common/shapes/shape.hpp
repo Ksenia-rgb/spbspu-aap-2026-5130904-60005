@@ -3,13 +3,12 @@
 
 #include "base-types.hpp"
 
-namespace evsyukov
-{
+namespace evsyukov {
 
-  class Shape
-  {
+  class Shape {
   public:
     virtual ~Shape() = default;
+    virtual Shape *clone() const = 0;
     virtual double getArea() const noexcept = 0;
     virtual rectangle_t getFrameRect() const noexcept = 0;
     virtual void move(const point_t &p) noexcept = 0;
