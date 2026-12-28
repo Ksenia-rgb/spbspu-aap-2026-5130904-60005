@@ -5,6 +5,8 @@
 
 namespace
 {
+  constexpr double digit = 2.0;
+
   void destroy(isaev::Shape** shapes, std::size_t count)
   {
     for (std::size_t i = 0; i < count; ++i)
@@ -15,10 +17,7 @@ namespace
     delete[] shapes;
   }
 
-  void scaleShapeAbout(
-    isaev::Shape& shape,
-    const isaev::point_t& center,
-    double k)
+  void scaleShapeAbout(isaev::Shape& shape, const isaev::point_t& center, double k)
   {
     const isaev::point_t before = shape.getFrameRect().pos;
 
@@ -126,7 +125,7 @@ void isaev::CompositeShape::add(std::size_t index, const Shape& shape)
     throw std::out_of_range("CompositeShape: invalid index");
   }
 
-  if (size_ == static_cast<std::size_t>(-1))
+  if (size_ == static_cast< std::size_t >(-1))
   {
     throw std::length_error("CompositeShape: size overflow");
   }
@@ -308,19 +307,19 @@ isaev::rectangle_t isaev::CompositeShape::getFrameRect() const
 
   const rectangle_t first_frame = shapes_[0]->getFrameRect();
 
-  double min_x = first_frame.pos.x - first_frame.width / 2.0;
-  double max_x = first_frame.pos.x + first_frame.width / 2.0;
-  double min_y = first_frame.pos.y - first_frame.height / 2.0;
-  double max_y = first_frame.pos.y + first_frame.height / 2.0;
+  double min_x = first_frame.pos.x - first_frame.width / digit;
+  double max_x = first_frame.pos.x + first_frame.width / digit;
+  double min_y = first_frame.pos.y - first_frame.height / digit;
+  double max_y = first_frame.pos.y + first_frame.height / digit;
 
   for (std::size_t i = 1; i < size_; ++i)
   {
     const rectangle_t frame = shapes_[i]->getFrameRect();
 
-    const double left = frame.pos.x - frame.width / 2.0;
-    const double right = frame.pos.x + frame.width / 2.0;
-    const double bottom = frame.pos.y - frame.height / 2.0;
-    const double top = frame.pos.y + frame.height / 2.0;
+    const double left = frame.pos.x - frame.width / digit;
+    const double right = frame.pos.x + frame.width / digit;
+    const double bottom = frame.pos.y - frame.height / digit;
+    const double top = frame.pos.y + frame.height / digit;
 
     if (left < min_x)
     {
@@ -343,7 +342,7 @@ isaev::rectangle_t isaev::CompositeShape::getFrameRect() const
   const double width = max_x - min_x;
   const double height = max_y - min_y;
 
-  return {width, height, {min_x + width / 2.0, min_y + height / 2.0}};
+  return {width, height, {min_x + width / digit, min_y + height / digit}};
 }
 
 void isaev::CompositeShape::move(const point_t& p)
@@ -368,8 +367,7 @@ void isaev::CompositeShape::scale(double k)
 {
   if (!(k > 0.0) || !std::isfinite(k))
   {
-    throw std::invalid_argument(
-      "CompositeShape: scale factor must be positive and finite");
+    throw std::invalid_argument("CompositeShape: scale factor must be positive and finite");
   }
 
   CompositeShape copy(*this);
