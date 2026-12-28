@@ -1,9 +1,8 @@
 #include "circle.hpp"
 
-#include <stdexcept>
-
 #include "base-types.hpp"
 #include "constants.hpp"
+#include "shape-utils.hpp"
 
 namespace laptev
 {
@@ -11,10 +10,7 @@ namespace laptev
     radius_(radius),
     pos_(pos)
   {
-    if (!(radius_ > 0.0))
-    {
-      throw std::invalid_argument("Circle: radius must be positive");
-    }
+    requirePositive(radius_, "Circle: radius must be finite and positive");
   }
 
   double Circle::getArea() const
@@ -40,11 +36,12 @@ namespace laptev
 
   void Circle::scale(double k)
   {
-    if (!(k > 0.0))
-    {
-      throw std::invalid_argument("Circle: scaling factor must be positive");
-    }
-
+    requirePositive(k, "Circle: scaling factor must be finite and positive");
     radius_ *= k;
+  }
+
+  Circle* Circle::clone() const
+  {
+    return new Circle(*this);
   }
 }
