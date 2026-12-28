@@ -16,8 +16,6 @@ namespace laptev
     virtual void move(double dx, double dy) = 0;
     virtual void scale(double k) = 0;
 
-    // Virtual copy constructor: returns a heap copy of the object with its dynamic type.
-    // The caller becomes the owner of the returned object.
     virtual Shape* clone() const = 0;
 
   protected:
