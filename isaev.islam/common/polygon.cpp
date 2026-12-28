@@ -20,8 +20,7 @@ namespace
       const point_t& a = vertices[i];
       const point_t& b = vertices[(i + 1) % count];
 
-      sum += (a.x - origin.x) * (b.y - origin.y)
-        - (b.x - origin.x) * (a.y - origin.y);
+      sum += (a.x - origin.x) * (b.y - origin.y) - (b.x - origin.x) * (a.y - origin.y);
     }
 
     return sum / 2.0;
@@ -182,11 +181,7 @@ isaev::rectangle_t isaev::Polygon::getFrameRect() const
     }
   }
 
-  return {
-    max_x - min_x,
-    max_y - min_y,
-    {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}
-  };
+  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
 }
 
 void isaev::Polygon::move(const point_t& p)
