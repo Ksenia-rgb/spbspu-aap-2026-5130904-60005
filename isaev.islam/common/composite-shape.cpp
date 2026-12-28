@@ -1,10 +1,8 @@
 #include "shapes/composite-shape.hpp"
 #include "shapes/base-types.hpp"
 
-#include <algorithm>
 #include <cmath>
 #include <stdexcept>
-#include <utility>
 
 namespace
 {
