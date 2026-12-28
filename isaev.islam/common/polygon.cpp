@@ -9,6 +9,7 @@ namespace
 
   constexpr double epsilon = 1e-12;
   constexpr double centroid_coef = 6.0;
+  constexpr double digit = 2.0;
 
   double getSignedArea(const point_t* vertices, std::size_t count)
   {
@@ -23,7 +24,7 @@ namespace
       sum += (a.x - origin.x) * (b.y - origin.y) - (b.x - origin.x) * (a.y - origin.y);
     }
 
-    return sum / 2.0;
+    return sum / digit;
   }
 
   point_t getCenter(const point_t* vertices, std::size_t count)
@@ -92,7 +93,7 @@ isaev::Polygon::Polygon(const point_t* vertices, std::size_t count):
 {
   validate(vertices, count);
 
-  point_t* copy = new point_t[count];
+  point_t* const copy = new point_t[count];
 
   for (std::size_t i = 0; i < count; ++i)
   {
@@ -181,7 +182,7 @@ isaev::rectangle_t isaev::Polygon::getFrameRect() const
     }
   }
 
-  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
+  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / digit, (min_y + max_y) / digit}};
 }
 
 void isaev::Polygon::move(const point_t& p)
@@ -192,7 +193,7 @@ void isaev::Polygon::move(const point_t& p)
 
 void isaev::Polygon::move(double dx, double dy)
 {
-  point_t* copy = new point_t[count_];
+  point_t* const copy = new point_t[count_];
 
   for (std::size_t i = 0; i < count_; ++i)
   {
@@ -222,7 +223,7 @@ void isaev::Polygon::scale(double k)
   }
 
   const point_t center = getCenter(vertices_, count_);
-  point_t* copy = new point_t[count_];
+  point_t* const copy = new point_t[count_];
 
   for (std::size_t i = 0; i < count_; ++i)
   {
