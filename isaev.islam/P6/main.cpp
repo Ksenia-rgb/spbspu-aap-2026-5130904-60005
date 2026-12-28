@@ -3,11 +3,7 @@
 #include <iomanip>
 #include <iostream>
 #include <ostream>
-#include <sstream>
 #include <stdexcept>
-#include <string>
-#include <utility>
-#include <vector>
 
 #include "../common/shapes/base-types.hpp"
 #include "../common/shapes/shape.hpp"
