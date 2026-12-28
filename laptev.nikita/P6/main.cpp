@@ -5,21 +5,20 @@
 #include <string>
 #include <utility>
 
-#include "base-types.hpp"
-#include "circle.hpp"
-#include "composite-shape.hpp"
-#include "diamond.hpp"
-#include "polymorphic-composite-shape.hpp"
-#include "rectangle.hpp"
-#include "shape-utils.hpp"
-#include "shape.hpp"
+#include "../common/base-types.hpp"
+#include "../common/circle.hpp"
+#include "../common/composite-shape.hpp"
+#include "../common/constants.hpp"
+#include "../common/diamond.hpp"
+#include "../common/polymorphic-composite-shape.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape-utils.hpp"
+#include "../common/shape.hpp"
 
 namespace laptev
 {
   namespace constants
   {
-    constexpr int error_code = 1;
-
     constexpr double rectangle_width = 8.0;
     constexpr double rectangle_height = 4.0;
 
