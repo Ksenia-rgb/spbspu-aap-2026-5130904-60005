@@ -46,7 +46,7 @@ isaev::CompositeShape::CompositeShape(const CompositeShape& other):
     return;
   }
 
-  Shape** copy = new Shape*[other.size_]();
+  Shape** const copy = new Shape*[other.size_]();
 
   std::size_t i = 0;
 
@@ -130,7 +130,7 @@ void isaev::CompositeShape::add(std::size_t index, const Shape& shape)
     throw std::length_error("CompositeShape: size overflow");
   }
 
-  Shape* shape_copy = shape.clone();
+  Shape* const shape_copy = shape.clone();
   Shape** new_shapes = nullptr;
 
   try
@@ -388,7 +388,7 @@ isaev::Shape* isaev::CompositeShape::clone() const
 
 void isaev::CompositeShape::swap(CompositeShape& other) noexcept
 {
-  Shape** temp_shapes = shapes_;
+  Shape** const temp_shapes = shapes_;
   shapes_ = other.shapes_;
   other.shapes_ = temp_shapes;
 
