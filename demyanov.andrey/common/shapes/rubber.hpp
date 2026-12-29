@@ -14,6 +14,7 @@ namespace demyanov
     void move(double dx, double dy) override;
     void move(const point_t &) override;
     void scale(double) override;
+    Shape *clone() const override;
 
   private:
     double big_radius_;

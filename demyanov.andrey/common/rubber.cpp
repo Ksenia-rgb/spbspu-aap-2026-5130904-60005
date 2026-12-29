@@ -67,4 +67,8 @@ namespace demyanov
     big_center_.x = small_center_.x + dx * k;
     big_center_.y = small_center_.y + dy * k;
   }
+  Shape *Rubber::clone() const
+  {
+    return new Rubber(*this);
+  }
 }

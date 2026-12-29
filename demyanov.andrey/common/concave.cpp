@@ -128,4 +128,8 @@ namespace demyanov
     p4_.x = p1_.x + dx4 * k;
     p4_.y = p1_.y + dy4 * k;
   }
+  Shape *Concave::clone() const
+  {
+    return new Concave(*this);
+  }
 }
