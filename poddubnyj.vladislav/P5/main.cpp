@@ -1,9 +1,11 @@
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
-#include "circle.hpp"
-#include "rectangle.hpp"
-#include "rubber.hpp"
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/circle.hpp"
+#include "../common/rubber.hpp"
 
 namespace poddubnyj {
   double getTotalArea(const Shape *const *shapes, std::size_t count);
