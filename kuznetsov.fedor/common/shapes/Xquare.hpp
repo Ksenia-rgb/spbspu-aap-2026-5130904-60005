@@ -2,7 +2,7 @@
 #define XQUARE_HPP
 
 #include <shapes/shapes.hpp>
-class Xquare : public Shape 
+class Xquare : public Shape
 {
     double side_;
     point_t pos_;
@@ -11,7 +11,7 @@ class Xquare : public Shape
 
     Xquare(double side,const point_t& pos);
 
-    double getArea() const override; 
+    double getArea() const override;
     rectangle_t getFrameRect() const override;
     void scale (double k) override;
     void move (double dx,double dy) override;
