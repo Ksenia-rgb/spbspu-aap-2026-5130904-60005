@@ -83,3 +83,8 @@ void isaev::Rectangle::scale(double k)
   validate(r);
   rect_ = r;
 }
+
+isaev::Shape * isaev::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}

@@ -1,7 +1,5 @@
 #include "shapes/polygon.hpp"
-#include "shapes/base-types.hpp"
 
-#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 
@@ -11,84 +9,150 @@ namespace
 
   constexpr double epsilon = 1e-12;
   constexpr double centroid_coef = 6.0;
+  constexpr double digit = 2.0;
 
-  double getSignedArea(const std::vector< point_t > & v)
+  double getSignedArea(const point_t* vertices, std::size_t count)
   {
-    const point_t & o = v[0];
+    const point_t& origin = vertices[0];
     double sum = 0.0;
-    const std::size_t n = v.size();
-    for (std::size_t i = 0; i < n; ++i)
+
+    for (std::size_t i = 0; i < count; ++i)
     {
-      const point_t & a = v[i];
-      const point_t & b = v[(i + 1) % n];
-      sum += (a.x - o.x) * (b.y - o.y) - (b.x - o.x) * (a.y - o.y);
+      const point_t& a = vertices[i];
+      const point_t& b = vertices[(i + 1) % count];
+
+      sum += (a.x - origin.x) * (b.y - origin.y) - (b.x - origin.x) * (a.y - origin.y);
     }
-    return sum / 2;
+
+    return sum / digit;
   }
 
-  point_t getCenter(const std::vector< point_t > & v)
+  point_t getCenter(const point_t* vertices, std::size_t count)
   {
-    const point_t & o = v[0];
-    const double area = getSignedArea(v);
+    const point_t& origin = vertices[0];
+    const double area = getSignedArea(vertices, count);
+
     double cx = 0.0;
     double cy = 0.0;
-    const std::size_t n = v.size();
-    for (std::size_t i = 0; i < n; ++i)
+
+    for (std::size_t i = 0; i < count; ++i)
     {
-      const point_t & a = v[i];
-      const point_t & b = v[(i + 1) % n];
-      const double ax = a.x - o.x;
-      const double ay = a.y - o.y;
-      const double bx = b.x - o.x;
-      const double by = b.y - o.y;
+      const point_t& a = vertices[i];
+      const point_t& b = vertices[(i + 1) % count];
+
+      const double ax = a.x - origin.x;
+      const double ay = a.y - origin.y;
+      const double bx = b.x - origin.x;
+      const double by = b.y - origin.y;
+
       const double cross = ax * by - bx * ay;
+
       cx += (ax + bx) * cross;
       cy += (ay + by) * cross;
     }
+
     const double k = centroid_coef * area;
-    return {o.x + cx / k, o.y + cy / k};
+
+    return {origin.x + cx / k, origin.y + cy / k};
   }
 
-  void validate(const std::vector< point_t > & v)
+  void validate(const point_t* vertices, std::size_t count)
   {
-    for (const point_t & p : v)
+    if (vertices == nullptr || count < 3)
     {
-      if (!std::isfinite(p.x) || !std::isfinite(p.y))
+      throw std::invalid_argument("Polygon: at least 3 vertices are required");
+    }
+
+    for (std::size_t i = 0; i < count; ++i)
+    {
+      if (!std::isfinite(vertices[i].x) || !std::isfinite(vertices[i].y))
       {
         throw std::invalid_argument("Polygon: invalid or overflowing coordinates");
       }
     }
-    const double area = getSignedArea(v);
-    if (!std::isfinite(area) || area == 0.0)
+
+    const double area = getSignedArea(vertices, count);
+
+    if (!std::isfinite(area) || area == 0.0 || std::abs(area) < epsilon)
     {
       throw std::invalid_argument("Polygon: invalid or overflowing area");
     }
-    const point_t c = getCenter(v);
-    if (!std::isfinite(c.x) || !std::isfinite(c.y))
+
+    const point_t center = getCenter(vertices, count);
+
+    if (!std::isfinite(center.x) || !std::isfinite(center.y))
     {
       throw std::invalid_argument("Polygon: invalid or overflowing center");
     }
   }
 }
 
-isaev::Polygon::Polygon(const point_t * vertices, std::size_t count)
+isaev::Polygon::Polygon(const point_t* vertices, std::size_t count):
+  vertices_(nullptr),
+  count_(0)
 {
-  if (vertices == nullptr || count < 3)
+  validate(vertices, count);
+
+  point_t* const copy = new point_t[count];
+
+  for (std::size_t i = 0; i < count; ++i)
   {
-    throw std::invalid_argument("Polygon: at least 3 vertices are required");
+    copy[i] = vertices[i];
   }
-  std::vector< point_t > tmp(vertices, vertices + count);
-  validate(tmp);
-  if (std::abs(getSignedArea(tmp)) < epsilon)
+
+  vertices_ = copy;
+  count_ = count;
+}
+
+isaev::Polygon::Polygon(const Polygon& other):
+  vertices_(nullptr),
+  count_(other.count_)
+{
+  if (count_ == 0)
   {
-    throw std::invalid_argument("Polygon: area must be non-zero");
+    return;
   }
-  vertices_.swap(tmp);
+
+  vertices_ = new point_t[count_];
+
+  for (std::size_t i = 0; i < count_; ++i)
+  {
+    vertices_[i] = other.vertices_[i];
+  }
+}
+
+isaev::Polygon& isaev::Polygon::operator=(const Polygon& other)
+{
+  if (this != &other)
+  {
+    point_t* copy = nullptr;
+
+    if (other.count_ != 0)
+    {
+      copy = new point_t[other.count_];
+
+      for (std::size_t i = 0; i < other.count_; ++i)
+      {
+        copy[i] = other.vertices_[i];
+      }
+    }
+
+    delete[] vertices_;
+    vertices_ = copy;
+    count_ = other.count_;
+  }
+
+  return *this;
+}
+
+isaev::Polygon::~Polygon()
+{
+  delete[] vertices_;
 }
 
 double isaev::Polygon::getArea() const
 {
-  return std::abs(getSignedArea(vertices_));
+  return std::abs(getSignedArea(vertices_, count_));
 }
 
 isaev::rectangle_t isaev::Polygon::getFrameRect() const
@@ -97,32 +161,58 @@ isaev::rectangle_t isaev::Polygon::getFrameRect() const
   double max_x = vertices_[0].x;
   double min_y = vertices_[0].y;
   double max_y = vertices_[0].y;
-  for (const point_t & v : vertices_)
+
+  for (std::size_t i = 1; i < count_; ++i)
   {
-    min_x = std::min(min_x, v.x);
-    max_x = std::max(max_x, v.x);
-    min_y = std::min(min_y, v.y);
-    max_y = std::max(max_y, v.y);
+    if (vertices_[i].x < min_x)
+    {
+      min_x = vertices_[i].x;
+    }
+    if (vertices_[i].x > max_x)
+    {
+      max_x = vertices_[i].x;
+    }
+    if (vertices_[i].y < min_y)
+    {
+      min_y = vertices_[i].y;
+    }
+    if (vertices_[i].y > max_y)
+    {
+      max_y = vertices_[i].y;
+    }
   }
-  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2, (min_y + max_y) / 2}};
+
+  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / digit, (min_y + max_y) / digit}};
 }
 
-void isaev::Polygon::move(const point_t & p)
+void isaev::Polygon::move(const point_t& p)
 {
-  const point_t c = getCenter(vertices_);
-  move(p.x - c.x, p.y - c.y);
+  const point_t center = getCenter(vertices_, count_);
+  move(p.x - center.x, p.y - center.y);
 }
 
 void isaev::Polygon::move(double dx, double dy)
 {
-  std::vector< point_t > tmp(vertices_);
-  for (point_t & v : tmp)
+  point_t* const copy = new point_t[count_];
+
+  for (std::size_t i = 0; i < count_; ++i)
   {
-    v.x += dx;
-    v.y += dy;
+    copy[i].x = vertices_[i].x + dx;
+    copy[i].y = vertices_[i].y + dy;
   }
-  validate(tmp);
-  vertices_.swap(tmp);
+
+  try
+  {
+    validate(copy, count_);
+  }
+  catch (...)
+  {
+    delete[] copy;
+    throw;
+  }
+
+  delete[] vertices_;
+  vertices_ = copy;
 }
 
 void isaev::Polygon::scale(double k)
@@ -131,13 +221,31 @@ void isaev::Polygon::scale(double k)
   {
     throw std::invalid_argument("Polygon: scale factor must be positive and finite");
   }
-  const point_t c = getCenter(vertices_);
-  std::vector< point_t > tmp(vertices_);
-  for (point_t & v : tmp)
+
+  const point_t center = getCenter(vertices_, count_);
+  point_t* const copy = new point_t[count_];
+
+  for (std::size_t i = 0; i < count_; ++i)
   {
-    v.x = c.x + (v.x - c.x) * k;
-    v.y = c.y + (v.y - c.y) * k;
+    copy[i].x = center.x + (vertices_[i].x - center.x) * k;
+    copy[i].y = center.y + (vertices_[i].y - center.y) * k;
   }
-  validate(tmp);
-  vertices_.swap(tmp);
+
+  try
+  {
+    validate(copy, count_);
+  }
+  catch (...)
+  {
+    delete[] copy;
+    throw;
+  }
+
+  delete[] vertices_;
+  vertices_ = copy;
+}
+
+isaev::Shape* isaev::Polygon::clone() const
+{
+  return new Polygon(*this);
 }

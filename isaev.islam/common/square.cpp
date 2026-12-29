@@ -52,9 +52,14 @@ void isaev::Square::scale(double k)
 {
   if (!(k > 0.0) || !std::isfinite(k))
   {
-    throw std::invalid_argument("Square: scale factor must be positive and finite");
+    throw std::invalid_argument("SQUARe: scale factor must be positive and finite");
   }
   const double side = side_ * k;
   validate(center_, side);
   side_ = side;
+}
+
+isaev::Shape * isaev::Square::clone() const
+{
+  return new Square(*this);
 }
