@@ -4,7 +4,7 @@
 #include <cstddef>
 #include <shapes/shapes.hpp>
 
-class Regular : public Shape {
+class Regular: public Shape {
   size_t k_corner_;
   point_t pos_;
   double len_side_;

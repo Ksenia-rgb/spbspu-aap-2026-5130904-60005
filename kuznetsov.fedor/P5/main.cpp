@@ -1,9 +1,9 @@
 #include <cstddef>
 #include <iostream>
-#include <shapes/Rectangle.hpp>
-#include <shapes/Regular.hpp>
-#include <shapes/Xquare.hpp>
-#include <shapes/shapes.hpp>
+#include <Rectangle.hpp>
+#include <Regular.hpp>
+#include <Xquare.hpp>
+#include <shapes.hpp>
 #include <stdexcept>
 
 void allScale(Shape *const *shapes, size_t count, const point_t &where, double k)
@@ -24,18 +24,19 @@ void allScale(Shape *const *shapes, size_t count, const point_t &where, double k
 rectangle_t frameRectForAll(Shape *const *shapes, size_t count)
 {
   rectangle_t start_f = shapes[0]->getFrameRect();
+  const double dva = 2.0;
 
-  double min_x = start_f.pos.x - start_f.width / 2.0;
-  double max_x = start_f.pos.x + start_f.width / 2.0;
-  double min_y = start_f.pos.y - start_f.height / 2.0;
-  double max_y = start_f.pos.y + start_f.height / 2.0;
+  double min_x = start_f.pos.x - start_f.width / dva;
+  double max_x = start_f.pos.x + start_f.width / dva;
+  double min_y = start_f.pos.y - start_f.height / dva;
+  double max_y = start_f.pos.y + start_f.height / dva;
   for (size_t i = 1; i < count; i++) {
     rectangle_t rect = shapes[i]->getFrameRect();
 
-    const double left_side = rect.pos.x - rect.width / 2.0;
-    const double right_side = rect.pos.x + rect.width / 2.0;
-    const double top_side = rect.pos.y + rect.height / 2.0;
-    const double low_side = rect.pos.y - rect.height / 2.0;
+    const double left_side = rect.pos.x - rect.width / dva;
+    const double right_side = rect.pos.x + rect.width / dva;
+    const double top_side = rect.pos.y + rect.height / dva;
+    const double low_side = rect.pos.y - rect.height / dva;
 
     if (left_side < min_x) {
       min_x = left_side;

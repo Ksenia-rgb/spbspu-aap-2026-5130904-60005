@@ -5,7 +5,7 @@
 #include <shapes/base-types.hpp>
 #include <shapes/shapes.hpp>
 
-class Rectangle : public Shape {
+class Rectangle: public Shape {
   rectangle_t rect_;
 
 public:

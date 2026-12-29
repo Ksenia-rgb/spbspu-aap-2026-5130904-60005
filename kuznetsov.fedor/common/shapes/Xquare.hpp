@@ -2,7 +2,7 @@
 #define XQUARE_HPP
 
 #include <shapes/shapes.hpp>
-class Xquare : public Shape {
+class Xquare: public Shape {
   double side_;
   point_t pos_;
 
