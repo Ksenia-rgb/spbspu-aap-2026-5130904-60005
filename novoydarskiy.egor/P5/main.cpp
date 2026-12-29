@@ -2,6 +2,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <cmath>
+#include <cstddef>
 
 #include "../common/rectangle.hpp"
 #include "../common/circle.hpp"
@@ -43,7 +44,7 @@ namespace novoydarskiy
   {
     const char* const names[] = {"Rectangle", "Circle", "Concave"};
     double total = 0.0;
-    for (int i = 0; i < count; ++i)
+    for (std::size_t i = 0; i < count; ++i)
     {
       printShapeInfo(shapes[i], names[i]);
       total += shapes[i]->getArea();
@@ -55,7 +56,7 @@ namespace novoydarskiy
     double max_x = first.pos.x + first.width / DIVISOR_TWO;
     double min_y = first.pos.y - first.height / DIVISOR_TWO;
     double max_y = first.pos.y + first.height / DIVISOR_TWO;
-    for (int i = 1; i < count; ++i)
+    for (std::size_t i = 1; i < count; ++i)
     {
       const rectangle_t r = shapes[i]->getFrameRect();
       const double lx = r.pos.x - r.width / DIVISOR_TWO;
@@ -86,7 +87,7 @@ namespace novoydarskiy
 
   void scaleAllRelativeTo(Shape* const* shapes, int count, const point_t& p, double factor)
   {
-    for (int i = 0; i < count; ++i)
+    for (std::size_t i = 0; i < count; ++i)
     {
       const rectangle_t fr = shapes[i]->getFrameRect();
       const point_t c = fr.pos;
@@ -140,14 +141,14 @@ int main()
   catch (const std::exception& e)
   {
     std::cerr << "Ошибка: " << e.what() << "\n";
-    for (int i = 0; i < count; ++i)
+    for (std::size_t i = 0; i < count; ++i)
     {
       delete shapes[i];
     }
     return 1;
   }
 
-  for (int i = 0; i < count; ++i)
+  for (std::size_t i = 0; i < count; ++i)
   {
     delete shapes[i];
   }
