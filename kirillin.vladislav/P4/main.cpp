@@ -125,7 +125,7 @@ int main()
 
   if (str == nullptr)
   {
-    std::cerr << "Memory allocation failed" << std::endl;
+    std::cerr << "Memory fail" << std::endl;
     return kirillin::ret_data_error;
   }
 
@@ -140,7 +140,7 @@ int main()
   char *const var3res = new (std::nothrow) char[len + 1];
   if (var3res == nullptr)
   {
-    std::cerr << "Memory allocation failed" << std::endl;
+    std::cerr << "Memory fail" << std::endl;
     delete[] str;
     return kirillin::ret_data_error;
   }
