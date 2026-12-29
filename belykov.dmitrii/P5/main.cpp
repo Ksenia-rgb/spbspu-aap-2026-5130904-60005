@@ -100,8 +100,7 @@ int main()
 
   try
   {
-    const ShapePtr shapes[count] = {
-        std::make_unique< Rectangle >(point_t{k_rect_cx, k_rect_cy}, k_rect_w, k_rect_h),
+    const ShapePtr shapes[count] = {std::make_unique< Rectangle >(point_t{k_rect_cx, k_rect_cy}, k_rect_w, k_rect_h),
         std::make_unique< Rectangle >(point_t{k_rect_lb, k_rect_lb}, point_t{k_rect_rt, k_rect_rt}),
         std::make_unique< Circle >(point_t{k_circle_x, k_circle_y}, k_circle_r),
         std::make_unique< Polygon >(vertices, k_poly_count)};
