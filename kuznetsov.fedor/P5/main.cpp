@@ -119,6 +119,7 @@ int main()
     std::cerr << "last catch\n";
     deleteData(shapes, k_shapes);
     return err_arg;
+    deleteData(shapes,k_shapes);
   }
   return 0;
 }
