@@ -1,7 +1,6 @@
 #include <shapes/Xquare.hpp>
-#include <numbers>
 #include <stdexcept>
-
+#include <cmath>
 Xquare::Xquare(double side, const point_t& pos):
   side_(side),
   pos_(pos)
