@@ -103,7 +103,7 @@ using namespace novoydarskiy;
 int main()
 {
   Shape* shapes[SHAPE_COUNT];
-  int count = 0;
+  std::size_t count = 0;
   shapes[count++] = new Rectangle(RECTANGLE_X, RECTANGLE_Y, RECTANGLE_WIDTH, RECTANGLE_HEIGHT);
   shapes[count++] = new Circle(CIRCLE_X, CIRCLE_Y, CIRCLE_RADIUS);
   const point_t p1{CONCAVE_X1, CONCAVE_Y1};
