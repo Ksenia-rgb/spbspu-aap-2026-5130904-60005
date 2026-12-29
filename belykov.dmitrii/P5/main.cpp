@@ -8,14 +8,11 @@
 #include <cstdlib>
 #include <exception>
 #include <iostream>
-#include <memory>
 
 namespace belykov
 {
   namespace
   {
-    using ShapePtr = std::unique_ptr< Shape >;
-
     const double k_half = 2.0;
     const double k_rect_w = 10.0;
     const double k_rect_h = 5.0;
@@ -28,6 +25,16 @@ namespace belykov
     const double k_circle_r = 5.0;
     const std::size_t k_poly_count = 4;
 
+    void createShapes(Shape** shapes)
+    {
+      const point_t vertices[] = {{0.0, 0.0}, {4.0, 0.0}, {4.0, 3.0}, {0.0, 3.0}};
+      std::size_t index = 0;
+      shapes[index++] = new Rectangle({k_rect_cx, k_rect_cy}, k_rect_w, k_rect_h);
+      shapes[index++] = new Rectangle({k_rect_lb, k_rect_lb}, {k_rect_rt, k_rect_rt});
+      shapes[index++] = new Circle({k_circle_x, k_circle_y}, k_circle_r);
+      shapes[index] = new Polygon(vertices, k_poly_count);
+    }
+
     void printShape(const Shape* shape)
     {
       const rectangle_t frame = shape->getFrameRect();
@@ -35,7 +42,7 @@ namespace belykov
                 << frame.pos.y << "\n";
     }
 
-    void printShapesInfo(const ShapePtr* shapes, std::size_t count)
+    void printShapesInfo(const Shape* const* shapes, std::size_t count)
     {
       double total_area = 0.0;
       const rectangle_t first = shapes[0]->getFrameRect();
@@ -46,7 +53,7 @@ namespace belykov
 
       for (std::size_t i = 0; i < count; ++i)
       {
-        printShape(shapes[i].get());
+        printShape(shapes[i]);
         total_area += shapes[i]->getArea();
 
         const rectangle_t frame = shapes[i]->getFrameRect();
@@ -77,7 +84,7 @@ namespace belykov
                 << (min_y + max_y) / k_half << "\n";
     }
 
-    void scaleAll(const ShapePtr* shapes, std::size_t count, const point_t& pivot, double coefficient)
+    void scaleAll(Shape* const* shapes, std::size_t count, const point_t& pivot, double coefficient)
     {
       for (std::size_t i = 0; i < count; ++i)
       {
@@ -96,14 +103,11 @@ int main()
   using namespace belykov;
 
   const std::size_t count = 4;
-  const point_t vertices[] = {{0.0, 0.0}, {4.0, 0.0}, {4.0, 3.0}, {0.0, 3.0}};
-
+  Shape* shapes[count] = {};
+  int result = EXIT_FAILURE;
   try
   {
-    const ShapePtr shapes[count] = {std::make_unique< Rectangle >(point_t{k_rect_cx, k_rect_cy}, k_rect_w, k_rect_h),
-        std::make_unique< Rectangle >(point_t{k_rect_lb, k_rect_lb}, point_t{k_rect_rt, k_rect_rt}),
-        std::make_unique< Circle >(point_t{k_circle_x, k_circle_y}, k_circle_r),
-        std::make_unique< Polygon >(vertices, k_poly_count)};
+    createShapes(shapes);
 
     printShapesInfo(shapes, count);
 
@@ -113,17 +117,22 @@ int main()
     if (!(std::cin >> pivot.x >> pivot.y >> coefficient) || coefficient <= 0.0)
     {
       std::cerr << "Invalid input\n";
-      return EXIT_FAILURE;
     }
-
-    scaleAll(shapes, count, pivot, coefficient);
-    printShapesInfo(shapes, count);
+    else
+    {
+      scaleAll(shapes, count, pivot, coefficient);
+      printShapesInfo(shapes, count);
+      result = EXIT_SUCCESS;
+    }
   }
   catch (const std::exception& e)
   {
     std::cerr << "Error: " << e.what() << "\n";
-    return EXIT_FAILURE;
   }
 
-  return EXIT_SUCCESS;
+  for (std::size_t i = 0; i < count; ++i)
+  {
+    delete shapes[i];
+  }
+  return result;
 }
