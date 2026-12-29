@@ -40,7 +40,7 @@ namespace novoydarskiy
     std::cout << fr.pos.x << ", " << fr.pos.y << ")\n";
   }
 
-  void printAll(Shape* const* shapes, int count)
+  void printAll(Shape* const* shapes, std::size_t count)
   {
     const char* const names[] = {"Rectangle", "Circle", "Concave"};
     double total = 0.0;
@@ -85,7 +85,7 @@ namespace novoydarskiy
     std::cout << ", центр=(" << (min_x + max_x) / DIVISOR_TWO << ", " << (min_y + max_y) / DIVISOR_TWO << ")\n";
   }
 
-  void scaleAllRelativeTo(Shape* const* shapes, int count, const point_t& p, double factor)
+  void scaleAllRelativeTo(Shape* const* shapes, std::size_t count, const point_t& p, double factor)
   {
     for (std::size_t i = 0; i < count; ++i)
     {
