@@ -145,4 +145,8 @@ namespace cheberiak
     scaleVertex(c_, pos, k);
     scaleVertex(d_, pos, k);
   }
+  Shape* Complexquad::clone() const
+  {
+    return new Complexquad(*this);
+  }
 };

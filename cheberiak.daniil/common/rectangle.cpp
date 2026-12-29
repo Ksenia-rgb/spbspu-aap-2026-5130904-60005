@@ -40,4 +40,8 @@ namespace cheberiak
     width_ *= k;
     height_ *= k;
   }
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
 };

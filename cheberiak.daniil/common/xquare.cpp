@@ -42,4 +42,8 @@ namespace cheberiak
     }
     side_ *= k;
   }
+  Shape* Xquare::clone() const
+  {
+    return new Xquare(*this);
+  }
 };

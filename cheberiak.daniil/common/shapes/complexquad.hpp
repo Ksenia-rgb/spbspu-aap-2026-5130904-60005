@@ -18,6 +18,7 @@ namespace cheberiak
     void move(point_t point) override;
     void move(double dx, double dy) noexcept override;
     void scale(double k) override;
+    Shape* clone() const override;
     ~Complexquad() = default;
   };
 }
