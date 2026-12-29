@@ -5,24 +5,26 @@
 #include <stdexcept>
 
 const double PI = 3.1415;
-Regular::Regular(const size_t &k_corner, point_t pos, double len_side)
-    : k_corner_(k_corner), pos_(pos), len_side_(len_side) {
+Regular::Regular(const size_t &k_corner, point_t pos, double len_side):
+  k_corner_(k_corner),
+  pos_(pos),
+  len_side_(len_side)
+{
   if (k_corner <= 0 || len_side_ <= 0) {
     throw std::invalid_argument("invalid arg in Regular construct\n");
   }
 }
 
-double Regular::getArea() const {
-  double res =
-      ((k_corner_ * len_side_ * len_side_) / 4 * (std::tan(PI / k_corner_)));
+double Regular::getArea() const
+{
+  double res = ((k_corner_ * len_side_ * len_side_) / 4 * (std::tan(PI / k_corner_)));
   return res;
 }
 
-rectangle_t Regular::getFrameRect() const {
-  double x_max = std::numeric_limits<double>::lowest(),
-         x_min = std::numeric_limits<double>::max();
-  double y_max = std::numeric_limits<double>::lowest(),
-         y_min = std::numeric_limits<double>::max();
+rectangle_t Regular::getFrameRect() const
+{
+  double x_max = std::numeric_limits< double >::lowest(), x_min = std::numeric_limits< double >::max();
+  double y_max = std::numeric_limits< double >::lowest(), y_min = std::numeric_limits< double >::max();
 
   double Rad = len_side_ / (2 * std::sin(PI / k_corner_));
 
@@ -54,7 +56,8 @@ rectangle_t Regular::getFrameRect() const {
   return res;
 }
 
-void Regular::scale(double k) {
+void Regular::scale(double k)
+{
   if (k <= 0) {
     throw std::invalid_argument("invalid arg in scale regular");
   }
@@ -65,7 +68,8 @@ void Regular::scale(double k) {
   len_side_ *= k;
 }
 
-void Regular::move(double dx, double dy) {
+void Regular::move(double dx, double dy)
+{
   pos_.x += dx;
   pos_.y += dy;
 }

@@ -1,17 +1,25 @@
 #include <cmath>
 #include <shapes/Xquare.hpp>
 #include <stdexcept>
-Xquare::Xquare(double side, const point_t &pos) : side_(side), pos_(pos) {}
+Xquare::Xquare(double side, const point_t &pos):
+  side_(side),
+  pos_(pos)
+{}
 
-double Xquare::getArea() const { return side_ * side_; }
+double Xquare::getArea() const
+{
+  return side_ * side_;
+}
 
-rectangle_t Xquare::getFrameRect() const {
+rectangle_t Xquare::getFrameRect() const
+{
   double D = side_ * std::sqrt(2.0);
   rectangle_t res = {D, D, pos_};
   return res;
 }
 
-void Xquare::scale(double k) {
+void Xquare::scale(double k)
+{
   if (k <= 0) {
     throw std::invalid_argument("invalid arg in scale");
   }
@@ -19,7 +27,8 @@ void Xquare::scale(double k) {
   side_ *= k;
 }
 
-void Xquare::move(double dx, double dy) {
+void Xquare::move(double dx, double dy)
+{
   pos_.x += dx;
   pos_.y += dy;
 }
