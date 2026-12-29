@@ -149,7 +149,7 @@ int main()
   std::cout << var3res << std::endl;
   delete[] var3res;
 
-  const int var7res = kirillin::variant7(str);
+  const int var7re = kirillin::variant7(str);
   std::cout << var7res << std::endl;
 
   delete[] str;
