@@ -4,7 +4,7 @@
 #include <numbers>
 #include <limits>
 
-const double PI = std::numbers::pi;
+const double PI = 3.1415;
 Regular::Regular(const size_t& k_corner, point_t pos, double len_side):
   k_corner_(k_corner),
   pos_(pos),
