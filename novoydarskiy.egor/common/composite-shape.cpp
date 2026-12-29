@@ -1,5 +1,6 @@
 #include "composite-shape.hpp"
 #include <stdexcept>
+#include <cstddef>
 
 namespace novoydarskiy
 {

@@ -1,6 +1,7 @@
 #include "concave.hpp"
 #include <stdexcept>
 #include <cmath>
+#include <cstddef>
 
 namespace novoydarskiy
 {
@@ -18,9 +19,9 @@ namespace novoydarskiy
 
   bool Concave::isValid() const
   {
-    for (int i = 0; i < 4; ++i)
+    for (std::size_t i = 0; i < 4; ++i)
     {
-      for (int j = i + 1; j < 4; ++j)
+      for (std::size_t j = i + 1; j < 4; ++j)
       {
         if (p_[i].x == p_[j].x && p_[i].y == p_[j].y)
         {
@@ -29,12 +30,12 @@ namespace novoydarskiy
       }
     }
     double s[4];
-    for (int i = 0; i < 4; ++i)
+    for (std::size_t i = 0; i < 4; ++i)
     {
       s[i] = cross(p_[i], p_[(i + 1) % 4], p_[(i + 2) % 4]);
     }
     bool has_pos = false, has_neg = false;
-    for (int i = 0; i < 4; ++i)
+    for (std::size_t i = 0; i < 4; ++i)
     {
       if (s[i] > 0)
       {
@@ -74,7 +75,7 @@ namespace novoydarskiy
   {
     double min_x = p_[0].x, max_x = p_[0].x;
     double min_y = p_[0].y, max_y = p_[0].y;
-    for (int i = 1; i < 4; ++i)
+    for (std::size_t i = 1; i < 4; ++i)
     {
       if (p_[i].x < min_x)
       {
@@ -99,7 +100,7 @@ namespace novoydarskiy
 
   void Concave::move(double dx, double dy)
   {
-    for (int i = 0; i < 4; ++i)
+    for (std::size_t i = 0; i < 4; ++i)
     {
       p_[i].x += dx;
       p_[i].y += dy;
@@ -121,7 +122,7 @@ namespace novoydarskiy
     {
       throw std::invalid_argument("Коэффицент масштабирования должен быть > 0");
     }
-    for (int i = 0; i < 4; ++i)
+    for (std::size_t i = 0; i < 4; ++i)
     {
       p_[i].x = center_.x + (p_[i].x - center_.x) * factor;
       p_[i].y = center_.y + (p_[i].y - center_.y) * factor;

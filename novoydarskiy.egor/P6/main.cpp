@@ -1,6 +1,8 @@
 #include <iostream>
 #include <stdexcept>
 #include <cmath>
+#include <cstddef>
+
 #include "../common/composite-shape.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/circle.hpp"
