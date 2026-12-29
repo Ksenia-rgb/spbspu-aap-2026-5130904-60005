@@ -31,8 +31,8 @@ const  double rad = len_side_ / (2 * std::sin(PI / k_corner_));
   for (size_t i = 0; i < k_corner_; i++) {
     double x_now = 0, y_now = 0;
 
-    x_now = pos_.x + Rad * std::cos((2 * PI * i) / k_corner_);
-    y_now = pos_.y + Rad * std::sin((2 * PI * i) / k_corner_);
+    x_now = pos_.x + rad * std::cos((2 * PI * i) / k_corner_);
+    y_now = pos_.y + rad * std::sin((2 * PI * i) / k_corner_);
 
     if (x_now > x_max) {
       x_max = x_now;
