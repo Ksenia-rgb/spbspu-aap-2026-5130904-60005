@@ -13,8 +13,8 @@ void allScale(Shape *const *shapes, size_t count, const point_t &where, double k
   }
 
   for (size_t i = 0; i < count; i++) {
-    point_t old_pos = shapes[i]->getFrameRect().pos;
-    point_t new_pos{where.x + (old_pos.x - where.x) * k, where.y + (old_pos.y - where.y) * k};
+    const point_t old_pos = shapes[i]->getFrameRect().pos;
+    const point_t new_pos{where.x + (old_pos.x - where.x) * k, where.y + (old_pos.y - where.y) * k};
 
     shapes[i]->scale(k);
     shapes[i]->move(new_pos);
@@ -23,7 +23,7 @@ void allScale(Shape *const *shapes, size_t count, const point_t &where, double k
 
 rectangle_t frameRectForAll(Shape *const *shapes, size_t count)
 {
-  rectangle_t start_f = shapes[0]->getFrameRect();
+  const rectangle_t start_f = shapes[0]->getFrameRect();
   const double dva = 2.0;
 
   double min_x = start_f.pos.x - start_f.width / dva;
@@ -31,7 +31,7 @@ rectangle_t frameRectForAll(Shape *const *shapes, size_t count)
   double min_y = start_f.pos.y - start_f.height / dva;
   double max_y = start_f.pos.y + start_f.height / dva;
   for (size_t i = 1; i < count; i++) {
-    rectangle_t rect = shapes[i]->getFrameRect();
+    const rectangle_t rect = shapes[i]->getFrameRect();
 
     const double left_side = rect.pos.x - rect.width / dva;
     const double right_side = rect.pos.x + rect.width / dva;
@@ -84,7 +84,9 @@ int main()
   const size_t k_shapes = 3;
   Shape *shapes[k_shapes] = {};
   try {
-    shapes[0] = new Rectangle({10.0, 5.0, {0.0, 0.0}});
+    const double ten = 10.0;
+    const double five = 5.0;
+    shapes[0] = new Rectangle({ten, five, {0.0, 0.0}});
     shapes[1] = new Xquare(4.0, {1.0, 2.0});
     shapes[2] = new Regular(5.0, {0.0, 0.0}, 3.0);
 
