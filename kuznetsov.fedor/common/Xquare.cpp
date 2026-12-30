@@ -13,9 +13,9 @@ double Xquare::getArea() const
 
 rectangle_t Xquare::getFrameRect() const
 {
-  const double dva = 2.0
+  const double dva = 2.0;
   const double d = side_ * std::sqrt(dva);
-  rectangle_t res = {D, D, pos_};
+  rectangle_t res = {d, d, pos_};
   return res;
 }
 
