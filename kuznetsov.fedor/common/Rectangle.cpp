@@ -1,4 +1,4 @@
-#include <shapes/Rectangle.hpp>
+#include "shapes/Rectangle.hpp"
 #include <stdexcept>
 
 Rectangle::Rectangle(const rectangle_t &rect):

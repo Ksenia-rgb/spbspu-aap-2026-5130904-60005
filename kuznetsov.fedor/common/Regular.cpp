@@ -1,7 +1,7 @@
 #include <cmath>
 #include <limits>
 #include <numbers>
-#include <shapes/Regular.hpp>
+#include "shapes/Regular.hpp"
 #include <stdexcept>
 
 const double PI = 3.1415;
