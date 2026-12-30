@@ -11,6 +11,7 @@ namespace belykov
     Rectangle(const point_t& center, double width, double height);
     Rectangle(const point_t& left_bottom, const point_t& right_top);
 
+    Shape* clone() const override;
     double getArea() const noexcept override;
     rectangle_t getFrameRect() const noexcept override;
     void move(const point_t& pos) override;

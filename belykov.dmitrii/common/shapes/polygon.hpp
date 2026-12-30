@@ -10,8 +10,11 @@ namespace belykov
   {
   public:
     Polygon(const point_t* vertices, size_t count);
+    Polygon(const Polygon& other);
+    Polygon& operator=(const Polygon& other);
     ~Polygon() override;
 
+    Shape* clone() const override;
     double getArea() const noexcept override;
     rectangle_t getFrameRect() const noexcept override;
     void move(const point_t& pos) override;

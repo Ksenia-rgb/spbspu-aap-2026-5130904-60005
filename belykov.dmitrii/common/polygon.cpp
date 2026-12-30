@@ -12,6 +12,16 @@ namespace belykov
     const double k_half = 2.0;
     const size_t k_min_vertices = 3;
 
+    point_t* copyVertices(const point_t* vertices, size_t count)
+    {
+      point_t* const copy = new point_t[count];
+      for (size_t i = 0; i < count; ++i)
+      {
+        copy[i] = vertices[i];
+      }
+      return copy;
+    }
+
     bool isFinite(const point_t& p)
     {
       return std::isfinite(p.x) && std::isfinite(p.y);
@@ -52,22 +62,42 @@ namespace belykov
   Polygon::Polygon(const point_t* vertices, size_t count):
     count_(count)
   {
-    if (count < k_min_vertices)
+    if (!vertices || count < k_min_vertices)
     {
       throw std::invalid_argument("Polygon: at least 3 vertices required");
     }
-    vertices_ = new point_t[count_];
-    for (size_t i = 0; i < count_; ++i)
+    center_ = computeCenter(vertices, count_);
+    validate(vertices, count_, center_);
+    vertices_ = copyVertices(vertices, count_);
+  }
+
+  Polygon::Polygon(const Polygon& other):
+    vertices_(copyVertices(other.vertices_, other.count_)),
+    count_(other.count_),
+    center_(other.center_)
+  {}
+
+  Polygon& Polygon::operator=(const Polygon& other)
+  {
+    if (this != &other)
     {
-      vertices_[i] = vertices[i];
+      point_t* const copy = copyVertices(other.vertices_, other.count_);
+      delete[] vertices_;
+      vertices_ = copy;
+      count_ = other.count_;
+      center_ = other.center_;
     }
-    center_ = computeCenter(vertices_, count_);
-    validate(vertices_, count_, center_);
+    return *this;
   }
 
   Polygon::~Polygon()
   {
     delete[] vertices_;
+  }
+
+  Shape* Polygon::clone() const
+  {
+    return new Polygon(*this);
   }
 
   double Polygon::getArea() const noexcept
@@ -141,7 +171,15 @@ namespace belykov
       new_vertices[i].y = center_.y + (vertices_[i].y - center_.y) * k;
     }
     const point_t new_center = computeCenter(new_vertices, count_);
-    validate(new_vertices, count_, new_center);
+    try
+    {
+      validate(new_vertices, count_, new_center);
+    }
+    catch (...)
+    {
+      delete[] new_vertices;
+      throw;
+    }
     delete[] vertices_;
     vertices_ = new_vertices;
     center_ = new_center;
