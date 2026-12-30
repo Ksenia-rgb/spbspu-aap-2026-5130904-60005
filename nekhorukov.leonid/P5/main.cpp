@@ -27,6 +27,8 @@ namespace nekhorukov
   const double kTriangleBX = 4.0;
   const double kTriangleCY = 3.0;
 
+  const int kInputError = 1;
+
   static void printShapes(Shape *const *shapes, const char *const *names, std::size_t len)
   {
     double total_area = 0.0;
@@ -107,12 +109,12 @@ int main()
   if (!(std::cin >> x >> y >> coefficient))
   {
     std::cerr << "invalid input\n";
-    return 1;
+    return kInputError;
   }
   if (coefficient <= 0.0)
   {
     std::cerr << "scale coefficient must be positive\n";
-    return 1;
+    return kInputError;
   }
   const point_t center{x, y};
   for (std::size_t i = 0; i < len; ++i)
