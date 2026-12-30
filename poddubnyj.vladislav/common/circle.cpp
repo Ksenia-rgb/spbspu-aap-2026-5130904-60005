@@ -43,3 +43,8 @@ void poddubnyj::Circle::scale(double k)
   }
   radius_ *= k;
 }
+
+poddubnyj::Shape *poddubnyj::Circle::clone() const
+{
+  return new Circle(*this);
+}

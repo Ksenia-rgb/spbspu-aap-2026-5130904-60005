@@ -59,3 +59,8 @@ void poddubnyj::Rubber::scale(double k)
   outer_pos_.x = inner_pos_.x + (outer_pos_.x - inner_pos_.x) * k;
   outer_pos_.y = inner_pos_.y + (outer_pos_.y - inner_pos_.y) * k;
 }
+
+poddubnyj::Shape *poddubnyj::Rubber::clone() const
+{
+  return new Rubber(*this);
+}
