@@ -26,7 +26,7 @@ rectangle_t Regular::getFrameRect() const
   double x_max = std::numeric_limits< double >::lowest(), x_min = std::numeric_limits< double >::max();
   double y_max = std::numeric_limits< double >::lowest(), y_min = std::numeric_limits< double >::max();
 
-const  double rad = len_side_ / (2 * std::sin(PI / k_corner_));
+  const double rad = len_side_ / (2 * std::sin(PI / k_corner_));
 
   for (size_t i = 0; i < k_corner_; i++) {
     double x_now = 0, y_now = 0;
