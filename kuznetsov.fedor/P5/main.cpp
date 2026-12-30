@@ -1,9 +1,9 @@
 #include <cstddef>
 #include <iostream>
 #include "../common/shapes/Rectangle.hpp"
-#include "shapes/Regular.hpp"
-#include "shapes/Xquare.hpp"
-#include "shapes/shapes.hpp"
+#include "../common/shapes/Regular.hpp"
+#include "../common/shapes/Xquare.hpp"
+#include "../common/shapes/shapes.hpp"
 #include <stdexcept>
 
 void allScale(Shape *const *shapes, size_t count, const point_t &where, double k)
