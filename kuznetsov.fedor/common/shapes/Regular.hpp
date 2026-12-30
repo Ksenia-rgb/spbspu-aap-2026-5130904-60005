@@ -2,7 +2,7 @@
 #define REGULAR_HPP
 
 #include <cstddef>
-#include "shapes/shapes.hpp"
+#include "shapes.hpp"
 
 class Regular: public Shape {
   size_t k_corner_;

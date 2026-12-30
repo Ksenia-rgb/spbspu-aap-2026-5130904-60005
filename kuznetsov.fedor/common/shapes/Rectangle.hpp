@@ -2,8 +2,8 @@
 #define RECTANGLE_HPP
 
 #include <iostream>
-#include "shapes/base-types.hpp"
-#include "shapes/shapes.hpp"
+#include "base-types.hpp"
+#include "shapes.hpp"
 
 class Rectangle: public Shape {
   rectangle_t rect_;

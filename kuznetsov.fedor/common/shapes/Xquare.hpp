@@ -1,7 +1,7 @@
 #ifndef XQUARE_HPP
 #define XQUARE_HPP
 
-#include "shapes/shapes.hpp"
+#include "shapes.hpp"
 class Xquare: public Shape {
   double side_;
   point_t pos_;
