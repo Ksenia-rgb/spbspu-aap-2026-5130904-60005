@@ -1,6 +1,6 @@
 #include <cstddef>
 #include <iostream>
-#include "shapes/Rectangle.hpp"
+#include "../common/shapes/Rectangle.hpp"
 #include "shapes/Regular.hpp"
 #include "shapes/Xquare.hpp"
 #include "shapes/shapes.hpp"

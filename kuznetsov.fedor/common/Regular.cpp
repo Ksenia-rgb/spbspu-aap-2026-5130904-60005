@@ -48,8 +48,8 @@ rectangle_t Regular::getFrameRect() const
     }
   }
 
-  double wid = x_max - x_min;
-  double h = y_max - y_min;
+  const double wid = x_max - x_min;
+  const double h = y_max - y_min;
 
   rectangle_t res = {wid, h, {(x_min + x_max) / 2, (y_min + y_max) / 2}};
 
