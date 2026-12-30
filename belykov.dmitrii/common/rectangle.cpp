@@ -44,6 +44,11 @@ namespace belykov
     validate(center_, width_, height_);
   }
 
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
+
   double Rectangle::getArea() const noexcept
   {
     return width_ * height_;

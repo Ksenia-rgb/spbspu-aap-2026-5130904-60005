@@ -10,6 +10,7 @@ namespace belykov
   public:
     Circle(const point_t& center, double radius);
 
+    Shape* clone() const override;
     double getArea() const noexcept override;
     rectangle_t getFrameRect() const noexcept override;
     void move(const point_t& pos) override;

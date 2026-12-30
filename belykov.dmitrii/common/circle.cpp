@@ -23,6 +23,11 @@ namespace belykov
     }
   }
 
+  Shape *Circle::clone() const
+  {
+    return new Circle(*this);
+  }
+
   double Circle::getArea() const noexcept
   {
     return k_pi * radius_ * radius_;
