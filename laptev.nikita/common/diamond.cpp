@@ -1,9 +1,8 @@
 #include "diamond.hpp"
 
-#include <stdexcept>
-
 #include "base-types.hpp"
 #include "constants.hpp"
+#include "shape-utils.hpp"
 
 namespace laptev
 {
@@ -12,10 +11,8 @@ namespace laptev
     diag_v_(diag_v),
     pos_(pos)
   {
-    if (!(diag_h_ > 0.0) || !(diag_v_ > 0.0))
-    {
-      throw std::invalid_argument("Diamond: diagonals must be positive");
-    }
+    requirePositive(diag_h_, "Diamond: horizontal diagonal must be finite and positive");
+    requirePositive(diag_v_, "Diamond: vertical diagonal must be finite and positive");
   }
 
   double Diamond::getArea() const
@@ -41,12 +38,13 @@ namespace laptev
 
   void Diamond::scale(double k)
   {
-    if (!(k > 0.0))
-    {
-      throw std::invalid_argument("Diamond: scaling factor must be positive");
-    }
-
+    requirePositive(k, "Diamond: scaling factor must be finite and positive");
     diag_h_ *= k;
     diag_v_ *= k;
+  }
+
+  Diamond* Diamond::clone() const
+  {
+    return new Diamond(*this);
   }
 }

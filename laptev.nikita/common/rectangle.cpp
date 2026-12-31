@@ -1,8 +1,7 @@
 #include "rectangle.hpp"
 
-#include <stdexcept>
-
 #include "base-types.hpp"
+#include "shape-utils.hpp"
 
 namespace laptev
 {
@@ -11,10 +10,8 @@ namespace laptev
     height_(height),
     pos_(pos)
   {
-    if (!(width_ > 0.0) || !(height_ > 0.0))
-    {
-      throw std::invalid_argument("Rectangle: width and height must be positive");
-    }
+    requirePositive(width_, "Rectangle: width must be finite and positive");
+    requirePositive(height_, "Rectangle: height must be finite and positive");
   }
 
   double Rectangle::getArea() const
@@ -40,12 +37,13 @@ namespace laptev
 
   void Rectangle::scale(double k)
   {
-    if (!(k > 0.0))
-    {
-      throw std::invalid_argument("Rectangle: scaling factor must be positive");
-    }
-
+    requirePositive(k, "Rectangle: scaling factor must be finite and positive");
     width_ *= k;
     height_ *= k;
+  }
+
+  Rectangle* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }
