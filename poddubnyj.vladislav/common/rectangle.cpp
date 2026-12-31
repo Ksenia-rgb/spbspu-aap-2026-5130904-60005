@@ -40,3 +40,8 @@ void poddubnyj::Rectangle::scale(double k)
   width_ *= k;
   height_ *= k;
 }
+
+poddubnyj::Shape *poddubnyj::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
