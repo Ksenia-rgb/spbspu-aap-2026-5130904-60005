@@ -11,6 +11,8 @@ int main()
 {
   using namespace poddubnyj;
 
+  const int error_code = 1;
+
   try {
     const double rect_w = 4.0;
     const double rect_h = 2.0;
@@ -40,7 +42,7 @@ int main()
     double k = 0.0;
     if (!(std::cin >> scale_center.x >> scale_center.y >> k) || k <= 0.0) {
       std::cerr << "Error: invalid scaling parameters\n";
-      return 1;
+      return error_code;
     }
 
     scaleShapes(shapes, scale_center, k);
@@ -49,7 +51,7 @@ int main()
     printShapesInfo(std::cout, shapes);
   } catch (const std::exception &e) {
     std::cerr << "Error: " << e.what() << "\n";
-    return 1;
+    return error_code;
   }
 
   return 0;
