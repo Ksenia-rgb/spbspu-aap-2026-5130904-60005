@@ -45,4 +45,8 @@ namespace novoydarskiy
     }
     radius_ *= factor;
   }
+  Shape* Circle::clone() const
+  {
+    return new Circle(*this);
+  }
 }

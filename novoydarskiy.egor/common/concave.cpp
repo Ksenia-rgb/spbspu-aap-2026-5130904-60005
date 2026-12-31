@@ -129,4 +129,8 @@ namespace novoydarskiy
     }
   }
 
+  Shape* Concave::clone() const
+  {
+    return new Concave(*this);
+  }
 }

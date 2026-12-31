@@ -14,6 +14,7 @@ namespace novoydarskiy
     void move(const point_t& pos) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
+    Shape* clone() const override;
   private:
     point_t center_;
     double radius_;
