@@ -2,8 +2,6 @@
 #include <exception>
 #include <iostream>
 #include <stdexcept>
-#include <string>
-#include <utility>
 
 #include "../common/base-types.hpp"
 #include "../common/circle.hpp"
@@ -71,7 +69,7 @@ namespace laptev
       composite.append(new Circle(constants::circle_radius, {constants::circle_x, constants::circle_y}));
       composite.append(new Diamond(
           constants::diamond_horizontal, constants::diamond_vertical, {constants::diamond_x, constants::diamond_y}));
-      composite.append(new PolymorphicCompositeShape(std::move(outer_parts)));
+      composite.append(new PolymorphicCompositeShape(static_cast< CompositeShape&& >(outer_parts)));
 
       return composite;
     }
@@ -84,7 +82,7 @@ namespace laptev
       }
     }
 
-    void printCompositeInfo(const CompositeShape& composite, const std::string* names)
+    void printCompositeInfo(const CompositeShape& composite, const char* const* names)
     {
       for (std::size_t i = 0; i < composite.size(); ++i)
       {
@@ -109,17 +107,17 @@ namespace laptev
       std::cout << "duplicates eliminated by merge: " << work.merge(shared) << '\n';
 
       CompositeShape donor(source);
-      work.append(std::move(donor));
+      work.append(static_cast< CompositeShape&& >(donor));
       std::cout << "size after appending a moved composite: " << work.size() << '\n';
 
       const CompositeShape& frozen = work;
       const CompositeShape extended = frozen.append(source);
       std::cout << "const append: original size " << work.size() << ", new composite size " << extended.size() << '\n';
 
-      CompositeShape moved(std::move(work));
+      CompositeShape moved(static_cast< CompositeShape&& >(work));
       CompositeShape assigned;
       assigned = moved;
-      work = std::move(moved);
+      work = static_cast< CompositeShape&& >(moved);
       std::cout << "size after copy and move assignment: " << assigned.size() << " " << work.size() << '\n';
 
       work.remove(1);
@@ -152,7 +150,7 @@ int main()
   {
     laptev::CompositeShape composite = laptev::buildComposite();
 
-    const std::string names[] = {"Rectangle", "Circle", "Diamond", "Composite (circle, diamond, composite)"};
+    const char* const names[] = {"Rectangle", "Circle", "Diamond", "Composite (circle, diamond, composite)"};
 
     std::cout << "=== BEFORE SCALING ===\n";
     laptev::printCompositeInfo(composite, names);

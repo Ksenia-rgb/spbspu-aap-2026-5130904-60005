@@ -2,7 +2,6 @@
 #define POLYMORPHIC_COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
-#include <utility>
 
 #include "base-types.hpp"
 #include "composite-shape.hpp"
@@ -27,65 +26,41 @@ namespace laptev
     void scale(double k) override;
     PolymorphicCompositeShape* clone() const override;
 
-    template< class... Args >
-    decltype(auto) preappend(Args&&... args)
-    {
-      return shapes_.preappend(std::forward< Args >(args)...);
-    }
+    void preappend(Shape* shape);
+    void preappend(const CompositeShape& other);
+    void preappend(CompositeShape&& other);
+    PolymorphicCompositeShape preappend(Shape* shape) const;
+    PolymorphicCompositeShape preappend(const CompositeShape& other) const;
+    PolymorphicCompositeShape preappend(CompositeShape&& other) const;
 
-    template< class... Args >
-    PolymorphicCompositeShape preappend(Args&&... args) const
-    {
-      return PolymorphicCompositeShape(shapes_.preappend(std::forward< Args >(args)...));
-    }
+    void append(Shape* shape);
+    void append(const CompositeShape& other);
+    void append(CompositeShape&& other);
+    PolymorphicCompositeShape append(Shape* shape) const;
+    PolymorphicCompositeShape append(const CompositeShape& other) const;
+    PolymorphicCompositeShape append(CompositeShape&& other) const;
 
-    template< class... Args >
-    decltype(auto) append(Args&&... args)
-    {
-      return shapes_.append(std::forward< Args >(args)...);
-    }
+    void add(std::size_t pos, Shape* shape);
+    void add(std::size_t pos, const CompositeShape& other);
+    void add(std::size_t pos, CompositeShape&& other);
+    PolymorphicCompositeShape add(std::size_t pos, Shape* shape) const;
+    PolymorphicCompositeShape add(std::size_t pos, const CompositeShape& other) const;
+    PolymorphicCompositeShape add(std::size_t pos, CompositeShape&& other) const;
 
-    template< class... Args >
-    PolymorphicCompositeShape append(Args&&... args) const
-    {
-      return PolymorphicCompositeShape(shapes_.append(std::forward< Args >(args)...));
-    }
+    std::size_t premerge(Shape* shape);
+    std::size_t premerge(const CompositeShape& other);
+    std::size_t premerge(CompositeShape&& other);
 
-    template< class... Args >
-    decltype(auto) add(std::size_t pos, Args&&... args)
-    {
-      return shapes_.add(pos, std::forward< Args >(args)...);
-    }
+    std::size_t merge(Shape* shape);
+    std::size_t merge(const CompositeShape& other);
+    std::size_t merge(CompositeShape&& other);
 
-    template< class... Args >
-    PolymorphicCompositeShape add(std::size_t pos, Args&&... args) const
-    {
-      return PolymorphicCompositeShape(shapes_.add(pos, std::forward< Args >(args)...));
-    }
+    std::size_t mergeAt(std::size_t pos, Shape* shape);
+    std::size_t mergeAt(std::size_t pos, const CompositeShape& other);
+    std::size_t mergeAt(std::size_t pos, CompositeShape&& other);
 
-    template< class... Args >
-    decltype(auto) premerge(Args&&... args)
-    {
-      return shapes_.premerge(std::forward< Args >(args)...);
-    }
-
-    template< class... Args >
-    decltype(auto) merge(Args&&... args)
-    {
-      return shapes_.merge(std::forward< Args >(args)...);
-    }
-
-    template< class... Args >
-    PolymorphicCompositeShape merge(Args&&... args) const
-    {
-      return PolymorphicCompositeShape(shapes_.merge(std::forward< Args >(args)...));
-    }
-
-    template< class... Args >
-    decltype(auto) mergeAt(std::size_t pos, Args&&... args)
-    {
-      return shapes_.mergeAt(pos, std::forward< Args >(args)...);
-    }
+    std::size_t merge();
+    PolymorphicCompositeShape merge() const;
 
     Shape& first();
     const Shape& first() const;

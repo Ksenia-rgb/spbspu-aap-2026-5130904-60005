@@ -107,7 +107,7 @@ namespace laptev
     return true;
   }
 
-  void printShapeInfo(const std::string& name, const Shape& shape)
+  void printShapeInfo(const char* name, const Shape& shape)
   {
     const rectangle_t frame = shape.getFrameRect();
 

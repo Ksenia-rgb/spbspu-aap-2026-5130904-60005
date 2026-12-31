@@ -2,7 +2,6 @@
 
 #include <algorithm>
 #include <stdexcept>
-#include <utility>
 
 #include "base-types.hpp"
 #include "shape-utils.hpp"
@@ -84,7 +83,7 @@ namespace laptev
   CompositeShape CompositeShape::preappend(CompositeShape&& other) const
   {
     CompositeShape result(*this);
-    result.preappend(std::move(other));
+    result.preappend(static_cast< CompositeShape&& >(other));
     return result;
   }
 
@@ -120,7 +119,7 @@ namespace laptev
   CompositeShape CompositeShape::append(CompositeShape&& other) const
   {
     CompositeShape result(*this);
-    result.append(std::move(other));
+    result.append(static_cast< CompositeShape&& >(other));
     return result;
   }
 
@@ -156,7 +155,7 @@ namespace laptev
   CompositeShape CompositeShape::add(std::size_t pos, CompositeShape&& other) const
   {
     CompositeShape result(*this);
-    result.add(pos, std::move(other));
+    result.add(pos, static_cast< CompositeShape&& >(other));
     return result;
   }
 
@@ -317,8 +316,12 @@ namespace laptev
 
   void CompositeShape::swap(CompositeShape& other) noexcept
   {
-    std::swap(shapes_, other.shapes_);
-    std::swap(size_, other.size_);
+    Shape** const shapes = shapes_;
+    const std::size_t size = size_;
+    shapes_ = other.shapes_;
+    size_ = other.size_;
+    other.shapes_ = shapes;
+    other.size_ = size;
   }
 
   bool CompositeShape::contains(const Shape* shape) const noexcept

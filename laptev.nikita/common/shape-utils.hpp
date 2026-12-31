@@ -2,7 +2,6 @@
 #define SHAPE_UTILS_HPP
 
 #include <cstddef>
-#include <string>
 
 #include "base-types.hpp"
 #include "shape.hpp"
@@ -19,7 +18,7 @@ namespace laptev
 
   bool inputScalingParameters(point_t& scale_point, double& k);
 
-  void printShapeInfo(const std::string& name, const Shape& shape);
+  void printShapeInfo(const char* name, const Shape& shape);
   void printTotalInfo(double total_area, const rectangle_t& total_frame);
 }
 

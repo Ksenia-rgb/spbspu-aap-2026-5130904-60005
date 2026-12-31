@@ -1,7 +1,5 @@
 #include "polymorphic-composite-shape.hpp"
 
-#include <utility>
-
 #include "base-types.hpp"
 #include "shape-utils.hpp"
 
@@ -12,7 +10,7 @@ namespace laptev
   {}
 
   PolymorphicCompositeShape::PolymorphicCompositeShape(CompositeShape&& shapes) noexcept:
-    shapes_(std::move(shapes))
+    shapes_(static_cast< CompositeShape&& >(shapes))
   {}
 
   double PolymorphicCompositeShape::getArea() const
@@ -54,6 +52,151 @@ namespace laptev
   PolymorphicCompositeShape* PolymorphicCompositeShape::clone() const
   {
     return new PolymorphicCompositeShape(*this);
+  }
+
+  void PolymorphicCompositeShape::preappend(Shape* shape)
+  {
+    shapes_.preappend(shape);
+  }
+
+  void PolymorphicCompositeShape::preappend(const CompositeShape& other)
+  {
+    shapes_.preappend(other);
+  }
+
+  void PolymorphicCompositeShape::preappend(CompositeShape&& other)
+  {
+    shapes_.preappend(static_cast< CompositeShape&& >(other));
+  }
+
+  PolymorphicCompositeShape PolymorphicCompositeShape::preappend(Shape* shape) const
+  {
+    return PolymorphicCompositeShape(shapes_.preappend(shape));
+  }
+
+  PolymorphicCompositeShape PolymorphicCompositeShape::preappend(const CompositeShape& other) const
+  {
+    return PolymorphicCompositeShape(shapes_.preappend(other));
+  }
+
+  PolymorphicCompositeShape PolymorphicCompositeShape::preappend(CompositeShape&& other) const
+  {
+    return PolymorphicCompositeShape(shapes_.preappend(static_cast< CompositeShape&& >(other)));
+  }
+
+  void PolymorphicCompositeShape::append(Shape* shape)
+  {
+    shapes_.append(shape);
+  }
+
+  void PolymorphicCompositeShape::append(const CompositeShape& other)
+  {
+    shapes_.append(other);
+  }
+
+  void PolymorphicCompositeShape::append(CompositeShape&& other)
+  {
+    shapes_.append(static_cast< CompositeShape&& >(other));
+  }
+
+  PolymorphicCompositeShape PolymorphicCompositeShape::append(Shape* shape) const
+  {
+    return PolymorphicCompositeShape(shapes_.append(shape));
+  }
+
+  PolymorphicCompositeShape PolymorphicCompositeShape::append(const CompositeShape& other) const
+  {
+    return PolymorphicCompositeShape(shapes_.append(other));
+  }
+
+  PolymorphicCompositeShape PolymorphicCompositeShape::append(CompositeShape&& other) const
+  {
+    return PolymorphicCompositeShape(shapes_.append(static_cast< CompositeShape&& >(other)));
+  }
+
+  void PolymorphicCompositeShape::add(std::size_t pos, Shape* shape)
+  {
+    shapes_.add(pos, shape);
+  }
+
+  void PolymorphicCompositeShape::add(std::size_t pos, const CompositeShape& other)
+  {
+    shapes_.add(pos, other);
+  }
+
+  void PolymorphicCompositeShape::add(std::size_t pos, CompositeShape&& other)
+  {
+    shapes_.add(pos, static_cast< CompositeShape&& >(other));
+  }
+
+  PolymorphicCompositeShape PolymorphicCompositeShape::add(std::size_t pos, Shape* shape) const
+  {
+    return PolymorphicCompositeShape(shapes_.add(pos, shape));
+  }
+
+  PolymorphicCompositeShape PolymorphicCompositeShape::add(std::size_t pos, const CompositeShape& other) const
+  {
+    return PolymorphicCompositeShape(shapes_.add(pos, other));
+  }
+
+  PolymorphicCompositeShape PolymorphicCompositeShape::add(std::size_t pos, CompositeShape&& other) const
+  {
+    return PolymorphicCompositeShape(shapes_.add(pos, static_cast< CompositeShape&& >(other)));
+  }
+
+  std::size_t PolymorphicCompositeShape::premerge(Shape* shape)
+  {
+    return shapes_.premerge(shape);
+  }
+
+  std::size_t PolymorphicCompositeShape::premerge(const CompositeShape& other)
+  {
+    return shapes_.premerge(other);
+  }
+
+  std::size_t PolymorphicCompositeShape::premerge(CompositeShape&& other)
+  {
+    return shapes_.premerge(static_cast< CompositeShape&& >(other));
+  }
+
+  std::size_t PolymorphicCompositeShape::merge(Shape* shape)
+  {
+    return shapes_.merge(shape);
+  }
+
+  std::size_t PolymorphicCompositeShape::merge(const CompositeShape& other)
+  {
+    return shapes_.merge(other);
+  }
+
+  std::size_t PolymorphicCompositeShape::merge(CompositeShape&& other)
+  {
+    return shapes_.merge(static_cast< CompositeShape&& >(other));
+  }
+
+  std::size_t PolymorphicCompositeShape::mergeAt(std::size_t pos, Shape* shape)
+  {
+    return shapes_.mergeAt(pos, shape);
+  }
+
+  std::size_t PolymorphicCompositeShape::mergeAt(std::size_t pos, const CompositeShape& other)
+  {
+    return shapes_.mergeAt(pos, other);
+  }
+
+  std::size_t PolymorphicCompositeShape::mergeAt(std::size_t pos, CompositeShape&& other)
+  {
+    return shapes_.mergeAt(pos, static_cast< CompositeShape&& >(other));
+  }
+
+  std::size_t PolymorphicCompositeShape::merge()
+  {
+    return shapes_.merge();
+  }
+
+  PolymorphicCompositeShape PolymorphicCompositeShape::merge() const
+  {
+    return PolymorphicCompositeShape(shapes_.merge());
   }
 
   Shape& PolymorphicCompositeShape::first()
