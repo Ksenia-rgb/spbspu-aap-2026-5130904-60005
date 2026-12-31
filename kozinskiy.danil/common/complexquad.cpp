@@ -107,4 +107,9 @@ namespace kozinskiy
       vertex.y = center_.y + factor * (vertex.y - center_.y);
     }
   }
+
+  Shape* Complexquad::clone() const
+  {
+    return new Complexquad(*this);
+  }
 }
